@@ -1,0 +1,59 @@
+# The roster. Agents read this at the start of every session to know who is
+# here and whether they still need setup or onboarding. One block per person.
+#
+# Open slots: the product lead fills `role` and `first_task` ahead of time. When a new
+# member introduces themselves in a session, the agent matches them to a slot
+# by role, fills their name, and onboards them. Names live only in this file;
+# everywhere else in the repo, refer to people by `handle` or role. No emails: everyone commits as IIT_5709.
+#
+# setup:      date Entire + Brain were verified on their laptop (blank = not yet)
+# onboarded:  date they finished the onboarding messages (blank = not yet)
+# areas:      free tags; the stream they own is set in ops/status.md (Workstreams)
+# phase:      explore (research and experiments until the MVP) | core (finalise and improve the product)
+
+team:
+  - name: Vinay
+    handle: tech-lead
+    role: Tech lead and PS lead
+    lead: true
+    areas: [architecture, backend, models, evals]
+    first_task:
+    setup:
+    onboarded:
+
+  - name: Chaitanya
+    handle: product-lead
+    role: PS lead (product, design, frontend, team systems)
+    lead: true
+    areas: [product, design, frontend, survey, team-systems, pitch]
+    first_task:
+    setup: 2026-11-06
+    onboarded: 2026-11-06
+
+  - name:
+    role:          # product lead fills
+    areas: []
+    first_task:    # product lead fills: a T-number from ops/tasks or one line
+    setup:
+    onboarded:
+
+  - name:
+    role:
+    areas: []
+    first_task:
+    setup:
+    onboarded:
+
+  - name:
+    role:
+    areas: []
+    first_task:
+    setup:
+    onboarded:
+
+  - name:
+    role:
+    areas: []
+    first_task:
+    setup:
+    onboarded:

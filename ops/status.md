@@ -1,0 +1,48 @@
+---
+id: status
+type: status
+updated: 2026-11-07
+---
+# Status
+
+The one live snapshot of where we are. Agents update it in place when a number or a stage changes; history lives in Git.
+
+## Phase
+
+```yaml
+submission_deadline: 2026-12-06
+phase: explore   # explore = research, ideas and experiments until the MVP; core = finalise and improve the product
+mvp_definition:  # the team sets this
+```
+
+In **explore**, every task is a small research piece or spike, and it ends with a written finding (an `ops/insights/` or `ops/decisions/` file) whether it worked or not. We switch to **core** when the MVP runs; both PS leads make that call.
+
+## Workstreams
+
+Not set yet. One owner per stream, with the streams it feeds.
+
+| Stream | Owner | Feeds | Target level | Now | Evidence for "now" |
+| --- | --- | --- | --- | --- | --- |
+
+## Ambition levels
+
+Pick a level per stream on purpose. The mistake is mixing them: polishing motion (level 3) while the basics still sometimes break (level 1).
+
+| Level | Name | What it means here | Mindset | You know you're here when |
+| --- | --- | --- | --- | --- |
+| 1 | Floor | Meets every PS requirement and runs on a clean machine | **Make it work.** Cut anything not required; boring tech; no polish | `docker compose up` works, the core journey runs for one goal, every hard-constraint box is ticked |
+| 2 | Contender | Correct and evidenced; a judge can't find a hole | **Make it right.** Evals, sources, edge cases, real student evidence behind every feature | Evals green on all profiles; 20+ coded interviews; every fact traceable |
+| 3 | Winner | One memorable moment per rubric line; the story lands in 4 minutes | **Make it unforgettable.** Taste, motion, narrative; ruthless editing of the demo | Strangers remember a specific moment a day later; a usability test with 5+ students is smooth |
+| 4 | Beyond | Adobe could imagine piloting it | **Make it matter.** Distribution, fit, a credible next step | A judge asks "what would it take to run this with real students?" |
+
+## Counts
+
+| What | Count |
+| --- | --- |
+| Interviews coded | 0 |
+| Survey responses | 0 |
+
+## Open questions
+
+| Question | Owner |
+| --- | --- |

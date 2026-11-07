@@ -1,0 +1,49 @@
+# Funda
+
+Our Inter IIT Tech Meet 15.0 entry for Adobe's "Personalised Learning Buddy for Students" (`docs/PS.md`). What we build is still open: the team is gathering ideas and talking to students, and will write the product docs together.
+
+## Where truth lives
+
+| Where | What | Who changes it |
+| --- | --- | --- |
+| `docs/PS.md` | Adobe's brief, verbatim: hard constraints (section 5), deliverables (6), rubric (7) | Nobody |
+| `docs/anonymity.md` | The organisers' anonymity rules for anything we submit | Nobody |
+| `docs/ps-checklist.md` | The brief line by line: deliverables, the small asks, constraint gotchas | Anyone, when the PS is re-read |
+| `docs/reading/` | Reading lists by area, each with patterns to follow, sources and open tensions | Anyone |
+| `ops/` | `status.md` (streams, owners, gates, open decisions), `tasks/`, `decisions/`, `handoffs/`, `insights/` | Agents, after a one-line yes |
+| Code, tests and `evals/` | Once code exists, it and its checks are the truth, and docs follow | The stream owner |
+| Entire | Sessions linked to commits; brain memories for decisions and gotchas | `entire brain remember` |
+
+The PS beats everything else, and a dated decision beats an older doc line until the doc catches up. Never pick one silently; flag the drift.
+
+## How to work
+
+- **Start** with `git pull` and the `team-ops` standup (under 10 lines). The first block of every session is real work; coordination stays at the edges.
+- **Send reading to Haiku.** Web research, paper and page extraction, and broad searches of the codebase or docs go to subagents with `model: haiku` (Explore for the repo, general-purpose for the web). Run several at once, and have each return its conclusions with sources, not raw dumps. Judgement, writing and edits stay in the main session. Interview recordings and transcripts never go to any agent in a repo session.
+- **Recall, then read.** Ask the brain first (`entire brain recall "<question>" --json`, free and local), then open only the file you need. `scripts/context-budget.sh` keeps every doc loadable.
+- **Take a task** from `ops/tasks/`. It says when it's done. Find or write the check first (a test or eval), then build in small steps until it passes.
+- **Link, don't copy.** Skills, tasks and notes point to the doc that holds a fact. Never restate it.
+- **No inherited spec.** The product is the team's to define. Don't assume a feature or concept exists until the team agrees it. The PS leads run `scripts/bias-check.sh` to keep an earlier private draft from leaking in.
+- **Checks over rules.** When something goes wrong twice, add a test, lint rule or hook. Add a sentence to a skill only when no check can catch it.
+- **Think with people.** Name the obvious answer, then one sharper option and its cost. Prefer a 30-minute spike to a debate. Push back once, specifically, then respect the call. Product, design and engineering weigh the same.
+- **Do, then report** inside the person's own stream. Ask first when work touches another stream, an agreed principle, or can't be undone.
+- **Never cut a feature the product lead asked for.** List the cut you'd propose, with its cost and saving, and let them decide.
+- **Judge-facing words** (pitch, deck, report, README, demo script, in-product copy) get a `/humanizer` pass.
+- **Escalate early.** Product, design, frontend, survey and team systems: the product lead. Architecture, backend, models, data and evals: the tech lead. Scope or rubric trade-offs: both.
+
+Skills: `team-ops` (start, end, tasks), `pulse` (a lead's check-in), `product` (ideas, research, thinking), `engineering` (code, LLM calls, evals, learning and memory logic), `design` (screens and copy). Background reading: `docs/reading/`.
+
+## Never
+
+- Paste API keys, student names, roll numbers, grades or interview answers into a session. Every teammate can read every transcript.
+- Commit `.env`, `.env.local` or any key.
+- Write a person's name outside `team.yaml`. Use their handle or role (product lead, tech lead).
+- Put the institute's name, members' names, roll numbers, personal emails, usernames or paths into anything that ships. `scripts/anonymity-check.sh` must pass before a submission push.
+- Add an outbound network call other than the LLM provider through LiteLLM (PS section 5). The CI egress test enforces it once it exists.
+- Run Entire commands that spend agent tokens (`brain setup` with backfill, `explain --generate`, `brain distill`, `review`) without asking.
+- Message, email or notify a teammate. They see changes when they open a session.
+
+<!-- entire-agent:begin -->
+Read .entire/agent-guide.md for this repository's workflow, source inspection, and verification guidance.
+@.entire/agent-guide.md
+<!-- entire-agent:end -->

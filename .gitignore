@@ -1,0 +1,9 @@
+# secrets: never commit
+.env
+.env.local
+.env.*.local
+.DS_Store
+# local Entire state is ignored by .entire/.gitignore
+.anonymity-local
+.bias-local
+.coach-local.yaml

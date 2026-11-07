@@ -1,0 +1,26 @@
+{
+  "checkpoints": {
+    "primary": {
+      "type": "git-refs"
+    }
+  },
+  "commit_linking": "always",
+  "enabled": true,
+  "review_default_profile": "general",
+  "review_profiles": {
+    "general": {
+      "task": "Review this change against the repo's rules. Check, in order: (1) Adobe hard constraints in docs/PS.md sections 5 and 6 (LiteLLM via env vars only, no outbound calls but the provider, CPU-only docker under 5 GB, seed data and reset, admin edits take effect); (2) the LLM-vs-code split: the LLM must never compute anything checkable (counts, eligibility, scores, schedules, grades with a key); (3) submission anonymity in docs/anonymity.md: no institute, member, roll number, personal email, username or path in anything that ships; (4) the engineering skill's checks (timeouts, retries, fallbacks, structured outputs, untrusted input, supply-chain pins, offline flags, egress); (5) can a student see or steer what this changes. Report concrete file:line findings only; no style nits.",
+      "agents": {
+        "claude-code": {
+          "skills": [
+            "/review"
+          ]
+        }
+      },
+      "judge": {
+        "agent": "claude-code"
+      }
+    }
+  },
+  "telemetry": false
+}

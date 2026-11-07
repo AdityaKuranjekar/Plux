@@ -1,0 +1,50 @@
+---
+name: design
+description: How we design interface, interaction and copy. Load before designing or building any screen, component, interaction, motion or in-product copy; when reviewing UI; or when choosing between chat and a structured control.
+---
+
+# design: AI-native, not a chatbot with a sidebar
+
+UX is 15% of the score, and it's how judges see personalisation, adaptation and mastery (another 45%, `docs/PS.md` section 7). If they can't see it, it didn't happen.
+
+## Where to look
+
+- The brief and the rubric: `docs/PS.md`.
+- Reading list and patterns: `docs/reading/design.md`.
+- Inspiration and reference products: `references/inspiration.md`.
+- The product itself: whatever the team has agreed so far. There's no spec yet, so ask before assuming a screen or feature exists.
+
+## Checklist for every screen
+
+- **The student can act here,** not just read.
+- **Objects, not chat.** Plans, gaps, changes and beliefs are things on screen. Chat steers them; it never replaces them. Context comes from what's selected.
+- **Agent changes are visible and reversible:** a diff, a highlight, one-tap undo. Ask for confirmation only on high-stakes changes (goals, constraints, sharing).
+- **Evidence is one tap away,** and every estimate of what the student knows says how sure it is.
+- **Think before reveal.** Predict, attempt or recall comes before any answer (`docs/reading/learning-science.md`).
+- **Every state designed.** Empty, error, offline. A loading state names the step it's on. Every action is acknowledged within about 400 ms.
+- **Quiet by default.** Focused work has no sidebar, feed or notifications.
+- **Has a job.** Name what the student gets from it and the check that proves it, or cut it.
+- **No guilt, no traps.** No streak nag, no "wait, don't go".
+- **Bundled, not fetched.** Fonts, icons and scripts ship with the app (PS section 5).
+- **Show it to a judge in 30 seconds,** or simplify.
+
+## Craft rules
+
+- Motion under about 300 ms for frequent actions, ease-out on enter, transform and opacity only, and motion that shows cause and effect.
+- One visual grammar: shape means type, colour means state, motion means cause and effect. Decoration that doesn't explain is cut.
+- Labels beside icons. States are named in words.
+- Progressive disclosure: each view answers one question, and groups stay around ten items.
+- Everyday units ("10 min, a bus ride"), never raw numbers alone.
+- Design the session's peak and its end; people remember those.
+- Offer two or three variants to pick from rather than one finished answer.
+- Generate bespoke UI only when a fixed layout can't serve, and budget its latency.
+- Diagrams in docs and slides: Mermaid with plain-text labels, the detail in a table beneath.
+
+## Taste reviews and data
+
+- Taste (screens, visuals, lesson scripts, copy) is scored by the `fresh-eyes` agent against reference products, then a person signs off. Method: engineering skill `references/evals.md`.
+- Bring what students did (task success, time on task, where they got stuck) to every design review, not opinions. Measure again after each change.
+- Propose a 30-minute clickable prototype or a paper test with 3 students over a long debate.
+- Take inspiration from shared screenshots for layout, pacing and tone only, never as a technical recommendation.
+
+Open design questions live in `ops/status.md`. Product and UX calls go to **the product lead**; anything needing new backend state, also **the tech lead**.
