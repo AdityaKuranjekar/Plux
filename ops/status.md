@@ -1,7 +1,7 @@
 ---
 id: status
 type: status
-updated: 2026-11-07
+updated: 2026-11-10
 ---
 # Status
 
@@ -47,3 +47,4 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 | Question | Owner |
 | --- | --- |
 | Role, areas and first task for tech-1 (joined 2026-11-09 as "Tech") | product-lead |
+| Role, areas and first task for tech-2 (joined 2026-11-10 as "Tech") | product-lead |

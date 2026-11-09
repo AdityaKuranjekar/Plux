@@ -38,10 +38,11 @@ team:
     setup:
     onboarded:
 
-  - name:
-    role:
+  - name: Sarvesh
+    handle: tech-2
+    role: Tech         # stated by the member; product lead to refine
     areas: []
-    first_task:
+    first_task:    # product lead fills: a T-number from ops/tasks or one line
     setup:
     onboarded:
 
