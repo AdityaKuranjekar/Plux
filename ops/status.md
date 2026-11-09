@@ -46,3 +46,4 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 
 | Question | Owner |
 | --- | --- |
+| Role, areas and first task for tech-1 (joined 2026-11-09 as "Tech") | product-lead |

@@ -30,8 +30,9 @@ team:
     setup: 2026-11-06
     onboarded: 2026-11-06
 
-  - name:
-    role:          # product lead fills
+  - name: Krish
+    handle: tech-1
+    role: Tech         # stated by the member; product lead to refine
     areas: []
     first_task:    # product lead fills: a T-number from ops/tasks or one line
     setup:
