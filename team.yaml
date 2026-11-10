@@ -47,6 +47,7 @@ team:
     onboarded:
 
   - name: Pranjal Kukreja
+    handle: tech-3
     role: Web scraping, personalisation and knowledge base
     areas: [web-scraping, personalisation, knowledge-base]
     first_task:    # product lead fills: a T-number from ops/tasks or one line
