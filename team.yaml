@@ -51,8 +51,8 @@ team:
     role: Tech         # stated by the member; product lead to refine
     areas: [web-scraping, personalisation, knowledge-base]
     first_task:    # product lead fills: a T-number from ops/tasks or one line
-    setup:
-    onboarded:
+    setup: 2026-11-10
+    onboarded: 2026-11-10
 
   - name:
     role:

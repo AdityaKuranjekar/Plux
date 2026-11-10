@@ -48,3 +48,4 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 | --- | --- |
 | Role, areas and first task for tech-1 (joined 2026-11-09 as "Tech") | product-lead |
 | Role, areas and first task for tech-2 (joined 2026-11-10 as "Tech") | product-lead |
+| Role, areas and first task for tech-3 (joined 2026-11-10 as "Tech"; says web scraping, personalisation, knowledge base) | product-lead |
