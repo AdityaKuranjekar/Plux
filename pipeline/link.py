@@ -1,0 +1,232 @@
+"""Stage 5b: turn tagger output into the knowledge graph's question and note files.
+
+Usage: uv run pipeline/link.py
+Reads work/05_tag/out/{papers_*.json, unmatched*.json, notes_*.jsonl}, work/05_tag/out_v1/notes_*.jsonl,
+work/03_clean/ and work/04_chunks/. Note tags come in two tiers: out/ holds tags made from a chunk's full
+text and wins over out_v1/, which holds the first pass made from titles only.
+Writes kg/sources.json, kg/<branch>/questions/<COURSE>.json, kg/<branch>/notes/<COURSE>.json
+(ids, links, weights, metadata; status 'proposed') and work/06_text/{questions,notes}.json
+(with FUNDA_SFX set it writes work/kg<sfx> and work/06_text<sfx> instead, so a trial run cannot overwrite kg/)
+(the text itself, kept out of git until the team decides on copyright). Prints what it dropped.
+"""
+import hashlib, json, os, re, sys
+from collections import defaultdict
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).parent))
+from dedupe_notes import find_duplicates  # noqa: E402
+
+KG, WORK = REPO / "kg", REPO / "work"
+SFX = os.environ.get("FUNDA_SFX", "")  # "_haiku" reads and writes the Haiku run's folders, leaving the first run alone
+TAG_ROOT, CHUNK_DIR = WORK / f"05_tag{SFX}", WORK / f"04_chunks{SFX}"
+TAG_OUT = TAG_ROOT / "out"
+TIERS = [(TAG_ROOT / "out_v1", "title"), (TAG_OUT, "full_text")]  # later wins
+EXAM_KIND = {"Tutorial": "tutorial", "Assignment": "assignment", "Lab": "assignment"}
+FORMATS = {"mcq", "msq", "short", "long", "numeric", "code", "proof"}
+
+
+def branch_of():
+    return {p.stem: p.parent.parent.name for p in KG.glob("*/courses/*.json")}
+
+
+def leaf_ids():
+    """Every leaf skill in kg/, including courses no programme lists yet (e.g. CS2207, CS3106)."""
+    import sys
+    sys.path.insert(0, str(KG))
+    from build import build
+    graph, _, _, errors = build([json.loads(p.read_text(encoding="utf-8")) for p in sorted(KG.glob("*/courses/*.json"))])
+    if errors:
+        raise SystemExit("\n".join(errors))
+    return {n["id"] for n in graph["nodes"] if n["is_leaf"]}
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "_", str(s).lower()).strip("_") or "x"
+
+
+def find(text, marker, start=0):
+    """Position of marker in text; falls back to whitespace-insensitive matching."""
+    i = text.find(marker, start)
+    if i >= 0 or not marker:
+        return i
+    pat = r"\s*".join(re.escape(ch) for ch in re.sub(r"\s+", "", marker))
+    m = re.compile(pat).search(text, start)
+    return m.start() if m else -1
+
+
+def links(raw, leaves, dropped, where, total_is_one):
+    keep = [l for l in raw or [] if l.get("skill") in leaves and isinstance(l.get("w"), (int, float)) and l["w"] > 0]
+    dropped["unknown_skill"] += len(raw or []) - len(keep)
+    seen, out = set(), []
+    for l in keep:
+        if l["skill"] not in seen:
+            seen.add(l["skill"])
+            out.append({"skill": l["skill"], "w": float(l["w"])})
+    s = sum(l["w"] for l in out)
+    if out and (total_is_one or s > 1):  # normalise so build.py's weight rules hold
+        dropped["weights_rescaled"] += abs(s - 1) > 0.01
+        out = [{"skill": l["skill"], "w": round(l["w"] / s, 3)} for l in out]
+        out[-1]["w"] = round(1 - sum(l["w"] for l in out[:-1]), 3) if total_is_one else out[-1]["w"]
+    return out
+
+
+def note_tags(tiers):
+    """{(sha, pid): (tag row, course id, tier name)}; a later tier, or a later file in a tier, wins."""
+    tags = {}
+    for folder, tier in tiers:
+        for f in sorted(folder.glob("notes_*.jsonl")):
+            cid = re.match(r"notes_([A-Z]{2}\d{4}(?:_AIDS)?)", f.stem).group(1)
+            for line in f.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    r = json.loads(line)
+                    tags[(r.get("sha"), r.get("pid"))] = (r, cid, tier)
+    return tags
+
+
+def main():
+    branches, leaves = branch_of(), leaf_ids()
+    # Re-tags of questions that fitted no skill the first time: [{sha, number, tests, missing}]
+    retag = {(r["sha"], str(r["number"])): r for f in sorted(TAG_OUT.glob("unmatched*.json"))
+             for r in json.loads(f.read_text(encoding="utf-8"))}
+    manifest = {m["sha"]: m for m in json.loads((WORK / "03_clean" / "manifest.json").read_text(encoding="utf-8"))}
+    sources, qfiles, nfiles = {}, defaultdict(lambda: {"stems": [], "questions": [], "unmatched": []}), defaultdict(list)
+    qtext, ntext, dropped = {}, {}, defaultdict(int)
+
+    def source(sha, kind, course, label):
+        sid = f"src_{sha[:12]}"
+        sources.setdefault(sid, {"id": sid, "sha256": sha, "kind": kind, "course_id": course, "label": label,
+                                 "pages": manifest[sha]["pages"]})
+        return sid
+
+    # papers
+    for f in sorted(TAG_OUT.glob("papers_*.json")):
+        for paper in json.loads(f.read_text(encoding="utf-8")):
+            sha, cid = paper.get("sha"), paper.get("course_id")
+            if sha not in manifest or cid not in branches:
+                dropped["paper_without_known_course"] += 1
+                continue
+            text = (WORK / "03_clean" / f"{sha}.md").read_text(encoding="utf-8")
+            exam, year = paper.get("exam") or "Other", paper.get("year")
+            kind = EXAM_KIND.get(exam, "pyq")
+            sid = source(sha, "exam_paper" if kind == "pyq" else kind, cid, f"{cid} {exam} {year or ''}".strip())
+            base = f"q_{slug(cid)}_{slug(exam)}{year or ''}_{sha[:6]}"
+            flat = []  # (pos, item, parent) in document order, used to cut text between markers
+            for it in paper.get("items", []):
+                for x in [it] + (it.get("children") or []):
+                    if r := retag.get((sha, str(x.get("number")))):
+                        x.update(tests=r.get("tests"), missing=r.get("missing"))
+                        dropped["questions_retagged"] += 1
+                p = find(text, it.get("marker", ""))
+                flat.append((p, it, None))
+                for ch in it.get("children") or []:
+                    flat.append((find(text, ch.get("marker", ""), max(p, 0)), ch, it))
+            found = sorted((x for x in flat if x[0] >= 0), key=lambda x: x[0])
+            dropped["marker_not_found"] += len(flat) - len(found)
+            ends = {id(it): (found[k + 1][0] if k + 1 < len(found) else len(text)) for k, (_, it, _) in enumerate(found)}
+            pos = {id(it): p for p, it, _ in found}
+            stem_of = {}
+            for p, it, parent in found:
+                if it.get("children"):  # a parent: its text up to the first child is shared setup
+                    stem_id = f"{base}_s{slug(it.get('number'))}"
+                    qfiles[(branches[cid], cid)]["stems"].append({"id": stem_id, "from_source": sid,
+                                                                   "review": {"status": "proposed"}})
+                    qtext[stem_id] = text[p:ends[id(it)]].strip()
+                    stem_of[id(it)] = stem_id
+                    continue
+                qid = f"{base}_{slug(it.get('number'))}"
+                q = {"id": qid, "course_id": cid, "source_kind": kind, "from_source": sid, "exam": exam, "year": year,
+                     "number": str(it.get("number")), "marks": it.get("marks"), "paper_marks": paper.get("paper_marks"),
+                     "format": it.get("format") if it.get("format") in FORMATS else "short",
+                     "review": {"status": "proposed", "tagged_by": "claude-sonnet"}}
+                if parent is not None and id(parent) in stem_of:
+                    q["stem"] = stem_of[id(parent)]
+                if not (isinstance(q["marks"], (int, float)) and isinstance(q["paper_marks"], (int, float))
+                        and q["marks"] <= q["paper_marks"]):
+                    q["marks"] = q["marks"] if isinstance(q["marks"], (int, float)) else None
+                    if q["marks"] is not None and isinstance(q["paper_marks"], (int, float)) and q["marks"] > q["paper_marks"]:
+                        q["marks"] = None
+                        dropped["marks_blanked"] += 1
+                tests = links(it.get("tests"), leaves, dropped, qid, True)
+                qtext[qid] = text[p:ends[id(it)]].strip()
+                bucket = qfiles[(branches[cid], cid)]
+                if any(x["id"] == qid for x in bucket["questions"] + bucket["unmatched"]):
+                    dropped["duplicate_question_id"] += 1
+                    continue
+                if tests:
+                    bucket["questions"].append({**q, "tests": tests})
+                else:
+                    bucket["unmatched"].append({**q, "missing": it.get("missing")})
+
+    # notes
+    chunks = {}
+    for f in CHUNK_DIR.glob("*.json"):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if d["kind"] == "notes":
+            chunks.update({(d["sha"], p["pid"]): p for p in d["pieces"]})
+    missing_notes = defaultdict(int)
+    for (sha, pid), (r, cid, tier) in note_tags(TIERS).items():
+        piece = chunks.get((sha, pid))
+        if piece is None or cid not in branches:
+            dropped["note_without_chunk"] += 1
+            continue
+        if r.get("junk"):
+            dropped["junk_note"] += 1
+            continue
+        # id from the text, not the chunk's position, so re-chunking keeps ids (and approvals) stable
+        nid = f"n_{slug(cid)}_{sha[:6]}_{hashlib.sha256(piece['text'].encode('utf-8')).hexdigest()[:8]}"
+        covers = links(r.get("covers"), leaves, dropped, nid, False)
+        if not covers:
+            missing_notes[(cid, (r.get("missing") or "unspecified").lower()[:60])] += 1
+            continue
+        if nid in ntext:
+            dropped["duplicate_note_text"] += 1
+            continue
+        sid = source(sha, "notes", cid, f"{cid} notes")
+        nfiles[(branches[cid], cid)].append({"id": nid, "course_id": cid, "from_source": sid, "title": piece["title"],
+                                             "pages": piece["pages"], "covers": covers,
+                                             "review": {"status": "proposed", "tagged_by": r.get("tagged_by", "claude-sonnet"),
+                                                        "tagged_from": tier}})
+        ntext[nid] = piece["text"]
+        dropped[f"notes_from_{tier}"] += 1
+
+    # mark the weaker copy of notes that repeat the same slides in another deck
+    all_notes = [n for notes in nfiles.values() for n in notes]
+    _, drop_of = find_duplicates(ntext, [n["id"] for n in all_notes])
+    for n in all_notes:
+        if n["id"] in drop_of:
+            n["duplicate_of"] = drop_of[n["id"]]
+    dropped["notes_marked_duplicate"] = len(drop_of)
+
+    # write: a run with FUNDA_SFX set writes to work/kg<sfx> and work/06_text<sfx>, never over kg/ or work/06_text
+    out_kg = KG if not SFX else WORK / f"kg{SFX}"
+    out_text = WORK / f"06_text{SFX}"
+    for d in out_kg.glob("*/questions"):
+        for p in d.glob("*.json"):
+            p.unlink()
+    for d in out_kg.glob("*/notes"):
+        for p in d.glob("*.json"):
+            p.unlink()
+    out_kg.mkdir(parents=True, exist_ok=True)
+    (out_kg / "sources.json").write_text(json.dumps(sorted(sources.values(), key=lambda s: s["id"]), indent=1) + "\n", encoding="utf-8")
+    for (br, cid), f in qfiles.items():
+        (out_kg / br / "questions").mkdir(parents=True, exist_ok=True)
+        (out_kg / br / "questions" / f"{cid}.json").write_text(json.dumps(f, indent=1) + "\n", encoding="utf-8")
+    for (br, cid), notes in nfiles.items():
+        (out_kg / br / "notes").mkdir(parents=True, exist_ok=True)
+        (out_kg / br / "notes" / f"{cid}.json").write_text(json.dumps(notes, indent=1) + "\n", encoding="utf-8")
+    out_text.mkdir(exist_ok=True)
+    (out_text / "questions.json").write_text(json.dumps(qtext, indent=1, ensure_ascii=False), encoding="utf-8")
+    (out_text / "notes.json").write_text(json.dumps(ntext, indent=1, ensure_ascii=False), encoding="utf-8")
+    (TAG_ROOT / "missing_concepts.json").write_text(json.dumps(
+        [{"course_id": c, "concept": m, "note_chunks": n} for (c, m), n in sorted(missing_notes.items(), key=lambda x: -x[1])],
+        indent=1), encoding="utf-8")
+    nq = sum(len(f["questions"]) for f in qfiles.values())
+    nu = sum(len(f["unmatched"]) for f in qfiles.values())
+    print(f"sources {len(sources)}, questions {nq} (+{nu} unmatched), stems {sum(len(f['stems']) for f in qfiles.values())}, "
+          f"notes {sum(len(v) for v in nfiles.values())}, untagged note chunks {sum(missing_notes.values())}")
+    print("changed, dropped and counted:", dict(dropped))
+
+
+if __name__ == "__main__":
+    main()

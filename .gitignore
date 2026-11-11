@@ -7,3 +7,11 @@
 .anonymity-local
 .bias-local
 .coach-local.yaml
+
+# pipeline intermediates (OCR output, chunks): never commit
+work/
+__pycache__/
+
+# raw source files (exam papers, notes, rules) and local setup notes: never commit
+Internal Scrapped Data/
+docs/SETUP-windows.md
