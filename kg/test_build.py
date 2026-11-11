@@ -1,0 +1,179 @@
+"""Run: python -m unittest kg/test_build.py"""
+import json
+import unittest
+from pathlib import Path
+
+from kg.build import build, check_items, check_questions, load_items, module_for
+
+HERE = Path(__file__).parent
+
+
+def course(cid, sem, topics):
+    return {"course_id": cid, "course_name": cid, "course_type": "Core", "semester": sem,
+            "ltpc": "3-0-0-3", "credits": 3, "topics": topics}
+
+
+class RealData(unittest.TestCase):
+    def test_courses_build_clean(self):
+        courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/courses/*.json"))]
+        graph, ontology, modules, errors = build(courses)
+        self.assertEqual(errors, [])
+        leaf_ids = {n["id"] for n in graph["nodes"] if n["is_leaf"]}
+        for m in modules:
+            self.assertTrue(set(m["teaches_micro"]) <= leaf_ids)
+            self.assertFalse(set(m["requires_micro"]) & set(m["teaches_micro"]))
+
+
+class Rules(unittest.TestCase):
+    def test_shared_node_rolls_up_into_both_courses(self):
+        a = course("A1", 1, [{"id": "t1", "name": "T1", "children": [{"id": "x", "name": "X"}]}])
+        b = course("B1", 2, [{"id": "t2", "name": "T2", "children": [{"ref": "x"}, {"id": "y", "name": "Y", "requires": ["x"]}]}])
+        _, ontology, modules, errors = build([a, b])
+        self.assertEqual(errors, [])
+        self.assertEqual(ontology, {"t1": ["x"], "t2": ["x", "y"]})
+        self.assertEqual(modules[1]["requires_micro"], [])  # x is taught in the same module
+
+    def test_requires_on_a_topic_expands_to_its_leaves(self):
+        a = course("A1", 1, [{"id": "t1", "name": "T1", "children": [{"id": "x", "name": "X"}, {"id": "z", "name": "Z"}]},
+                             {"id": "t2", "name": "T2", "children": [{"id": "y", "name": "Y", "requires": ["t1"]}]}])
+        _, _, modules, errors = build([a])
+        self.assertEqual(errors, [])
+        self.assertEqual(modules[1]["requires_micro"], ["x", "z"])
+
+    def test_rejects_requires_cycle(self):
+        a = course("A1", 1, [{"id": "t", "name": "T", "children": [
+            {"id": "x", "name": "X", "requires": ["y"]}, {"id": "y", "name": "Y", "requires": ["x"]}]}])
+        self.assertIn("requires cycle among: x, y", build([a])[3])
+
+    def test_rejects_requiring_own_ancestor(self):
+        a = course("A1", 1, [{"id": "t", "name": "T", "children": [{"id": "x", "name": "X", "requires": ["t"]}]}])
+        self.assertTrue(build([a])[3][0].startswith("requires cycle"))
+
+    def test_rejects_ref_to_ancestor(self):
+        a = course("A1", 1, [{"id": "t", "name": "T", "children": [{"ref": "t"}]}])
+        self.assertTrue(build([a])[3][0].startswith("part_of cycle"))
+
+    def test_rejects_unknown_ids_and_duplicates(self):
+        a = course("A1", 1, [{"id": "t", "name": "T", "children": [
+            {"ref": "nope"}, {"id": "x", "name": "X", "requires": ["gone"]}, {"id": "x", "name": "X2"}]}])
+        errors = build([a])[3]
+        self.assertIn("t: ref to unknown node 'nope'", errors)
+        self.assertIn("x: requires unknown node 'gone'", errors)
+        self.assertTrue(any("defined twice" in e for e in errors))
+
+    def test_rejects_prerequisite_from_a_later_semester(self):
+        a = course("A1", 1, [{"id": "t1", "name": "T1", "children": [{"id": "x", "name": "X", "requires": ["y"]}]}])
+        b = course("B1", 2, [{"id": "t2", "name": "T2", "children": [{"id": "y", "name": "Y"}]}])
+        self.assertEqual(build([a, b])[3], ["x (sem 1) requires y (sem 2): taught later"])
+
+
+class Electives(unittest.TestCase):
+    def test_rejects_prerequisite_from_another_elective(self):
+        a = course("E1", 6, [{"id": "t1", "name": "T1", "children": [{"id": "x", "name": "X"}]}])
+        a["course_type"] = "DE"
+        b = course("E2", 7, [{"id": "t2", "name": "T2", "children": [{"id": "y", "name": "Y", "requires": ["x"]}]}])
+        self.assertEqual(build([a, b])[3], ["y (E2) requires x from elective E1: ref it here or require a core skill"])
+
+    def test_allows_it_when_the_course_refs_the_skill(self):
+        a = course("E1", 6, [{"id": "t1", "name": "T1", "children": [{"id": "x", "name": "X"}]}])
+        a["course_type"] = "DE"
+        b = course("E2", 7, [{"id": "t2", "name": "T2", "children": [{"ref": "x"}, {"id": "y", "name": "Y", "requires": ["x"]}]}])
+        self.assertEqual(build([a, b])[3], [])
+
+
+class Questions(unittest.TestCase):
+    modules = [{"node_id": "A1_M1"}]
+
+    def test_valid_question(self):
+        q = {"question_id": "q1", "parent_node_id": "A1_M1", "tested_micro_skills": ["x"], "difficulty_weight": 0.5}
+        self.assertEqual(check_questions([q], self.modules, {"x"}), [])
+
+    def test_bad_question(self):
+        q = {"question_id": "q1", "parent_node_id": "A1_M9", "tested_micro_skills": ["t"], "difficulty_weight": 2}
+        self.assertEqual(len(check_questions([q, q], self.modules, {"x"})), 7)
+
+
+class Items(unittest.TestCase):
+    """Question and note layers: kg/*/questions/*.json, kg/*/notes/*.json, kg/sources.json."""
+    sources = [{"id": "src_a"}]
+    leaves = {"x", "y"}
+
+    def q(self, **kw):
+        base = {"id": "q_a_1", "course_id": "A1", "source_kind": "pyq", "from_source": "src_a", "format": "short",
+                "tests": [{"skill": "x", "w": 0.6}, {"skill": "y", "w": 0.4}], "review": {"status": "proposed"}}
+        return {**base, **kw}
+
+    def check(self, questions=(), notes=(), stems=()):
+        return check_items(self.sources, {"q.json": {"stems": list(stems), "questions": list(questions)}},
+                           {"n.json": list(notes)}, self.leaves, {"tech-1"})
+
+    def test_valid_question_and_note(self):
+        n = {"id": "n_a_1", "course_id": "A1", "from_source": "src_a", "covers": [{"skill": "x", "w": 0.8}],
+             "review": {"status": "approved", "by": "tech-1"}}
+        self.assertEqual(self.check([self.q(stem="s1")], [n], [{"id": "s1", "from_source": "src_a", "review": {"status": "proposed"}}]), [])
+
+    def test_tests_must_be_leaf_skills_with_weights_summing_to_one(self):
+        errs = self.check([self.q(tests=[{"skill": "topic", "w": 0.5}, {"skill": "x", "w": 0.2}])])
+        self.assertTrue(any("not a leaf skill" in e for e in errs))
+        self.assertTrue(any("sum to 0.70" in e for e in errs))
+
+    def test_empty_tests_unknown_source_and_bad_format_fail(self):
+        errs = self.check([self.q(tests=[], from_source="src_zz", format="essay")])
+        self.assertEqual(len(errs), 4)  # empty tests, weight sum 0, unknown source, format
+
+    def test_derived_needs_a_known_note_and_pyq_must_not_have_one(self):
+        self.assertTrue(self.check([self.q(source_kind="derived")]))
+        self.assertTrue(self.check([self.q(derived_from="n_missing")]))
+
+    def test_approved_needs_a_team_handle(self):
+        errs = self.check([self.q(review={"status": "approved", "by": "someone"})])
+        self.assertTrue(any("handle" in e for e in errs))
+
+    def test_note_covers_cannot_exceed_one(self):
+        n = {"id": "n_a_1", "from_source": "src_a", "covers": [{"skill": "x", "w": 0.8}, {"skill": "y", "w": 0.5}],
+             "review": {"status": "proposed"}}
+        self.assertTrue(any("more than 1" in e for e in self.check(notes=[n])))
+
+    def test_skill_definitions_checked(self):
+        from kg.build import check_definitions
+        ok = {"x": {"definition": "Find a key in a sorted array by halving the range.", "review": {"status": "proposed"}}}
+        self.assertEqual(check_definitions(ok, self.leaves, {"tech-1"}), [])
+        bad = {"zz": {"definition": "too short", "review": {"status": "proposed"}},
+               "y": {"definition": "A perfectly fine sentence with enough words in it.", "review": {"status": "approved", "by": "nobody"}}}
+        errs = check_definitions(bad, self.leaves, {"tech-1"})
+        self.assertEqual(len(errs), 3)  # not a leaf, too short, approved by a non-handle
+
+    def test_duplicate_of_must_name_a_kept_note(self):
+        def note(i, **kw):
+            return {"id": i, "from_source": "src_a", "covers": [{"skill": "x", "w": 0.8}],
+                    "review": {"status": "proposed"}, **kw}
+        self.assertEqual(self.check(notes=[note("n_a_1"), note("n_a_2", duplicate_of="n_a_1")]), [])
+        self.assertTrue(any("another existing note" in e for e in self.check(notes=[note("n_a_1", duplicate_of="n_zz")])))
+        self.assertTrue(any("another existing note" in e for e in self.check(notes=[note("n_a_1", duplicate_of="n_a_1")])))
+        chain = self.check(notes=[note("n_a_1"), note("n_a_2", duplicate_of="n_a_1"), note("n_a_3", duplicate_of="n_a_2")])
+        self.assertTrue(any("itself a duplicate" in e for e in chain))
+
+    def test_duplicate_ids_and_unknown_stem_fail(self):
+        errs = self.check([self.q(stem="nope"), self.q()])
+        self.assertTrue(any("duplicate id" in e for e in errs))
+        self.assertTrue(any("stem" in e for e in errs))
+
+    def test_parent_module_is_the_course_module_with_most_overlap(self):
+        mods = [{"node_id": "A1_M1", "course_id": "A1", "teaches_micro": ["x"]},
+                {"node_id": "A1_M2", "course_id": "A1", "teaches_micro": ["y", "z"]},
+                {"node_id": "B1_M1", "course_id": "B1", "teaches_micro": ["w"]}]
+        self.assertEqual(module_for(["y", "z"], "A1", mods), "A1_M2")
+        self.assertEqual(module_for(["w"], "A1", mods), "B1_M1")  # skill from another course
+
+
+class RealItems(unittest.TestCase):
+    def test_question_and_note_files_pass_every_rule(self):
+        courses = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/courses/*.json"))]
+        graph, _, _, _ = build(courses)
+        leaf_ids = {n["id"] for n in graph["nodes"] if n["is_leaf"]}
+        sources, qfiles, nfiles = load_items()
+        self.assertEqual(check_items(sources, qfiles, nfiles, leaf_ids, {"tech-lead", "product-lead", "tech-1"}), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
