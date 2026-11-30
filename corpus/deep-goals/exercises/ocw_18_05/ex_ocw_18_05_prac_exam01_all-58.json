@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-58",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 58. Let  and  be two continuous random variables with joint pdf\n(, ) = 2(1 + ) for 0    3 and 0    3,\nand (, ) = 0 otherwise. (a) Find the value of . (b) Find the probability  (1    2, 0    1). (c) Determine the joint cdf,  (, ), of  and  for  and  between 0 and 3. (d) Find marginal cdf () for  between 0 and 3. (e) Find the marginal pdf () directly from  (, ) and check that it is the derivative of (). (f) Are  and  independent?\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n11",
+  "answer": "Solution: (a) Total probability must be 1, so\n\n1 =   (, )   =   (2 + 22 3 3 3 3 )   =   243 ,\n\n00\n\n00\n\n2\n\n(Here we skipped showing the arithmetic of the integration) Therefore,  = 2 . 243\n(b)\n\n21\n (1    2, 0    1) =   (, )\n10 2 1\n=   (2 + 22)\n10\n=   35 18\n= 70  0.016 4374\n\n(c) For 0    3 and 0    3. we have\n\n   (, ) =   (, )  =  ( 32 + 33 )\n\n00\n\n6\n\n9\n\n(d) Since  = 3 is the maximum value for  , we have\n\n 93 () =  (, 3) =  ( + 33) = 9  3 = 3\n\n6\n\n2\n\n27\n\n(e) For 0    3, we have, by integrating over the entire range for ,\n\n3 () =  (, )  = 2 ( 32 + 33 ) =  27 2 = 1 2.\n\n0\n\n23\n\n2\n\n9\n\nThis is consistent with (c) because  (3/27) = 2/9.\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n28\n\n(f) Since  (, ) separates into a product as a function of  times a function of  we know  and  are independent.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

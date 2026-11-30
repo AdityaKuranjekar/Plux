@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. Suppose you pick two cards from a deck of 52 playing cards. What is the probability that they are both queens?",
+  "answer": "?\n\nSolution: Using choices (order doesn't matter):\n\nNumber of ways to pick 2 queens: (4). Number of ways to pick 2 cards: (52).\n\n2\n\n2\n\nAll choices of 2 cards are equally likely.\n\n(4) So, probability of 2 queens = 252\n(2)\n\nUsing permutations (order matters):\nNumber of ways to pick the first queen: 4. No. of ways to pick the second queen: 3.\nNumber of ways to pick the first card: 52. No. of ways to pick the second card: 51. All arrangements of 2 cards are equally likely. So, probability of 2 queens: 5251 43 .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

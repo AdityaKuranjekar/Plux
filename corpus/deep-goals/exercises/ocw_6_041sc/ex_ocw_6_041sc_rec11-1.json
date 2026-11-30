@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec11-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec11",
+ "doc_type": "exercise",
+ "prompt": "Let X be a discrete random variable that takes the values 1 with probability p and −1 with probability 1 − p. Let Y be a continuous random variable independent of X with the Laplacian (two-sided exponential) distribution fY (y) = 12 λe−λ|y|, and let Z = X + Y . Find P(X = 1 | Z = z). Check that the expression obtained makes sense for p → 0+, p → 1−, λ → 0+, and λ → ∞.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/c19ea2535196645d8b5c8c3c20884700_MIT6_041SCF13_rec11_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "continuous-random-variables",
+  "discrete-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

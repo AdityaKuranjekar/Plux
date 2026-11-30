@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:rec13-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec13",
+ "doc_type": "exercise",
+ "prompt": "Let X, Y , and Z be discrete random variables. Show the following generalizations of the law of iterated expectations. (a) E[Z] = E�E[Z | X, Y ]�. (b) E[Z | X] = E�E[Z | X, Y ] | X�. (c) E[Z] = E�E�E[Z | X, Y ] | X��.",
+ "answer": "(a) We begin by writing the definition for E[Z | X, Y ] � E[Z | X = x, Y = y] = zpZ|X,Y (z | x, y) Since E[Z | X, Y ] is a function of the random variables X and Y , and is equal to E[Z | X = x, Y = y] whenever X = x and Y = y, which happens with probability pX,Y (x, y), using the expected value rule, we have E E[Z | X, Y ] = E[Z | X = x, Y = y]pX,Y (x, y) xy zpZ|X,Y (z | x, y)pX,Y (x, y) xy z zpX,Y,Z(x, y, z) xy z (b) We start with the definition for E[Z | X, Y ] which is a function of the random variables X and Y , and is equal to E[Z | X = x, Y = y] whenever X = x and Y = y, so � E[Z | X = x, Y = y] = zpZ|X,Y (z | x, y) Proceeding as above, but conditioning on the event X = x, we have E E[Z | X, Y = y] | X = x = E[Z | X = x, Y = y]pY |X (y | x) zpZ|X,Y (z | x, y)pY |X (y | x) yz zpY,Z|X(y, z | x) yz = E[Z | X = x] Since this is true for all possible values of x, we have E�E[Z | Y, X] | X� = E[Z | X]. (c) We take expectations of both sides of the formula in part (b) to obtain E�E[Z | X]� = E�E�E[Z | X, Y ] | X��. By the law of iterated expectations, the left-hand side above is E[Z], which establishes the desired result.",
+ "tests": [],
+ "solution_ref": "recitations/solutions/8ba4d6a5a579d6bf815d9db3b830f1c3_MIT6_041SCF13_rec13_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "discrete-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

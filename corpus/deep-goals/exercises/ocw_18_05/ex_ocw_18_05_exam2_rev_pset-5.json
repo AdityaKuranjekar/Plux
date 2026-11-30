@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam2_rev_pset-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam2_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. Suppose   binomial(30, ),  = 12. If we have a prior  ()  Beta(1, 1) find the posterior for .",
+  "answer": ".\n\nSolution: To be able to talk about this, let's call  the number of successes. So the data is 12 successes and 18 failures. We know how a Beta prior updates with a binomial likelihood: Prior ()  Beta(1, 1) gives posterior ( |  = 12)  Beta(13, 19).\n\nAlternate method. We can also do this with a table. Notice that we don't bother to specify the normalizing constants since the posterior has the form of a Beta(13,19) distribution.\n\nHypothesis\nTotal\n\nPrior  ()  10(1 - )0\n1\n\nLikelihood ( = 12|) 212(1 - )18\n\nBayes numerator 312(1 - )18   = 1 312(1 - )1\n0\n\nposterior ( |  = 6) 412(1 - )18\n1",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam2_rev_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

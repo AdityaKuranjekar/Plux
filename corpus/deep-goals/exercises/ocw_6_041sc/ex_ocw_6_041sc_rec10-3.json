@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec10-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec10",
+ "doc_type": "exercise",
+ "prompt": "Provide clear reasoning; partial credit is possible A casino game using a fair 4-sided die (with labels 1, 2, 3, and 4) is offered in which a basic game has 1 or 2 die rolls: – If the first roll is a 1, 2, or 3, the player wins the amount of the die roll, in dollars, and the game is over. – If the first roll is a 4, the player wins $2 and the amount of a second (“bonus”) die roll in dollars. Let X be the payoff in dollars of the basic game. 3.1. Find the PMF of X, pX(x). 3.2. Find E[X]. 3.3. Find the conditional PMF of the result of the first die roll given that X = 3. (Use a reasonable notation that you define explicitly.) 3.4. Now consider an extended game that can have any number of bonus rolls. Specifically: ∗ Any roll of a 1, 2, or 3 results in the player winning the amount of the die roll, in dollars, and the termination of the game. ∗ Any roll of a 4 results in the player winning $2 and continuation of the game. Let Y denote the payoff in dollars of the extended game. Find E[Y ].",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/b758eed8104e121af3f897da6127acbb_MIT6_041SCF13_rec10_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "discrete-random-variables",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

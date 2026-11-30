@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class11_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class11_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Learning from data � A certain disease has a prevalence of 0.005. � A screening test has 2% false positives an 1% false negatives. Suppose a random patient is screened and has a positive test. (a) Represent this information with a tree and use Bayes' theorem to compute the probabilities the patient does and doesn't have the disease. (b) Identify the data, hypotheses, likelihoods, prior probabilities and posterior probabilities. (c) Make a full likelihood table containing all hypotheses and possible test data. (d) Redo the computation using a Bayesian update table. Match the terms in your table to the terms in your previous calculation.",
+  "answer": ". Solution: (a) Tree based Bayes computation Let + mean the patient has the disease and - they don't. Let +: they test positive and - they test negative. We can organize this in a tree:\n\n0.005\n\n+\n\n0.99\n\n0.01\n\n0.995\n\n-\n\n0.02\n\n0.98\n\n+\n\n-\n\n+\n\n-\n\nBayes' theorem says  (+ | +) =  (+ | +) (+)  ( . +)\n\n1\n\nUsing the tree, the total probability\n (+) =  (+ | +) (+) +  (+ | -) (-) = 0.99  0.005 + 0.02  0.995 = 0.02485\nSo,\n (+ | +) =  (+ | +) (+)  ( = 0.99  0.005 = 0.199 +) 0.02485  (- | +) =  (+ | -) (-)  ( = 0.02  0.995 = 0.801 +) 0.02485 The positive test greatly increases the probability of +, but it is still much less probable than -. (b) Terminology Data: The data are the results of the experiment. In this case, the positive test. Hypotheses: The hypotheses are the possible answers to the question being asked. In this case they are + the patient has the disease; - they don't. Likelihoods: The likelihood given a hypothesis is the probability of the data given that hypothesis. In this case there are two likelihoods, one for each hypothesis\n (+ | +) = 0.99 and  (+ | -) = 0.02.\nWe repeat: the likelihood is a probability given the hypothesis, not a probability of the hypothesis. Prior probabilities of the hypotheses: The priors are the probabilities of the hypotheses prior to collecting data. In this case,\n (+) = 0.005 and  (-) = 0.995\nPosterior probabilities of the hypotheses: The posteriors are the probabilities of the hypotheses given the data. In this case\n (+ | +) = 0.199 and  (- | +) = 0.801.\n\nPosterior Likelihood Prior  (+ | +) =  (+ | +)   (+)  (+)\nTotal probability of the data\n\n(c) Full likelihood table\n\nThe table holds likelihoods  (|) for every possible hypothesis and data combination.\n\nhypothesis\ndisease state\n+ -\n\nlikelihood  (|)\n\n (+|)  (-|)\n\n0.99\n\n0.01\n\n0.02\n\n0.98\n\nNotice in the table below that the  (+ | ) column is exactly the likelihood column in the Bayesian update table.\n\n(d) Calculation using a Bayesian update table\n\n = hypothesis: + (patient has disease); - (they don't).\n\nData: + (positive screening test).\n\nhypothesis  + - total\nData  = +\n\nprior  () 0.005 0.995\n1\n\nlikelihood\n (+|) 0.99 0.02\nNO SUM\n\nBayes numerator  (+|) ()\n0.00495 0.0199  (+) = 0.02485\n\nposterior\n (|+) 0.199 0.801\n1\n\nTotal probability:  (+) = sum of Bayes numerator column = 0.02485 Bayes' theorem:  (|+) =  (+|) ()  ( = likelihood � prior +) total prob. of data",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class11_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

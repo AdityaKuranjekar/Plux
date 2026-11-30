@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:tut07-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut07",
+ "doc_type": "exercise",
+ "prompt": "Alice and Bob alternate playing at the casino table. (Alice starts and plays at odd times i = 1, 3, . . .; Bob plays at even times i = 2, 4, . . ..) At each time i, the net gain of whoever is playing is a random variable Gi with the following PMF: g = −2, g = 1, g = 3, otherwise Assume that the net gains at different times are independent. We refer to an outcome of −2 as a “loss.” (a) They keep gambling until the first time where a loss by Bob immediately follows a loss by Alice. Write down the PMF of the total number of rounds played. (A round consists of two plays, one by Alice and then one by Bob.) (b) Write down the PMF for Z, defined as the time at which Bob has his third loss. (c) Let N be the number of rounds until each one of them has won at least once. Find E[N ].",
+ "answer": "(a) For each round, the probability that both Alice and Bob have a loss is 13 · 13 = 19 . Let random variable X represent the total number of rounds played until the first time where they both have a loss. Then X is a geometric random variable with parameter p = 1/9 and has the following PMF. pX (x) = (1 − p)x−1p = , � 8 �x−1� 1 � x = 1, 2, . . . (b) First, consider the number of games, K3 Bob played until his third loss. Random variable K3 is a Pascal random variable and has the following PMF. �k − 1�� 1 �3� 2 �k−3 pK3(k) = k = 3, 4, 5, · · · In this question, we are interested in another random variable Z defined as the time at which Bob has his third loss. Note that Z = 2K3. By changing variables, we obtain z = 6, 8, 10, · · · (c) Let A be the event that Alice wins, and Let B be the event that Bob wins. The event A ∪ B is then the event that either A wins or B wins or both A and B win, and the event A ∩ B is the event that both A and B win. Suppose we observe this gambling process, and let U be a random variable indicating the number of rounds we see until at least one of them wins. Random variable is geometric random variable with parameter Consider another random variable V representing the number of additional rounds we have to observe until the other wins. If both Alice and Bob win at the U th round, then V = 0. This occurs with probability P (A ∩ B|A ∪ B) = 3 3 8 . If Alice wins the U th round, then the time V until Bob wins is a geometric random variable with parameter p = 1/2 + 1/6 = 2/3. This occurs with probability P (A ∩ Bc|A ∪ B) = 3 3 8 . Likewise, if Bob wins the U th round, then the time V until Alice wins is a geometric random variable with parameter p = 1/2 + 1/6 = 2/3. This occurs with probability P (B ∩ Ac|A ∪ B) = .The number of rounds until each one of them has won at least once, N is The expectation of N is then: E[N ] = E[U ] + E[V ] = 81 + 0 · P (A ∩ B|A ∪ B) + 21 P (A|A ∪ B) + 21 P (B|A ∪ B) 3 3 3 1 2 3 3 3 1 2 = 9/8 + 8 + 8 There is another approach to this problem. Consider the following partition. A1: both win first round A2:Only Alice wins first round A3: Only Bob wins first round A4: both lose first round Event occurs with probability Event occurs with probability Event A3 occurs with probability 13 · 23 . Event A4 occurs with probability 13 · 13 . When event A2 (A3) occurs, the distribution on the time until Bob (Alice) wins is a geometric random variable with mean 21 . When event A4 occurs, the additional time until Alice and Bob win is distributed identically to that at time 0 by the fresh-start property. By the total expectation theorem, E[N ] = E[N |A1]P (A1) + E[N |A2]P (A2) + E[N |A3]P (A3)E[N ] + E[N |A4]P (A4) �2 2� � 1� �1 2� �1 2� = 1 · · + 1 + 2 · + · + · + (1 + E[N ]) · · Solving for E[N ], we get E[N ] = 158 .",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/6cf22e5593f6efab8653211e275cca12_MIT6_041SCF13_tut07_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "discrete-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

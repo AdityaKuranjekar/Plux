@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset09-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset09",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. (10 pts.) (Chi-squared for categorical data) Jon and Jerry spent a fortune on dice and and bent coins for 18.05, so they decide to submit an invoice to the math department for reimbursement. The math department suspects that their six figure expense report is made up, so they call you to test the data for fraud. You do some research and learn that accounting data should follow something called Benford's law. This states that the relative frequency of the first digits of each entry should have the following distribution:\n\nFirst digit\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\nprobability () 0.301 0.176 0.125 0.097 0.079 0.067 0.058 0.051 0.046\n\nYou go back to the math department and tell them that the only data you need is the counts of all the first digits in their invoice. They are skeptical, but they know you have taken 18.05 and, so, must know what you are doing. They give you the following counts.\n\nFirst digit  1 2 3 4 5 6 7 8 9\n\ncount\n\n7 13 12 9 9 13 11 10 16\n\nThe math department doesn't want to unjustly accuse Jon and Jerry, so they ask you to test at 0.001 significance level. Run a significance test to see how well this data fits Benford's distribution and make a recommendation to the math department.\n\nSee https://en.wikipedia.org/wiki/Benford%27s_law",
+  "answer": "Solution: We do a 2 test of goodness of fit comparing the observed counts with the counts expected from Benford's distribution.\n\nYou can use either test statistic\n\n = 2   ln (   ) .\nor 2 =  ( - )2\nwhere  are the observed counts and  are the expected counts from Benford's distribution. The total count = 100.\n\nFirst digit  observed expected\n2 components\n\n1 7 30.103 17.731\n\n2 13 17.609 1.206\n\n3 12 12.494 0.200\n\n4 9 9.691 0.049\n\n5 9 7.918 0.148\n\n6 13 6.695 5.939\n\n7 11 5.7992 4.664\n\n8 10 5.1153 4.665\n\n9 16 4.5757 28.523\n\nThe 2-statistics are  = 56.3919 and 2 = 62.6998. There are 9 cells that must sum to 100 so the degrees of freedom = 8. The -value using  is\n\n =  (G test stat > 56.3919 | 0) = 1-pchisq(56.3919, 8) = 2.4 � 10-9 The -value using 2\n\n =  (X2 test stat > 62.6998 | 0) = 1-pchisq(62.6998, 8) = 1.4 � 10-10\nSince  <  we reject 0 in favor of the notion that Jon and Jerry were trying to embezzle money.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset09_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

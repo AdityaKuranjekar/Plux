@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-25",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 25. Suppose  and  are events with 0 <  () < 1 and 0 <  () < 1. (a) If  and  are disjoint can they be independent? (b) If  and  are independent can they be disjoint? (c) If    can they be independent?\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n5\n\n4 Expectation and Variance",
+  "answer": "Solution: The answer to all three parts is `No'. Each of these answers relies on the fact that the probabilities of  and  are strictly between 0 and 1. To show  and  are not independent we need to show either  (  )   ()   () or  (|)   (). (a) No, they cannot be independent:    =    (  ) = 0   ()   (). (b) No, they cannot be disjoint: same reason as in part (a). (c) No, they cannot be independent:        =    (  ) =  () >  ()   (). The last inequality follows because  () < 1.\n\n4 Expectation and Variance",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

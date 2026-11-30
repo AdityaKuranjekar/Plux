@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:pset05-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset05",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. (35: 5,10,5,10,5 pts.) Aching joints Suppose  and  have joint pdf (, ) = (2 + ) on [0, 1] � [0, 1].\n(a) Find  and the joint cdf  (, ).\n(b) Find the marginal cumulative distribution functions  and  and the marginal pdf  and  . (c) Find [] and Var().\n(d) Find the covariance and correlation of  and  .\n(e) Are  and  independent?",
+  "answer": "Solution: We have\n\n1 =   (2 + ) =   2 1 1 1 +   =  ( 1 + 1 ) = 7 .\n\n00\n\n0\n\n2\n\n3 4 12\n\nThus,  = 12 . We have: 7\n\n (, ) =  (  ,   ) = 12   2   +\n\n70 0\n\n= 12   2 + 2\n\n70\n\n2\n\n= 12 ( 3 + 22 ) .\n\n7 3\n\n4\n\n(b) Find the marginal cumulative distribution functions  and  and the marginal pdf  and  . Solution: The marginal cdf's are:\n12 3 2 () =  (, 1) = ( + )\n73 4\n12  2  () =  (1, ) = ( + ) .\n73 4\n\nThe marginal pdf's are found by differentiating the marginal cdf:\n\n() = 127 (2 + 2 )  () = 127 ( 13 + 2 ) .\n\nWe could also have found them by integrating the joint pdf:\n\n1  12 () =  (, )  = (2 +  )\n\n0\n\n7\n\n2\n\n1 12 1   () =  (, )  = ( + ) .\n\n0\n\n73 2\n\n(c) Find [] and Var(). Solution: The computation is slightly easier if we use the formula Var() = [2]-[]2.\n\n1 [] =   12 ()  =   (2 1 +  )  =\n\n0\n\n7 0\n\n2\n\n[2] =  2 1  39 ()  =  0.5571.\n\n0\n\n70\n\n12 ( 1 + 1 ) = 74 6\n\n5  0.7143 7\n\n1\n\nThus Var() = [2] - []2  0.0469 .\n\n(d) Find the covariance and correlation of  and  .\n\nSolution: First we'll need [ ] and Var[ ]. The computations are similar to those in part (c).\n\n1 12 1 1  4 [ ] =   ()  =   ( + )  =  0.5714\n\n0\n\n70 3 2\n\n7\n\n[ 2] =  2 1  12  () =  2 1 ( 1 +  )  = 17  0.4048\n\n0\n\n7 0\n\n32\n\n42\n\nVar( ) = [ 2] - [ ]2  0.0782\n\nNow, covariance is defined as Cov(,  ) = [( - )( -  )]. We could compute this directly, but it's slightly easier to use the formula Cov(,  ) = [ ] - [][ ].\n\n1 1 [ ] =   (, )   = 12   3 + 22 1 1   = 17  0.4048\n\n00\n\n70 0\n\n42\n\nCov(,  ) = [ ] - [][ ]  -0.0034\n\nCor(,  ) = Cov(,  ) = -0.0561\n\n(e) Are  and  independent?\nSolution: No they are not independent. We can see this in two ways. First, their joint pdf is not the product of the marginal pdfs. Second, their covariance is not 0.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset05_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

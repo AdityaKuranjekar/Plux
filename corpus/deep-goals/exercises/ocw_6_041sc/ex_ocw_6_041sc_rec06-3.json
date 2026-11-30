@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec06-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec06",
+ "doc_type": "exercise",
+ "prompt": "Example 2.17. Variance of the geometric distribution. You write a software program over and over, and each time there is probability p that it works correctly, independent of previous attempts. What is the variance of X, the number of tries until the program works correctly? Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/f88c8cdefe2ab4e818dc29b231aec685_MIT6_041SCF13_rec06_sol.pdf",
+ "skills": [
+  "probability",
+  "variance",
+  "joint-distributions",
+  "discrete-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

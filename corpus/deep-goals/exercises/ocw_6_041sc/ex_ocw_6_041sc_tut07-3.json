@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:tut07-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut07",
+ "doc_type": "exercise",
+ "prompt": "A train bridge is constructed across a wide river. Trains arrive at the bridge according to a Poisson process of rate λ = 3 per day. (a) If a train arrives on day 0, find the probability that there will be no trains on days 1, 2, and 3. (b) Find the probability that the next train to arrive after the first train on day 0, takes more than 3 days to arrive. (c) Find the probability that no trains arrive in the first 2 days, but 4 trains arrive on the 4th day. (d) Find the probability that it takes more than 2 days for the 5th train to arrive at the bridge. Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": "(a) The number of trains arriving on days 1, 2, and 3 is independent of the number of trains arriving on day 0. Let N denote the total number of trains that arrive on days 1, 2, and 3. Then N is a Poisson random variable with parameter 3λ = 9, and we have P (no train on days 1,2,3 | one train on day 1) = P (no train on days 1,2,3) = P (N = 0) = e−990 (b) The event that the next arrival is more than three days after the train arrival on day 0 is the same as the event that there are zero arrivals in the three days after the train arrival on day 0. Therefore the required probability is the same as that found in part (a), namely, e−9. (c) The number of trains arriving in the first 2 days is independent of the number of trains arriving on day",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/6cf22e5593f6efab8653211e275cca12_MIT6_041SCF13_tut07_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "partial"
+}

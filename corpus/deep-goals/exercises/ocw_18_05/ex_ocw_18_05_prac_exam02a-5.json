@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. (a) A coin is tossed 100 times and lands heads 62 times. Find the maximum likelihood estimate for the probability  of heads. (b) A coin is tossed  times and lands heads  times. Find the maximum likelihood estimate for the probability  of heads.",
+  "answer": ". Solution: The likelihood function is\n(data|) = (100)62(1 - )38 = 62(1 - )38. 62\n\nTo find the MLE we find the derivative of the log-likelihood and set it to 0.\n\nln((data|)) = ln() + 62 ln() + 38 ln(1 - ).\n\n ln((data|)) = 62 - 38 = 0.\n\n 1-\n\nThe algebra leads to the MLE  = 62/100 .\n\n\fExam 2 Practice 2, Spring 2022\n\n4\n\n(b) A coin is tossed  times and lands heads  times. Find the maximum likelihood estimate for the probability  of heads.\nSolution: The computation is identical to part (a). The likelihood function is\n\n(data|) = ()(1 - )- = (1 - )-.\n\nTo find the MLE we set the derivative of the log-likelihood and set it to 0.\n\nln((data|)) = ln() +  ln() + ( - ) ln(1 - ).\n\n ln((data|)) =  -  -  = 0.\n\n 1-\n\nThe algebra leads to the MLE  = / .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

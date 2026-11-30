@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset07-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset07",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. (30: 10,10,5,5 pts.) (Odds) You have a drawer that contains 50 coins. 10 coins have probability  = 0.3 of heads, 30 coins have probability  = 0.5 and 10 coins have probability  = 0.7. You pick one coin at random from the drawer and flip it.\n(a) What are the (prior) odds you chose a 0.3 coin? A 0.7 coin?\n(b) What are the (prior predictive) odds of flipping a heads?\n(c) Suppose the flip lands heads.\n(i) What are the posterior odds the coin is a 0.3 coin?\n(ii) What are the posterior odds the coin is a 0.7 coin?\n(d) What are the posterior predictive odds of heads on the next (second) flip?",
+  "answer": "Solution: Odds of  are  ()/ (). So both types of coin have odds 0.2/0.8 = 1/4.\n\n(b) What are the (prior predictive) odds of flipping a heads?\n\nSolution: To answer parts b-d we make a likelihood table and a Bayesian update table. We\nlabel our hypothesis 0.3, 0.5 and 0.7 meaning that the chosen coin has that probability of heads. Our data from the first flip, 1, is the event `heads on the first flip'.\n\nLikelihood table\n\nHypothesis outcomes\n\nType of coin Heads Tails\n\n0.3\n\n0.3 0.7\n\n0.5\n\n0.5 0.5\n\n0.7\n\n0.7 0.3\n\nHypoth.\n\n0.3 0.5 0.7 Total:\n\nPrior  ()\n0.2 0.6 0.2 1\n\nBayesian update table\n\nlikelihood Bayes numer.\n\n (1|)  () (1|)\n\n0.3\n\n0.06\n\n0.5\n\n0.30\n\n0.7\n\n0.14\n\n-\n\n0.50\n\nposterior  (|1)\n0.12 0.60 0.28\n1\n\nThe prior probability of heads is the total in the Bayes numerator column:  (heads) = 0.50\n\nSo the prior probability of tails is 1 -  (heads) = 0.50\nSo the prior odds of heads are (heads) = 1, i.e. 50-50 odds.\n(c) Suppose the flip lands heads.\n(i) What are the posterior odds the coin is a 0.3 coin?\n(ii) What are the posterior odds the coin is a 0.7 coin?\nSolution: (i) From the table we see the posterior probability the coin is the 0.3 coin is 0.12 so the posterior odds are 0.12 = 12 = 0.136 .\n0.88 88\n(ii) Likewise the posterior odds it's the 0.7 coin are 0.28 = 28 = 0.389 . 0.72 72\n(d) What are the posterior predictive odds of heads on the next (second) flip?\nSolution: The posterior predictive probability of heads is found by summing the product of the posterior column in the Bayesian update table and the heads column in the likelihood table. We get  (heads|1) = 0.12  0.3 + 0.60  0.5 + 0.28  0.7 = 0.532. The posterior predictive probability of tails  (tails|1) = 1-0.532 = 0.468. So the posterior predictive odds of heads are (heads|1) = 0.532 0.468 = 1.1368 .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset07_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

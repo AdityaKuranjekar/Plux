@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:assn03-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn03",
+ "doc_type": "exercise",
+ "prompt": "Alice plays with Bob the following game. First Alice randomly chooses 4 cards out of a 52-card deck, memorizes them, and places them back into the deck. Then Bob randomly chooses 8 cards out of the same deck. Alice wins if Bob’s cards include all cards selected by her. What is the probability of this happening?",
+ "answer": "Since 4 cards are fixed, Bob can only choose 4 more cards out of 48 remaining cards, so total number of hands Bob can have such that they include Alice’s cards is 4 4 �4��48�. The total number of ways Bob can choose any 8 cards is 8 . So the probability is 52",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/b590b59f4660654ab2d7ae104a1ac274_MIT6_041SCF13_assn03_sol.pdf",
+ "skills": [
+  "probability",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

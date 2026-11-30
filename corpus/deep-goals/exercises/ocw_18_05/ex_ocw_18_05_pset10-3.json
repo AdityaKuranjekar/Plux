@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset10-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset10",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. (10 pts.) (Cholesterol) In a study on cholesterol levels a sample of 12 men and women was chosen. The plasma cholesterol levels (mmol/L) of the subjects were as follows:\n6.0, 6.4, 7.0, 5.8, 6.0, 5.8, 5.9, 6.7, 6.1, 6.5, 6.3, 5.8. (a) Estimate the variance of the plasma cholesterol levels with a 95% confidence interval. (b) What assumptions did you make about the sample in order to make your estimate?",
+  "answer": "Solution: This is similar to problem 3c. We assume the data is normally distributed with unknown mean  and variance 2.\n\nWe have the number of data points  = 12. We use the following R code:\n\ndata = c(6.0, 6.4, 7.0, 5.8, 6.0, 5.8, 5.9, 6.7, 6.1, 6.5, 6.3, 5.8) s2 = var(data) # sample variance = 2 = ( - )2\n - 1 n = length(data)\n\nconf = 0.95 alpha = 1-conf df = n - 1 # degrees of freedom c_alpha_2 = qchisq(1-alpha/2, df) # c_1_minus_alpha_2 = qchisq(alpha/2,\n\ncritical value df) # critical\n\nvalue\n\nCI = c((n-1)*s2/c_alpha_2, (n-1)*s2/c_1_minus_alpha_2) cat('s2 =', s2, '\\n') cat('c_alpha_2 =', c_alpha_2, ', c_1_minus_alpha_2 =', c_1_minus_alpha_2, '\\n') cat(conf, 'CI = [', CI[1], ',', CI[2], ']','\\n')\nThe code outputs: s2 = 0.1535606\n\nc_alpha_2 = 21.92005 , c_1_minus_alpha_2 = 3.815748 0.95 CI = [ 0.07706035 , 0.4426829 ]\nSo the 95% confidence interval is\n\n[ ( - 1)  2 , ( - 1)  2 ]  [0.077, 0.443].\n\n0.025\n\n0.975\n\n2 = 0.154 is our point estimate for 2 and the confidence interval is our range estimate with 95% confidence.\n\n(b) What assumptions did you make about the sample in order to make your estimate?\n\nSolution: We have assumed that the plasma cholesterol levels are independent and normally distributed. This might not be a good assumption because, e.g. cholesterol for men and women might follow different distributions. We'd have to do further exploration to understand this.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset10_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

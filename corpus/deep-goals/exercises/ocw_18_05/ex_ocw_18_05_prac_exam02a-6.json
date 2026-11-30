@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-6",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 6. Suppose the data set 1, ... ,  is a drawn from a random sample consisting of i.i.d. discrete uniform distributions with range 1 to  . Find the maximum likelihood estimate of  .",
+  "answer": ".\n\nSolution: If  < max() then the likelihood (1, ... , | ) = 0.\n\nfunction is\n\n0 (1, ... , | ) = { 1\n()\n\nif  < max() if   max()\n\nSo the likelihood\n\nThis is maximized when  is as small as possible. Since   max() the MLE is  = max().",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

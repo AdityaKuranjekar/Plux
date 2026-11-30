@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:tut06-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut06",
+ "doc_type": "exercise",
+ "prompt": "Let X be a discrete random variable with PMF pX and let Y be a continuous random variable, independent from X, with PDF fY . Derive a formula for the PDF of the random variable X +Y .",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "tutorials/solutions/a4948997f708adcb70f68ec9c3c7cdd4_MIT6_041SCF13_tut06_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "continuous-random-variables",
+  "discrete-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

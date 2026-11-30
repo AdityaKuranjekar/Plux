@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:rec03-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec03",
+ "doc_type": "exercise",
+ "prompt": "Problem 1.31, page 60 in the text. Communication through a noisy channel. A binary (0 or 1) message transmitted through a noisy communication channel is received incorrectly with probability ǫ0 and ǫ1, respectively (see the figure). Errors in different symbol transmissions are independent. The channel source transmits a 0 with probability p and transmits a 1 with probability 1 − p. Figure 1: Error probabilities in a binary communication channel. (a) What is the probability that a randomly chosen symbol is received correctly? (b) Suppose that the string of symbols 1011 is transmitted. What is the probability that all the symbols in the string are received correctly? Textbook problems are courtesy of Athena Scientific, and are used with permission. (c) In an effort to improve reliability, each symbol is transmitted three times and the received symbol is decoded by majority rule. In other words, a 0 (or 1) is transmitted as 000 (or 111, respectively), and it is decoded at the receiver as a 0 (or 1) if and only if the received three-symbol string contains at least two 0s (or 1s, respectively). What is the probability that a transmitted 0 is correctly decoded? (d) Suppose that the scheme of part (c) is used. What is the probability that a 0 was transmitted given that the received string is 101?",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/a94e255195b8c7a392304f9150300aff_MIT6_041SCF13_rec03_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

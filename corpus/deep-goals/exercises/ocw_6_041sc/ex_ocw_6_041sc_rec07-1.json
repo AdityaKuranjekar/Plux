@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:rec07-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec07",
+ "doc_type": "exercise",
+ "prompt": "Problem 2.35, page 130 in the text. Verify the expected value rule E[g(X, Y )] = g(x, y)pX,Y (x, y), xy using the expected value rule for a function of a single random variable. Then, use the rule for the special case of a linear function, to verify the formula E[aX + bY ] = aE[X] + bE[Y ], where a and b are given scalars.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/f652dd20ad9dc6e2508a71ec8bf228ab_MIT6_041SCF13_rec07_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

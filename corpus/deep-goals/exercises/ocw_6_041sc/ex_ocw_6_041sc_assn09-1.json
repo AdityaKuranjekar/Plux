@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn09-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn09",
+ "doc_type": "exercise",
+ "prompt": "Random variable X is uniformly distributed between −1.0 and 1.0. Let X1, X2, . . ., be independent identically distributed random variables with the same distribution as X. Determine which, if any, of the following sequences (all with i = 1, 2, . . .) are convergent in probability. Fully justify your answers. Include the limits if they exist. (a) Ui = X1 + X2 + . . . + Xi i (b) Wi = max(X1, . . . , Xi) (c) Vi = X1 · X2 · . . . · Xi",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/5e8536ab2b8d04f4b6a94d4361a19ed0_MIT6_041SCF13_assn09_sol.pdf",
+ "skills": [
+  "probability",
+  "limit-theorems",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

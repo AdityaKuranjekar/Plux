@@ -1,0 +1,20 @@
+{
+ "id": "ex:ocw_6_041sc:rec05-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec05",
+ "doc_type": "exercise",
+ "prompt": "4 buses carrying 148 job-seeking MIT students arrive at a job convention. The buses carry 40, 33, 25, and 50 students, respectively. One of the students is randomly selected. Let X denote the number of students that were on the bus carrying this randomly selected student. One of the 4 bus drivers is also randomly selected. Let Y denote the number of students on his bus. (a) Which of E[X] or E[Y ] do you think is larger? Give your reasoning in words. (b) Compute E[X] and E[Y ].",
+ "answer": "(a) We expect E[X] to be higher than E[Y ] since if we choose the student, we are more likely to pick a bus with more students. (b) To solve this problem formally, we first compute the PMF of each random variable and then compute their expectations.   40/148  33/148 pX (x) = 25/148 x = 40 x = 33 x = 25 x = 50 otherwise. and 1/4 y = 40, 33, 25, 50 0 otherwise. and Clearly, E[X] > E[Y ].",
+ "tests": [],
+ "solution_ref": "recitations/solutions/5de531018ac36835acc83ab06de2dbfa_MIT6_041SCF13_rec05_sol.pdf",
+ "skills": [
+  "probability"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

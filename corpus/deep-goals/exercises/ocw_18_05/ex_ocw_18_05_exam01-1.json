@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:exam01-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam01",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. (10 pts: 4,6) Concept/Quick questions (a) (No explanations are necessary.) The plot shows the pdf for three independent random variables ,  ,  . All use the same horizontal and vertical scale.\n\nWhich random variable has the greatest variance?\n\n(b) Suppose  and  are two events and  () = 0.7,  () = 0.3 and  (  ) = 0.25. Compute each of the following\n(i) Compute  (  )\n\n(ii) Compute  (|).\n\n\f18.05 Exam 1\n\n3",
+  "answer": "Solution: .(Variance measures the spread away from the mean.) (b) Suppose  and  are two events and  () = 0.7,  () = 0.3 and  (  ) = 0.25. Compute each of the following (i) Compute  (  ) (ii) Compute  (|). Solution: (i) Inclusion exclusion:  (  ) = 0.7 + 0.3 - 0.25 = 0.75. (ii)  (|) =  ()  () = 0.3 0.25 .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam01_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

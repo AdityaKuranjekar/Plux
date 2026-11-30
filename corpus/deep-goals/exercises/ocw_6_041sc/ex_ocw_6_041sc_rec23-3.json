@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec23-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec23",
+ "doc_type": "exercise",
+ "prompt": "Example 9.8, page 474 of textbook We would like to estimate the fraction of voters supporting a particular candidate for office. We collect n independent sample voter responses X1, . . . , Xn, where Xi is viewed as a Bernoulli random variable, with Xi = 1 if the ith voter supports the candidate. We conducted a poll of 1200 people in North Carolina, and found that 684 were supporting the candidate. We would like to construct a 95% confidence interval for θ, the proportion of people who support the candidate. As we saw in lecture, using the central limit theorem, an (approximate) 95% confidence interval can be defined as � Θˆ − = Θˆ n − 1.96 v , � Θˆ + = Θˆ n + 1.96 v where v = Var(Xi), and Θˆ n = (X1 + . . . + Xn)/n. Unfortunately, we don’t know the value for v. Construct confidence intervals for θ using the following three ways of estimating or bounding the value for v (in each case simply assume that v is equal to the given estimate; note that this is a further approximation in cases (a) and (b)). (a) (b) Θˆ n(1 − Θˆ n) (c) The most conservative upper bound for the variance. Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/54f48ff663da739d232f965ff7a83d2d_MIT6_041SCF13_rec23_sol.pdf",
+ "skills": [
+  "probability",
+  "clt",
+  "limit-theorems",
+  "inference"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

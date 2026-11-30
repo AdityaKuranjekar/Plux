@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn07-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn07",
+ "doc_type": "exercise",
+ "prompt": "Let T1 and T2 be exponential random variables with parameter λ, and let S be an exponential random variable with parameter μ. We assume that all three of these random variables are independent. Derive an expression for the expected value of min{T1 + T2, S}. Hint: See Problem 6.19 in the text.",
+ "answer": "We view the random variables T1 and T2 as interarrival times in two independent Poisson processes both with rate λ S as the interarrival time in a third Poisson process (independent from the first two) with rate μ. We are interested in the expected value of the time Z until either the first process has had two arrivals or the second process has had an arrival. Given that the first arrival was from the second process, the expected wait time for that arrival would be μ+λ 1 . The probability of an arrival from the second process is μ+λ μ . Given that the first arrival time was from the first process, the expected wait time would be that for first arrival, μ+λ 1 , plus the expected wait time for another arrival from the merged process. Similarily, the probability of an arrival from the first process is μ+λ λ . Thus, E[Z] = P(Arrival from second process)E[wait time|Arrival from second process] + P(Arrival from first process)E[wait time|Arrival from first process] = μ · 1 + λ · ( 1 + 1 ). μ+λ μ+λ μ+λ μ+λ μ+λ After some simplifications, we see that E[Z] = 1 + λ · 1 μ+λ μ+λ μ+λ",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/fa4ee4818a109c8221f19e95840819dd_MIT6_041SCF13_assn07_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

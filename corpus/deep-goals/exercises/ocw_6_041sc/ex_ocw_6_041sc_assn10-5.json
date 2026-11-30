@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn10-5",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn10",
+ "doc_type": "exercise",
+ "prompt": "Consider a Bernoulli process X1, X2, X3, . . . with unknown probability of success q. As usual, define the kth inter-arrival time Tk as T1 = Y1, Tk = Yk − Yk−1, k = 2, 3, . . . where Yk is the time of the kth success. This problem explores estimation of q from observed inter-arrival times {t1, t2, t3, . . .}. You may find the following integral useful: For any non-negative integers k and m, � 1 qk(1 − q)mdq = Assume q is sampled from the random variable Q which is uniformly distributed over [0, 1]. (a) Compute the PMF of T1, pT1(t1) (b) Compute the least squares estimate (LSE) of Q from the first recording T1 = t1. (c) Compute the maximum a posteriori (MAP) estimate of Q given the k recordings, T1 = t1, . . . , Tk = tk. For this part only assume q is sampled from the random variable Q which is now uniformly distributed over [0.5, 1] (d) Find the linear least squares estimate (LLSE) of the second inter-arrival time (T2), from the observed first arrival time (T1 = t1).",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/3eb4d737fb5d6ae75bbbf6c29cf52ebd_MIT6_041SCF13_assn10_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes",
+  "inference",
+  "conditioning"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

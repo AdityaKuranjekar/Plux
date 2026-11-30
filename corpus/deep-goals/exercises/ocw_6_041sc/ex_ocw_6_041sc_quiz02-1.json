@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:quiz02-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:quiz02",
+ "doc_type": "exercise",
+ "prompt": "(80 points) In this problem: (i) X is a (continuous) uniform random variable on [0, 4]. (ii) Y is an exponential random variable, independent from X, with parameter λ = 2. 1. (10 points) Find the mean and variance of X − 3Y . 2. (10 points) Find the probability that Y ≥ X. (Let c be the answer to this question.) 3. (10 points) Find the conditional joint PDF of X and Y , given that the event Y ≥ X has occurred. (You may express your answer in terms of the constant c from the previous part.) 4. (10 points) Find the PDF of Z = X + Y . 5. (10 points) Provide a fully labeled sketch of the conditional PDF of Z given that Y = 3. 6. (10 points) Find E[Z | Y = y] and E[Z | Y ]. 7. (10 points) Find the joint PDF fZ,Y of Z and Y . 8. (10 points) A random variable W is defined as follows. We toss a fair coin (independent of Y ). If the result is “heads”, we let W = Y ; if it is tails, we let W = 2 + Y . Find the probability of “heads” given that W = 3.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": null,
+ "skills": [
+  "probability",
+  "conditioning",
+  "expectation",
+  "variance"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

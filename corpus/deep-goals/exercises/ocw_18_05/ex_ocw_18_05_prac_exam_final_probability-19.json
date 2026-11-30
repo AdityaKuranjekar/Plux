@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final_probability-19",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final_probability",
+  "doc_type": "exercise",
+  "prompt": "Problem 19.  = 2.\n\nSuppose that   Bin(, 0.5). Find the probability mass function of\n\n3\n\n\fProblem 20. (a) Suppose that  is uniform on [0, 1]. Compute the pdf and cdf of . (b) If  = 2 + 5, compute the pdf and cdf of  .",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_probability_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

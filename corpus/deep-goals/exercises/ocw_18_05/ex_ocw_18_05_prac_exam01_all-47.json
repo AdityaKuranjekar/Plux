@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-47",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 47. Normal Distribution: Throughout these problems, let  and  be the pdf and cdf, respectively, of the standard normal distribution Suppose  is a standard normal random variable and let  = 3 + 1. (a) Express  (  ) in terms of  (b) Differentiate the expression from () with respect to  to get the pdf of , (). Remember that () = () and don't forget the chain rule (c) Find  (-1    1) (d) Recall that the probability that  is within one standard deviation of its mean is approximately 68%. What is the probability that  is within one standard deviation of its mean?",
+  "answer": "Solution: We have\n() =  (  ) =  (3 + 1  ) =  (   - 1 3 ) =  (  - 1 3 ) .\n\n(b) Differentiate the expression from () with respect to  to get the pdf of , (). Remember that () = () and don't forget the chain rule Solution: Differentiating with respect to , we have\n() = ddx () = 13  (  - 1 3 ) .\n\nSince\n\n()\n\n=\n\n(2\n\n)\n\n-\n\n1 2\n\ne- 2 2\n\n,\n\nwe\n\nconclude\n\n1 () =\n\ne- 232 (-1) ,2\n\n3 2\n\nwhich is the probability density function of the  (1, 9) distribution. Note: The arguments in (a) and (b) give a proof that 3 +1 is a normal random variable with mean 1 and variance 9. See Problem Set 3, Question 5.\n(c) Find  (-1    1)\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n22\n\nSolution: We have\n\n (-1    1) =  (- 2    0) = (0) -  (- 2 )  0.2475\n\n3\n\n3\n\n(d) Recall that the probability that  is within one standard deviation of its mean is approximately 68%. What is the probability that  is within one standard deviation of its mean?\n\nSolution: Since [] = 1, Var() = 9, we want  (-2    4). We have  (-2    4) =  (-3  3  3) =  (-1    1)  0.68.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class24_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class24_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Parametric bootstrap Data is taken from a Binomial(8, ) distribution. After 6 trials, the results are\n655574 (a) Estimate . (b) Write out the R code to generate data of 100 parametric bootstrap samples and compute an 80% confidence interval for . (Try this without looking at your notes.)\n1\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "(b) Solution: Here's the code with comments\ndata = c(6, 5, 5, 5, 7, 3) size_binom = 8 n = length(data)\ntheta_hat = sum(data)/(n*size_binom) # from part a\n\nn = length(sample) # number of sample points\n# Generate the bootstrap samples using binom(size_binom, theta_hat) # Each column is one bootstrap sample (of n resampled values) n_boot = 100\n\nx = rbinom(n*n_boot, size_binom, theta_hat) bootstrap_sample = matrix(x, nrow=n, ncol=n_boot)\n# Compute the bootstrap theta_star theta_star = colSums(bootstrap_sample)/(n*size_binom)\n# Compute the differences delta_star = theta_star - theta_hat\n# Find the 0.10 and 0.90 quantiles for delta_star d = quantile(delta_star, c(0.1, 0.9))\n# Calculate the 80% confidence interval for theta ci = theta_hat - c(d[2], d[1])\ns = sprintf(\"80%% confidence interval for theta: [%.3f, %.3f]\", ci[1], ci[2]) cat(s, '\\n')\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class24_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

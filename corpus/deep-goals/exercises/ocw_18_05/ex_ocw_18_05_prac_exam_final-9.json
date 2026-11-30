@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-9",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Concept Problem 9. Suppose you have $100 and you need $1000 by tomorrow morning. Your only way to get the money you need is to gamble. If you bet $k, you either win $k with probability  or lose $k with probability 1 - . Here are two strategies:\nMaximal strategy: Bet as much as you can, up to what you need, each time.\nMinimal strategy: Make a small bet, say $10, each time.\nSuppose  = 0.8.\nCircle the better strategy: Maximal 2. Minimal",
+  "answer": "Solution:  = 0.8 use minimal strategy.\nIf you use the minimal strategy the law of large numbers says your average winnings per bet will almost certainly be the expected winnings of one bet.\nWin -10 10  0.2 0.8\nThe expected value when  = 0.8 is 6. Since this is positive you'd like to make a lot of bets and let the law of large numbers (practically) guarantee you will win an average of $6 per bet. So you use the minimal strategy.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

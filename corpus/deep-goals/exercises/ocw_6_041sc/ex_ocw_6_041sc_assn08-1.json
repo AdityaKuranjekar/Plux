@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:assn08-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn08",
+ "doc_type": "exercise",
+ "prompt": "Oscar goes for a run each morning. When he leaves his house for his run, he is equally likely to go out either the front or back door; and similarly, when he returns, he is equally likely to go to either the front or back door. Oscar owns only five pairs of running shoes which he takes off immediately after the run at whichever door he happens to be. If there are no shoes at the door from which he leaves to go running, he runs barefooted. We are interested in determining the long-term proportion of time that he runs barefooted. (a) Set the scenario up as a Markov chain, specifying the states and transition probabilities. (b) Determine the long-run proportion of time Oscar runs barefooted.",
+ "answer": "(a) We consider a Markov chain with states 0, 1, 2, 3, 4, 5, where state i indicates that there are i shoes available at the front door in the morning before Oscar leaves on his run. Now we can determine the transition probabilities. Assuming i shoes are at the front door before Oscar sets out on his run, with probability Oscar will return to the same door from which he set out, and thus before his next run there will still be i shoes at the front door. Alternatively, with probability Oscar returns to different door, and in this case, with equal probability there will be min{i + 1, 5} or max{i − 1, 0} shoes at the front door before his next run. These transition probabilities are illustrated in the following Markov chain: (b) When there are either 0 or 5 shoes at the front door, with probability Oscar will leave on his run from the door with 0 shoes and hence run barefooted. To find the long-term probability of Oscar running barefooted, we must find the steady-state probabilities of being in states 0 and 5, π0 and π5, respectively. Note that the steady-state probabilities exist because the chain is recurrent and aperiodic. Since this is a birth-death process, we can use the local balance equations. We have π0p01 = π1p10 , implying that and similarly, π5 = . . . = π1 = π0 . it follows that for 0, 1, . . . , 5. Hence, P(Oscar runs barefooted in the long-term) = 1 (π0 + π5) = 1 .",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/3c9c19f135c654e0118340f2acdc9475_MIT6_041SCF13_assn08_sol.pdf",
+ "skills": [
+  "probability",
+  "markov-chains"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

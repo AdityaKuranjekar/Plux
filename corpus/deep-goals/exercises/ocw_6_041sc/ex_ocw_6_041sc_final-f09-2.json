@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:final-f09-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:final-f09",
+ "doc_type": "exercise",
+ "prompt": "(20 points) A pair of jointly continuous random variables, X and Y , have a joint probability density function given by � fX,Y (x, y) = c,0, in the shaded region of Fig. 1 elsewhere. Figure 1: The shaded region is the domain in which fX,Y (x, y) = c. (a) (5 points) Find c. (b) (5 points) Find the marginal PDFs of X and Y , i.e., fX (x) and fY (y). (c) (5 points) Find E[X | Y = 1/4] and Var[X | Y = 1/4], that is, the conditional mean and conditional variance of X given that Y = 1/4. (d) (5 points) Find the conditional PDF for X given that Y = 3/4, i.e., fX|Y (x | 3/4).",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "exams/solutions/18c78ae1f1a76986cc1e17242eab6abd_MIT6_041SCF13_fin_f09_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "expectation",
+  "variance"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-13",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 13. Suppose you are taking a multiple-choice test with  choices for each question. In answering a question on this test, the probability that you know the answer is . If you don't know the answer, you choose one at random. What is the probability that you knew the answer to a question, given that you answered it correctly?",
+  "answer": "?\nSolution: The following tree shows the setting\n\n1-\n\nKnow\n\n1\n\n0\n\nCorrect\n\nWrong\n\nGuess\n\n1/\n\n1 - 1/\n\nCorrect\n\nWrong\n\nLet  be the event that you answer the question correctly. Let  be the event that you actually know the answer. The left circled node shows  (  ) = . Both circled nodes together show  () =  + (1 - )/. So,\n\n (|) =  (  ) =\n\n ()\n\n + (1 - )/\n\nOr we could use the algebraic form of Bayes' theorem and the law of total probability: Let  stand for the event that you're guessing. Then we have,  (|) = 1,  () = ,  () =  (|) () +  (|) () =  + (1 - )/. So,\n\n (|) =  (|) () =\n\n ()\n\n + (1 - )/\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n7",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

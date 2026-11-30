@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. The chi-square tables are different. They give the right critical values corresponding to probabilities.\n1\n\n\fExam 2 Practice 2, Spring 2022\n\n2\n\nUse the chi-square tables table to find the following values. In all the problems 2 is a random variable drawn from a 2-distribution with the indicated number of degrees of freedom. (a) (i)  (2 > 1.6), with  = 3 (ii)  (2 > 20) with  = 16\n(b) (i) The right critical value for probability  = 0.05 for 8 degrees of freedom.\n(ii) The two-sided rejection region with probability  = 0.2 for 16 degrees of freedom.\n\n3 Data",
+  "answer": "Solution: (i) Looking in the  = 3 row of the chi-square table we see that 1.6 is about 1/5 of the way between the values for  = 0.7 and  = 0.5. So we approximate  (2 > 1.6)  0.66. (The true value is 0.6594.) (ii) Looking in the  = 16 row of the chi-square table we see that 20 is about 1/4 of the way between the values for  = 0.2 and  = 0.3. We estimate  (2 > 20) = 0.25. (The true value is 0.220) (b) (i) The right critical value for probability  = 0.05 for 8 degrees of freedom. (ii) The two-sided rejection region with probability  = 0.2 for 16 degrees of freedom. Solution: (i) This is in the table in the  = 8 row under  = 0.05. Answer: 15.51 (ii) We want the critical values for  = 0.9 and  = 0.1 from the  = 16 row of the table.\n[0, 9.31]  [23.54, ).\n\n3 Data",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

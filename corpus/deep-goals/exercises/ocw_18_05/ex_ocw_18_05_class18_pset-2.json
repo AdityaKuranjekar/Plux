@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class18_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class18_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2.  and one-sample -test For both problems use significance level  = 0.05. Assume the data 2, 4, 4, 10 are independently drawn from a  (, 2).\nThe hypotheses are: 0:  = 0 and :   0. (a) Is the test one or two-sided? If one-sided, which side? (b) Assume 2 = 16 is known and test 0 against . (c) Now assume 2 is unknown and test 0 against .",
+  "answer": ". Solution: We have  = 5, 2 = 9+1+1+25 3 = 12 (a) Two-sided. A standardized sample mean far above or below 0 is evidence against 0, and consistent with . (b) We'll use the standardized mean  for the test statistic (we could also use ). The null distribution for  is N(0, 1). This is a two-sided test so the rejection region is\n(  0.975 or   0.025) = (-, -1.96]  [1.96, )\nSince  = ( - 0)/(4/2) = 2.5 is in the rejection region we reject 0 in favor of .\n\nRepeating the test using a -value. Since  > 0 and the test is two-sided:\n\n = 2 (  2.5 | 0) = 2  (1 - pnorm(2.5))  0.012\n\nSince  <  we reject 0 in favor of .\n\n(c)\n\nWe'll\n\nuse\n\nthe\n\nStudentized\n\n =\n\n- /\n\nfor\n\nthe\n\ntest\n\nstatistic.\n\nThe\n\nnull\n\ndistribution\n\nfor\n\nis\n\n3. For the data we have  = 5/ 3. This is a two-sided test and  is positive, so the -value\n\nis\n\n = 2 (  5/ 3 | 0) = 2  (1 - (5/(3), 3))  0.06318\n\nSince  >  we do not reject 0.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class18_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final_probability-30",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final_probability",
+  "doc_type": "exercise",
+  "prompt": "Problem 30. (Random variables derived from normal random variables) Let 1, 2, ... be i.i.d. N(0, 1) random variables.\n\nLet\n\n=\n\n2\n1\n\n+\n\n...\n\n+\n\n2 .\n\n(a) Use the formula Var() = [2] - []2 to show [2] = 1.\n\n(b) Set up an integral in  for computing [4].\n\nFor 3 extra credit points, use integration by parts show [4] = 3.\n\n(If you don't do this, you can still use this result in part c.)\n\n(c) Deduce from parts (a) and (b) that Var(2) = 2.\n\n(d) Use the Central Limit Theorem to approximate  (100 > 110).",
+  "answer": "Solution: Var() = 1 = [2] - []2 = [2]. QED\n\n(b) Set up an integral in  for computing [4].\n\nFor 3 extra credit points, use integration by parts show [4] = 3.\n\n(If you don't do this, you can still use this result in part c.)\n\n4\n\n1\n\nSolution: [ ] =\n\n4e-2/2 .\n\n2 -\n\n(Extra credit) By parts: let  = 3,  = e-2/2   = 32,  = -e-2/2\n\n4\n\n1\n\n3 -2/2\n\n[ ] =  [  e\n\n+ 1  32e-2/2 ]\n\n2\n\n2 -\n\nThe first term is 0 and the second term is the formula for 3[2] = 3 (by part (a)). Thus, [4] = 3.\n\n(c) Deduce from parts (a) and (b) that Var(2) = 2.\n\nSolution: Var(2) = [4] - [2]2 = 3 - 1 = 2. QED\n\n(d) Use the Central Limit Theorem to approximate  (100 > 110).\n\nSolution: [100] = [1002] = 100. Var(100) = 100Var() = 200.\n\nThe CLT says 100 is approximately normal. Standardizing gives\n\n100 - 100 10\n\n (100 > 110) =  (\n\n>  )   ( > 1/ 2) = 0.24 .\n\n200\n\n200\n\nThis last value was computed using R: 1 - pnorm(1/sqrt(2),0,1).",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_probability_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

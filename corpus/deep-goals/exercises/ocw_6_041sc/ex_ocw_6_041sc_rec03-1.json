@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec03-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec03",
+ "doc_type": "exercise",
+ "prompt": "Example 1.20, page 37 in the text. Consider two independent fair coin tosses, in which all four possible outcomes are equally likely. Let H1 = {1st toss is a head}, H2 = {2nd toss is a head}, D = {the two tosses produced different results}. (a) Are the events H1 and H2 (unconditionally) independent? (b) Given event D has occurred, are the events H1 and H2 (conditionally) independent?",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/a94e255195b8c7a392304f9150300aff_MIT6_041SCF13_rec03_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "joint-distributions",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

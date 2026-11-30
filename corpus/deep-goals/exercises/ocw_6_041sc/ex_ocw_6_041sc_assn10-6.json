@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn10-6",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn10",
+ "doc_type": "exercise",
+ "prompt": "The joint PDF of X and Y is defined as follows: � cxy fX,Y (x, y) = 0 if 0 < x ≤ 1, 0 < y ≤ 1 otherwise (a) Find the normalization constant c. (b) Compute the conditional expectation estimator of X based on the observed value Y = y. (c) Is this estimate different from what you would have guessed before you saw the value Y = y? Explain. (d) Repeat (b) and (c) for the MAP estimator.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/3eb4d737fb5d6ae75bbbf6c29cf52ebd_MIT6_041SCF13_assn10_sol.pdf",
+ "skills": [
+  "probability",
+  "inference",
+  "conditioning",
+  "expectation"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

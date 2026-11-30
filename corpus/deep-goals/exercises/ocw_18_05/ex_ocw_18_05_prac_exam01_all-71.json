@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-71",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 71. (Central Limit Theorem) Let 1, 2, ... , 81 be i.i.d., each with expected value  = [] = 5, and variance 2 = Var() = 4. Approximate  (1 + 2 +  81 > 369), using the central limit theorem.",
+  "answer": ".\nSolution: Let  = 1 + 2 + ... + 81. The central limit theorem says that\n  N(81  5, 81  4) = N(405, 182)\n\nStandardizing we have\n\n ( > 369) =  (  - 405 > 369 - 405 )\n\n18\n\n18\n\n  ( > -2)\n\n 0.975\n\nThe value of 0.975 comes from the rule-of-thumb that  (|| < 2)  0.95. A more exact value (using R) is  ( > -2)  0.9772.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

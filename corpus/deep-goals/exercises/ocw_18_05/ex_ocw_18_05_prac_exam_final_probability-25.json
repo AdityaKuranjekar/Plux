@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final_probability-25",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final_probability",
+  "doc_type": "exercise",
+  "prompt": "Problem 25. For each of the following say whether it can be the graph of a cdf. If it can be, say whether the variable is discrete or continuous.\n\n(i)  ()\n\n(ii)  ()\n\n1\n\n1\n\n0.5\n\n0.5\n\n(iii)  ()\n\n(iv)  ()\n\n1\n\n1\n\n0.5\n\n0.5\n\n4\n\n\f(v)  ()\n\n(vi)  ()\n\n1\n\n1\n\n0.5\n\n0.5\n\n(vii)\n1 0.5\n\n ()\n\n(viii)  ()\n\n1\n\n0.5",
+  "answer": "Solution: (i) yes, discrete, (ii) no, (iii) no, (iv) no, (v) yes, continuous (vi) no (vii) yes, continuous, (viii) yes, continuous.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_probability_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

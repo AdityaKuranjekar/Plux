@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-23",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 23. Defaulting on a loan means failing to pay it back on time. The default rate among MIT students on their student loans is 1%. As a project you develop a test to predict which students will default. Your test is good but not perfect. It gives 4% false positives, i.e. prediciting a student will default who in fact will not. If has a 0% false negative rate, i.e. prediciting a student won't default who in fact will.\n(a) Solution: Suppose a random student tests positive. What is the probability that he will truly default.\n(b) Solution: Someone offers to bet me the student in part (a) won't default. They want me to pay them $100 if the student doesn't default and they'll pay me $400 if the student does default. Is this a good bet for me to take?",
+  "answer": "?\n(a) Solution: We organize the problem in a tree. Here:\n+ = default, - = no default  + = test is positive,  - = test is negative\n\n0.01\n\n0.99\n\n1 + 0\n\n0.04 - 0.96\n\n+\n\n- +\n\n-\n\n+ +  ( +|+) (+)\n\n0.01\n\n0.01\n\n1\n\n ( | ) =\n\n+\n\n=\n\n=\n\n=\n\n 0.2 .\n\n ( )\n\n0.01 + 0.99  0.04 0.0496 4.96\n\n+ +  (+| +) 1/4.96\n\n1\n\n(b) Solution: Odds(winning) = Odds( | ) = - + =\n\n= .\n\n ( | ) 3.96/4.96 3.96\n\nSince the payoff ratio 4 is greater than 1/(odds of winning), it is a good bet. 1\nEquivalently we can argue the\n\n[winnings] = 400  1 - 100  3.96 = 4 > 0.\n\n4.96\n\n4.96 4.96\n\n\fPractice Final, Spring 2022\n\n9\n\nA positive expected winnings means it's a good bet.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

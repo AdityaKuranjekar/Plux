@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset09-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset09",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. (15: 10,5 pts.)\nWe perform a -test for the null hypothesis 0   = 10 at significance level  = 0.05 by means of a dataset consisting of  = 16 elements with sample mean 11 and sample variance\n4.\n\n(a) Should we reject the null hypothesis in favor of     10?\n\n(b)\n\nWhat\n\nif\n\nwe\n\ntest\n\nagainst\n\n>\n\n10?",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset09_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

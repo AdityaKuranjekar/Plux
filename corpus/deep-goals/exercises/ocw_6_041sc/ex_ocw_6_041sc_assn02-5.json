@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:assn02-5",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn02",
+ "doc_type": "exercise",
+ "prompt": "In solving this problem, feel free to browse problems 43-45 in Chapter 1 of the text for ideas. If you need to, you may quote the results of these problems. (a) Suppose that A, B, and C are independent. Use the definition of independence to show that A and B ∪ C are independent. (b) Prove that if A1, . . . , An are independent events, then �n P(A1 ∪ A2 ∪ . . . ∪ An) = 1 − (1 − P(Ai)). G1†. Alice, Bob, and Caroll play a chess tournament. The first game is played between Alice and Bob. The player who sits out a given game plays next the winner of that game. The tournament ends when some player wins two successive games. Let a tournament history be the list of game winners, so for example ACBAA corresponds to the tournament where Alice won games 1, 4, and 5, Caroll won game 2, and Bob won game 3. (a) Provide a tree-based sequential description of a sample space where the outcomes are the possible tournament histories. (b) We are told that every possible tournament history that consists of k games has probability 1/2k, and that a tournament history consisting of an infinite number of games has zero probability. Demonstrate that this assignment of probabilities defines a legitimate probability law. (c) Assuming the probability law from part (b) to be correct, find the probability that the tournament lasts no more than 5 games, and the probability for each of Alice, Bob, and Caroll winning the tournament. †Required for 6.431; optional for 6.041",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/01954b71c5311eeebc0494b75b2b15cf_MIT6_041SCF13_assn02_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

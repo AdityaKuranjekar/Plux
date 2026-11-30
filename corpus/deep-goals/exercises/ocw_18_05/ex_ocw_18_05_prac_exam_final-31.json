@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-31",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 31. Suppose that you have molecular type with unknown atomic mass . You have an atomic scale with normally-distributed error of mean 0 and variance 0.5. (a) Suppose your prior on the atomic mass is N(80, 4). If the scale reads 85, what is your posterior pdf for the atomic mass? (b) With the same prior as in part (a), compute the smallest number of measurements needed so that the posterior variance is less than 0.01.",
+  "answer": ".\n\n(a) Solution: This is a normal/normal conjugate prior/likilihood update.\n\nWe have For the update\n\nHypothesis Prior\n\nLikelihood\n\nPosterior\n\nN(80, 4)\n\n (|)  N(, 0.5)\n\nN(p\n\nost\n\n,\n\n2\np\n\nost\n\n)\n\n11 = 2 = ,\nprior 4\n\n11  = 2 = = 2.\n 0.5\n\npost = prior +   +\n\n= 80/4 + 170 = 760  84.44\n\n1/4 + 2\n\n9\n\n2\n\n1\n\npost =\n\n +\n\n= 1 = 4  0.4444 1/4 + 2 9\n\n\fPractice Final, Spring 2022\n\n16\n\nSo, the posterior is ( |  = 84)  N(post, p2ost) = N(84.44, 0.4444)\n\n(b) Solution: In this case  = 1/4,  = /0.5 = 2. We know\n\n2\n\n1\n\n1\n\n4\n\npost =\n\n=\n\n=\n\n +  1/4 + 2 8 + 1\n\nNow\n\n2\npost\n\n0.01\n\ngives\n\nus\n\n4  0.01  400  8 + 1  399   Solution:  = 50 .\n\n8 + 1\n\n8",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:exam2_rev_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam2_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. The following data is from a random sample: 1, 1, 1, 2, 3, 5, 5, 8, 12, 13, 14, 14, 14, 14, 18, 100.\nFind the first, second and third quartiles.",
+  "answer": ". Solution: The first quartile is the value where 25% of the data is below it. We have 16 data points so this is between the 4th and 5th points, i.e. between 2 and 3. It is reasonable to take the midpoint and say 2.5. The second quartile is between 8 and 12, we say 10. The third quartile is 14.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam2_rev_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

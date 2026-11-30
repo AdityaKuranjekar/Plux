@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset04-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset04",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. (30: 10,10,10 pts.) In this problem we will explore how the transformations in the previous problem affect the mean and median. (a) For the variables ,  ,  in the previous problem, assume each of the variables are given in units of minutes. Find the expected value, variance and standard deviation of each variable. Be sure to include units in your answer. What are the units on  and  in the defnition of  ? (b) For  from the previous problem, compute [ ]. As usual, you must set up the integral, but you can use a package like Wolfram Alpha to compute the integral. (c) Compute the median value of both  and  .",
+  "answer": "Solution: [ ] =   1  ()  =  1/3e-1/3  . This integral can be computed\n\n0\n\n30\n\nusing the change of variable  = 1/3, i.e. 3 = . The final answer is [ ] = 6. (Wolfram\n\nAlpha agrees!)\n\n(c) Compute the median value of both  and  .\n\nSolution: For , the median value is the value 0.5 such that (0.5) = 0.5. Now,\n\n() =  ()  =  e-  = -e-|0 = 1 - e-.\n\n0\n\n0\n\nSolving 1 - e- = 0.5 gives the median of  is 0.5 = ln(2) . Since as we saw in the previous problem,  () = (1/3), we have\n\n () = 0.5  (1/3) = 0.5  1/3 = 0.5.\n\nThat is, the median of  = 3 is just (the median of )3, i.e. ln(2)3.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset04_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

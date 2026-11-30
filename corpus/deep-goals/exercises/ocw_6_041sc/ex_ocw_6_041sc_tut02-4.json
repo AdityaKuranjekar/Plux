@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:tut02-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut02",
+ "doc_type": "exercise",
+ "prompt": "Draw the top 7 cards from a well-shuffled standard 52-card deck. Find the probability that the 7 cards include exactly 3 aces.",
+ "answer": "Let A = event the 7 cards include exactly 3 aces. �4 ��48 � (# ways to choose 3 aces) · (# ways to choose other 4 cards) 3 4 # ways to choose 7 cards",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/3445b1b8f88b5f5d44b3c38fee7e51db_MIT6_041SCF13_tut02_sol.pdf",
+ "skills": [
+  "probability",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

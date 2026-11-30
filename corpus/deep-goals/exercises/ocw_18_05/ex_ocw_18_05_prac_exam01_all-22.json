@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-22",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 22. Suppose that  () = 0.4,  () = 0.3 and  ((  )) = 0.42. Are  and  independent?",
+  "answer": "? Solution: We have  (  ) = 1 - 0.42 = 0.58 and we know because of the inclusionexclusion principle that\n (  ) =  () +  () -  (  ).\nThus,\n (  ) =  () +  () -  (  ) = 0.4 + 0.3 - 0.58 = 0.12 = (0.4)(0.3) =  () ().\nSo,  and  are independent.\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n12",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01b-16",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01b",
+  "doc_type": "exercise",
+  "prompt": "Problem 16. Suppose I play a gambling game with even odds. So, I can wager  dollars and I either win or lose  dollars with probability  = 0.5. I employ the following strategy to try to guarantee that I win some money.\n\n\fExam 1 Practice II, Spring 2022\n\n4\n\nI bet $1; if I lose, I double my bet to $2, if I lose I double my bet again. I continue until I win. Eventually I'm sure to win a bet and net $1 (run through the first few rounds and you'll see why this is the net). If this really worked casinos would be out of business. Our goal in this problem is to understand the flaw in the strategy. (a) Let  be the amount of money bet on the last game (the one I win).  takes values 1, 2, 4, 8, .... Determine the probability mass function for . That is, find (2), where  is in {0, 1, 2, ...}. (b) Compute []. (c) Use your answer in part (b) to explain why the stategy is a bad one.",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01b_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

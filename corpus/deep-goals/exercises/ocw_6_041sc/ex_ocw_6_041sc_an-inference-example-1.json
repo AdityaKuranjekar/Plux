@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:an-inference-example-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:an-inference-example",
+ "doc_type": "exercise",
+ "prompt": "And we'll see that again, because everything is uniform, this slice is also going to be uniform. And so the conditional expectation will again be the midpoint, which is there. And then if we just look at it within this region, it's always going to be the midpoint. And so we get that the initial expectation of Y, given X, will just look like that line, which you can think of it as just bisecting this angle formed by these two parts of the region. But things are a little bit different, though, when we move to the region where X is between 1 and",
+ "answer": null,
+ "tests": [],
+ "solution_ref": null,
+ "skills": [
+  "probability",
+  "conditioning",
+  "expectation",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

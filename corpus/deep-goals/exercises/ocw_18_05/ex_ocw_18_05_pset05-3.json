@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:pset05-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset05",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. (20: 10,10 pts.) Correlation Suppose  and  are random variables with\n\n ( = 1) =  ( = -1) = 1 ; 2\n\n ( = 1) =  ( = -1) = 1 . 2\n\nLet  =  ( = 1 and  = 1).\n(a) Determine the joint distribution of  and  , Cov(,  ), and Cor(,  ).\n(b) For what value(s) of  are  and  independent? For what value(s) of  are  and  100% correlated?",
+  "answer": "Solution: We make the joint distribution table by starting with the marginal distributions and putting  in the  = 1,  = 1 cell. The other three cells in the table are then determined.\n\n\\ 1\n\n-1 ()\n\n1\n\n 0.5 -  0.5\n\n-1 0.5 -\n\n0.5\n\n() 0.5\n\n0.5\n\n1\n\nWe easily compute: [] = 0, [ ] = 0, Var() = 1, Var( ) = 1. Computing directly:\n[ ] = (1  1) + (-1  1)(0.5 - ) + (1  -1)(0.5 - ) + (-1  -1) = 4 - 1\nThus,\nCov(,  ) = [ ] - [][ ] = 4 - 1 Cor(,  ) = Cor(,  ) = 4 - 1.\n\n(b) For what value(s) of  are  and  independent? For what value(s) of  are  and  100% correlated? Solution: Note that the correlation runs from -1 to 1 as  runs from 0 to 0.5. If  and  are independent then we must have Cov(,  ) = 0. This only happens when  = 14 . Covariance equal 0 does not guarantee independence, but for this value of , it is easy to check that all four probabilities in the table are 0.25 and  and  are, indeed, independent. When  = 0 the correlation is -1, which means  and  are fully correlated (sometimes called fully anti-correlated). When  = 0.5 the correlation is 1.0 and  and  are fully correlated.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset05_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

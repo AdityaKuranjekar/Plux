@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam_final-8",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 8. (20) According to the Mars website, each packet of Milk Chocolate M&M's should contain 20% blue, 20% brown, 20% green, 15% orange, 15% red, and 10% yellow M&M's.\nAlessandre decides to test this claim. She buys 20 packets of Milk Chocolate M&M's. Each packet has 50 M&M's, so Alessandre has a total of 1000 M&M's. She counts each color and observes the following counts of M&M's.\nblue brown green orange red yellow total Observed count 180 190 185 160 165 120 1000\nRun a hypothesis test at the 0.05 significance level to test whether the published Mars color distribution is correct. Carefully state what you are testing and your conclusion.\n(Write down the full numerical expression for your test statistic. In order to use the tables you will need to estimate the value of the test statistic. There is no need to compute it in full precision.)",
+  "answer": ".)\n\nSolution: We want to do a chi-squared test for goodness of fit : we are testing\nwhether the distribution published on the Mars website is a good fit with the observed\ncounts. 0 is that the data was drawn from the Mars' distribution and  is that it is drawn from another distribution.\n\nHere's a table of the data and a bit of the computation.\n\nobs. count publ. freq. exp. count ( - )2/\n\nblue\n180 0.20 200 200 202 = 2\n\nbrown\n190 0.20 200 200 102 = 0.5\n\ngreen\n185 0.20 200 200 152 = 1.125\n\norange 160 0.15 150\n102/150 = 0.67\n\nred\n165 0.15 150 150 152 = 1.5\n\nyellow\n120 0.10 1-0 100 2002 = 4\n\nThe -squared statistic is the sum of the entries in the last row, namely\n\n2 = 2 + 0.5 + 1.125 + 0.67 + 1.5 + 4  9.8 .\n\nThe number of degrees of freedom is the number of colors minus 1 (because we used a known\ntotal number of M&M's), or df = 5 . Using the table at the end of the test, we see that 9.8 corresponds to a -value between 0.05 and 0.10. (Interpolating it is about 0.085, using R we get 0.081.) Since this is greater than 0.05, we do not reject the null hypothesis that the published distribution is correct. We will not blog that their website gives misleading information.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

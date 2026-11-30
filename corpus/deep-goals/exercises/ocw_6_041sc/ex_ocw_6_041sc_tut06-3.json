@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:tut06-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut06",
+ "doc_type": "exercise",
+ "prompt": "(a) You roll a fair six-sided die, and then you flip a fair coin the number of times shown by the die. Find the expected value and the variance of the number of heads obtained. (b) Repeat part (a) for the case where you roll two dice, instead of one.",
+ "answer": "(a) Let Xi be independent Bernoulli random variables that are equal to 1 if the ith flip results in heads. Let N be the number of coin flips. We have E[Xi] = 1/2, var(Xi) = 1/4, E[N ] = 7/2, and var(N ) = 35/12. (The last equality is obtained from the formula for the variance of a discrete uniform random variable.) Therefore, the expected number of heads is 7 E[Xi]E[N ] = 4 , and the variance is var(Xi)E[N ] + (E[Xi])2var(N ) = 1 · 7 + 1 · 35 = 77 . 4 2 4 12 48 (b) The experiment in part (b) can be viewed as consisting of two independent repetitions fo the experiment in part (a). Thus, both the mean and the variance are doubled and become 7/2 and 77/24, respectively.",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/a4948997f708adcb70f68ec9c3c7cdd4_MIT6_041SCF13_tut06_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "variance",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

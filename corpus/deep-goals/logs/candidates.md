@@ -1,0 +1,8 @@
+# Hand-pick candidates (from model memory, ALL UNVERIFIED; a person confirms each title resolves and its licence)
+## wikipedia_gs (~30)
+Constitution of India; Fundamental Rights in India; Directive Principles of State Policy; Parliament of India; Lok Sabha; Rajya Sabha; President of India; Election Commission of India; Panchayati raj; Supreme Court of India; Gross domestic product; Inflation; Monetary policy; Reserve Bank of India; Fiscal policy; Goods and Services Tax (India); Balance of payments; Fiscal deficit; Plate tectonics; Indian monsoon; Western Ghats; Deccan Plateau; Indus River; Ganges; Brahmaputra River; Thar Desert; Tropical cyclone; Indus Valley Civilisation; Maurya Empire; Gupta Empire; Mughal Empire; Indian independence movement; Non-cooperation movement; Quit India Movement; Ramsar Convention; Convention on Biological Diversity; Paris Agreement; Wildlife Protection Act, 1972; Photosynthesis
+## wikipedia_company_histories (~10; label as historical outcome, not expert answer)
+Nokia; Kodak; Blockbuster (company); New Coke; Qwikster; Tata Nano; Boeing 737 MAX; Xerox; Maruti Suzuki; Toyota vehicle recalls
+## nptel_humanities (course titles and pages NOT checked): Indian economy; Indian business history; Indian polity/constitution; Environmental studies; Indian history; Physical geography. Weekly assignment answers: not confirmed public, do not use.
+## quant (gaps: q_mental_arithmetic, q_estimation, q_market_making)
+Wikipedia: Fermi problem; Order of magnitude; Mental calculation; Linearity of expectation; Bid-ask spread; Limit order book; Put-call parity. Plus one arXiv market-making/inventory paper (title unknown; check licence field).

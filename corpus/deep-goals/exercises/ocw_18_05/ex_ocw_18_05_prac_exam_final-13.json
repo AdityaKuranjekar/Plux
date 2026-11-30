@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-13",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Concept Problem 13. Suppose the prior has been set. Let 1 and 2 be two sets of data. Circle true or false for each of the following statements.\nA. If 1 and 2 have the same likelihood function then they result in the same posterior. True\n\nFalse\n\nB. If 1 and 2 result in the same posterior then they have the same likelihood function. True C. If 1 and 2 have proportional likelihood functions then they result in the same posterior. True\n\nFalse False",
+  "answer": "Solution: A. True, B. False C. True\n\nFalse False",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "mcq",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

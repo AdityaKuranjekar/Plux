@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam_final-9",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 9. (20: 5,10,5) Jerry wants to brag to his non-MIT colleagues about how smart MIT students are. To give himself credibility, he decides to run a statistical test comparing the IQ scores of MIT students and Harvard students.\nHe collects IQ scores from 11 MIT students. The data has a sample mean of 115, with a sample standard deviation of 8.\nHe then collects IQ scores from 11 Harvard students. Their scores have a sample mean of 110, with a sample standard deviation of 6.\n(a) Which test should he run to compare the IQ scores from the two schools? What assumptions will he need to make? What are the null and alternative hypotheses?\n(b) Run the test with a significance level of  = 0.05. Should Jerry reject the null hypothesis or not?\n (In this problem there is some arithmetic. You will want to use 100/11  9 = 3.)\n(c) Estimate the 95% confidence interval for the IQ of MIT students.\n(Your answer should be a numerical expression. There is no need to work it out all the way to a decimal answer.)",
+  "answer": "Solution: We can run a two-sample  test for comparing means. This test assumes that the two sets of data are drawn from normal distributions (a reasonable assumption for the results of IQ tests, which are designed that way) with equal variances (a reasonable assumption since the sample standard deviations are not far apart). The null hypothesis is means are equal . The alternative hypothesis is means are unequal . (Can also argue that  should be one-sided.)\n\n(b) Run the test with a significance level of  = 0.05. Should Jerry reject the null hypothesis or not?\n (In this problem there is some arithmetic. You will want to use 100/11  9 = 3.)\n\nSolution:\n\nThe\n\nstatistic\n\nis\n\n=\n\n( - )/,\n\nwhere\n\n2\n\nis\n\nthe\n\npooled\n\nvariance\n\n2 10  64 + 10  36 1 1\n\n100\n\n =\n\n( + )= .\n\n11 + 11 - 2 11 11 11\n\nAccording to the hint   3. The difference in means is 5, so   5/3 = 1.67 . The number of degrees of freedom is 11+11-2 = 20. According to the table, the right tail probability for the  distribution with 20 degrees of freedom at 1.67 is between 0.05 and 0.10, (interpolating it's about 0.058). The two-tailed -value is twice the right tail probability, (about 0.116 ), which is clearly greater than  = 0.05. So, we do not reject the null hypothesis, i.e., the difference between the mean IQ scores of MIT and Harvard students is not signifcant at significance level 0.05.\n(c) Estimate the 95% confidence interval for the IQ of MIT students.\n(Your answer should be a numerical expression. There is no need to work it out all the way to a decimal answer.)\nSolution: The 95% confidence intervals is\n\n8\n\n � 0.025   = 115 � 2.23   .\n\n11\n\nHere 0.025 is the right -critical value with 10 degrees of freedom.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

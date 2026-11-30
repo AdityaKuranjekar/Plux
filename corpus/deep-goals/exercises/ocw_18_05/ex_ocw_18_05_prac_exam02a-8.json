@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-8",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 8. Suppose 1, ... ,  is a data set drawn from a geometric(1/) distribution. Find the maximum likelihood estimate of . Here, geometric() means the probability of success is  and we run trials until the first success and report the total number of trials, including the success. For example, the sequence      is 4 failures followed by a success, which produces  = 5.",
+  "answer": ".\n\n1 -1 1\n\n - 1 -1 1\n\nSolution:  (|) = (1 - )\n\n.=( )\n\n.\n\n\fExam 2 Practice 2, Spring 2022\n\n5\n\nSo, the likelihood function is\n\nThe log likelihood is\n\n (data|) = (  - 1  - ) ( 1  )\n\nln( (data|)) = (  - ) (ln( - 1) - ln()) -  ln().\n\nTaking the derivative\n\n ln( (data|))   = (  - ) ( 1  - 1 - 1 ) -  = 0     = .\n\nThe maximum likelihood estimate is  =  .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

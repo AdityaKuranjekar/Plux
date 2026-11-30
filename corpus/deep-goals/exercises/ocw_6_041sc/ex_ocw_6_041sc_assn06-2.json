@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:assn06-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn06",
+ "doc_type": "exercise",
+ "prompt": "Let X and Y be two independent random variables. Their probability densities functions are shown below. fX (x) = 34 (1 − x2) Let Z = X + Y . Determine fZ(z).",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/4cdc614a5dac9b4b6c1c227ae92b3ffc_MIT6_041SCF13_assn06_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

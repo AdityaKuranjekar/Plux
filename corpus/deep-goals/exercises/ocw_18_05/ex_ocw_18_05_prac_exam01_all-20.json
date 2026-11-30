@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-20",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 20. Some games, like tennis or ping pong, reach a state called deuce. This means that the score is tied and a player wins the game when they get two points ahead of the other player. Suppose the probability that you win a point is  and this is true independently for all points. If the game is at deuce what is the probability you win the game?\nThis is a tricky problem, but amusing if you like puzzles.",
+  "answer": ".\nSolution: Let  be the event you win the game from deuce and\n\n\fPractice Exam 1: All Questions, Spring 2022\nthe event you lose. For convenience, define  =  ( ). The figure shows the complete game tree through 2 points. In the third level we just abreviate by indicating the probability of winning from deuce. The nodes marked +1 and -1, indicate whether you won or lost the first point. Summing all the paths to  we get\n\n11deuce\n\np\n\n1-p\n\n+1\n\n-1\n\np\n\n1-p\n\np\n\n1-p\n\ndeuce\n\nw\n\ndeuce\n\nw\n\n =  ( ) = 2 + (1 - ) + (1 - ) = 2 + 2(1 - )   =\n\n2 .\n\n1 - 2(1 - )",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

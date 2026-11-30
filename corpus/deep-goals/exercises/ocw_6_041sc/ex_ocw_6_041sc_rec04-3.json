@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:rec04-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec04",
+ "doc_type": "exercise",
+ "prompt": "Problem 1.61, page 69 in the text. Hypergeometric probabilities. An urn contains n balls, out of which exactly m are red. We select k of the balls at random, without replacement (i.e., selected balls are not put back into the urn before the next selection). What is the probability that i of the selected balls are red?",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/90007687cd614b870be739778506348e_MIT6_041SCF13_rec04_sol.pdf",
+ "skills": [
+  "probability",
+  "discrete-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

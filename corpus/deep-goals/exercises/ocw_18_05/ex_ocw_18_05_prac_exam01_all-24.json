@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-24",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 24. You roll a twenty-sided die. Determine whether the following pairs of events are independent. (a) `You roll an even number' and `You roll a number less than or equal to 10'. (b) `You roll an even number' and `You roll a prime number'.",
+  "answer": "'. Solution:  = even numbered = {2, 4, 6, 8, 10, 12, 14, 16, 18, 20}.  = roll  10 = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}.  = roll is prime = {2, 3, 5, 7, 11, 13, 17, 19} (We use  because  is not a good choice.) (a)  () = 10/20,  (|) = 5/10. These are the same, so the events are independent. (b)  () = 10/20.  (|) = 1/8. These are not the same so the events are not independent.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

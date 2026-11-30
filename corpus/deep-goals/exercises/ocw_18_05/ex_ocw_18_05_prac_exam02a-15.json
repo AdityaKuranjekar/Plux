@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-15",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 15. Take your medicine A lab has an experimental treatment for a disease. The treatment will cure an unknown fraction  of the patients it's used on. Because it is brand new, they have no idea what  is, so they use a flat prior () = 1. In a small preliminary study, the treatment cured 16 out of 20 patients. Use this data to find the posterior pdf for . Write an integral formula for the normalizing factor (total probability of the data), but do not compute it. Call its value  and give the posterior pdf in terms of  .\n\n7 Bayesian Updating: normal-normal conjugate pairs",
+  "answer": "Solution: Here's the update table.\n\nhypoth. prior likelihood\n\nBayes numerator\n\nposterior\n\n Total\n\n1   1\n\n(20 16)16(1 - )4\n\n(20 16)16(1 - )14   = 1 (20)16(1 - )4\n0 16\n\n16(1 - )4  1\n\nSo, (|) = 16(1 - )4, where  = (20 16) .\nA computation (or Wikipedia) would show  = 21 16! 4!\n(This is called a Beta distribution.) Here is a plot of the prior and posterior\n\n\fExam 2 Practice 2, Spring 2022\n\n11\n\n4\n\n3\n\nPrior and posterior Posterior\nPrior\n\n2\n\n1\n\n0\n\n0.0\n\n0.2\n\n0.4\n\n0.6\n\n0.8\n\n1.0\n\n7 Bayesian Updating: normal-normal conjugate pairs",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

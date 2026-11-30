@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02_post-6",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02_post",
+  "doc_type": "exercise",
+  "prompt": "Problem 6. Hotel A statistician chooses 27 randomly selected dates, and when examining the occupancy records of a particular motel for those dates, finds a standard deviation of 5.86 rooms rented. If the number of rooms rented is normally distributed, find the 95% confidence interval for the population standard deviation of the number of rooms rented.\n\n3 Bootstrapping",
+  "answer": "Solution: We have  = 27 and 2 = 5.862. If we fix a hypothesis for 2 we know\n( - 1)2 2  -1\n2\n\n\fPost Exam 2 Practice, Spring 2022\n\n4\n\nWe used R to find the critical values. (Or use the 2 table at the end of this file.)\n\nc025 = qchisq(0.975,26) = 41.923 c975 = qchisq(0.025,26) = 13.844\nThe 95% confidence interval for 2 is\n\n[ ( - 1)  2 , ( - 1)  2 ] = [ 26  5.862 , 26  5.862 ] = [21.2968, 64.4926]\n\n0.025\n\n0.975\n\n41.923 13.844\n\nWe can take square roots to find the 95% confidence interval for\n\n[4.6148, 8.0307]\n\nOn the exam we will give you enough of a table to compute the critical values you need for 2 distributions.\n\n3 Bootstrapping",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02_post_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

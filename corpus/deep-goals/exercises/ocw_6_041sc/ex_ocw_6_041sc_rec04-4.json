@@ -1,0 +1,20 @@
+{
+ "id": "ex:ocw_6_041sc:rec04-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec04",
+ "doc_type": "exercise",
+ "prompt": "Multinomial coefficient. Derive the multinomial coefficient (the number of partitions of n distinct items into groups of n1, . . . , nr) using a different argument than the one in class. Consider n items which can be placed into n slots and divide the group of n slots into segments of length n1, . . . , nr slots. Derive the multinomial coefficient by showing how many different ways can the n items be arranged into the r segments.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/90007687cd614b870be739778506348e_MIT6_041SCF13_rec04_sol.pdf",
+ "skills": [
+  "probability"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

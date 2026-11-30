@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam_final-11",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 11. (10) You independently draw 100 data points from a N(, 1) distribution, where  is unknown. Suppose you test the null hypothesis 0   = 0 against the alternative hypothesis     0 using a significance level of  = 0.05. What is the power of the test for the alternative    = 0.4?",
+  "answer": "?\nSolution: Power =  (reject |  = 0.4) = 1 -  (don't reject| = 0.4).\n\nRejection region for  is\n\n0.975     - 0  0.025   .\n\nWe have 0 = 0,  = 1,  = 100,  = 0.05. So, the rejection region is\n\n-1.96  1    1.96  1  -0.196    0.196.\n\n10\n\n10\n\nSo,  (don't reject| = 0.4) =  (-0.196    0.196 |  = 0.4).\n\nStandardizing  this becomes\n\n (don't reject |  = 0.4) =  ( -0.196 - 0.4   - 0.4  0.196 - 0.4 |  = 0.4)\n\n1/10\n\n1/10\n\n1/10\n\n=  (-5.96    -2.04).\n\nIn the last expression  is a standard normal random variable. Using the standard normal table, we get\n (don't reject) = (-2.04) - (-5.96)  0.0207 - 0.\nSo Power = 1 - 0.0207  0.98.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

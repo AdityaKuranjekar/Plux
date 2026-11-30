@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:tut03-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut03",
+ "doc_type": "exercise",
+ "prompt": "Let X and Y be independent random variables. Random variable X has mean μX and variance σX2 , and random variable Y has mean μY and variance σ2Y . Let Z = 2X − 3Y . Find the mean and variance of Z in terms of the means and variances of X and Y . 3. The joint PMF of the random variables X and Y is given by the following table: y =3 y =2 y =1 (a) Find the value of the constant c. (b) Find pY (2). (c) Consider the random variable Z = Y X2. Find E[Z | Y = 2]. (d) Conditioned on the event that X = 2, are X and Y independent? Give a one-line justifica­ tion. (e) Find the conditional variance of Y given that X =",
+ "answer": null,
+ "tests": [],
+ "solution_ref": null,
+ "skills": [
+  "probability",
+  "conditioning",
+  "expectation",
+  "variance"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final_probability-29",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final_probability",
+  "doc_type": "exercise",
+  "prompt": "Problem 29. Transforming Normal Distributions Suppose   N(0,1) and  = e.\n5\n\n\f(a) Find the cdf  () and pdf  () for  . (For the CDF, the best you can do is write it in terms of  the standard normal cdf.)\n(b) We don't have a formula for () so we don't have a formula for quantiles. So we have to write quantiles in terms of -1.\n(i) Write the 0.33 quantile of  in terms of -1\n(ii) Write the 0.9 quantile of  in terms of -1.\n(iii) Find the median of  .",
+  "answer": "Solution: Note,  follows what is called a log-normal distribution.  () =  (  ) =  (  ) =  (  ln()) = (ln()). Differentiating using the chain rule:\n() =   () =  (ln()) = 1 (ln()) =  12  e-(ln())2/2.\n(b) We don't have a formula for () so we don't have a formula for quantiles. So we have to write quantiles in terms of -1. (i) Write the 0.33 quantile of  in terms of -1 (ii) Write the 0.9 quantile of  in terms of -1. (iii) Find the median of  . Solution: (i) The 0.33 quantile for  is the value 0.33 such that  (  0.33) = 0.33. That is, we want\n(0.33) = 0.33  0.33 = -1(0.33) . (ii) We want to find 0.9 where\n (0.9) = 0.9  (ln(0.9)) = 0.9  0.9 = e-1(0.9) .\n12\n\n\f(iii) As in (ii) 0.5 = e-1(0.5) = e0 = 1 .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_probability_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

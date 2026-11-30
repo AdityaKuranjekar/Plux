@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:pset03-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset03",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. (20: 5,5,5,5 pts.) Two scoops Boxes of Raisin Bran cereal are 30cm tall. Due to settling, boxes have a higher density of raisins at the bottom ( = 0) than at the top ( = 30). Suppose the density (in raisins per cm of height) is given by () = 40 - . (a) How many raisins are in a box? (b) Let  be the height of a random raisin. Find and graph the pdf () of . (c) Find and graph the cdf () of . (d) What is the probability that a random raisin is in the bottom third of the box?",
+  "answer": "Solution: The number of raisins is\n\n30\n\n30\n\n () =  (40 - ) = 750\n\n0\n\n0\n\n(b) Let  be the height of a random raisin. Find and graph the pdf () of .\n\nSolution: The probability density is just the actual density divided by the total number\n\nof\n\nraisins.\n\n()\n\n=\n\n1 750\n\n(40\n\n-\n\n).\n\n(c) Find and graph the cdf () of .\n\n Solution: For 0    30 we have () =  ()  = 40 - 2 .\n\n0\n\n750 1500\n\nPDF\n\nCDF: G(h) vs h\n\ng 0.00 0.02 0.04 0.06\nG 0.0 0.2 0.4 0.6 0.8 1.0\n\n0 5 10 15 20 25 30 h\n\n0 5 10 15 20 25 30 h\n\nThe R code for these plots is posted in mit18_05_s22_ps3_sol.r (d) What is the probability that a random raisin is in the bottom third of the box? Solution: Since the height is 30 we need to find  (  10).\n\n10  (  10) =  () = 1 10  (40 - ) = 7 .\n\n0\n\n750 0\n\n15\n\nOr,  (  10) = (10) = 400 - 100 = 7 . 750 1500 15",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset03_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

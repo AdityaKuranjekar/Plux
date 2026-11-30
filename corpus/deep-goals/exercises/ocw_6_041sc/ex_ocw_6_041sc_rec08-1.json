@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:rec08-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec08",
+ "doc_type": "exercise",
+ "prompt": "Let Z be a continuous random variable with probability density function � γ(1 + z2), if −2 < z < 1, fz(z) = otherwise. (a) For what value of γ is this possible? (b) Find the cumulative distribution function of Z.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/a035a29b10e96524f8194fc570b46281_MIT6_041SCF13_rec08_sol.pdf",
+ "skills": [
+  "probability",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

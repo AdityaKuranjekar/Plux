@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:rec06-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec06",
+ "doc_type": "exercise",
+ "prompt": "Consider an experiment in which a fair four-sided die (with faces labeled 0, 1, 2, 3) is thrown once to determine how many times a fair coin is to be flipped. In the sample space of this experiment, random variables N and K are defined by • N = the result of the die roll • K = the total number of heads resulting from the coin flips (a) Determine and sketch pN (n) (b) Determine and tabulate pN,K(n, k) (c) Determine and sketch pK|N (k | 2) (d) Determine and sketch pN|K(n | 2)",
+ "answer": "(a) The first part can be completed without reference to anything other than the die roll: pN (n) (b) When N = 0, the coin is not flipped at all, so K = 0. When N = n for n ∈ {1, 2, 3}, the coin is flipped n times, resulting in K with a distribution that is conditionally binomial. The binomial probabilities are all multiplied by 1/4 because pN (n) = 1/4 for n ∈ {0, 1, 2, 3}. The joint PMF pN,K(n, k) thus takes the following values and is zero otherwise: n =0 n =1 n =2 n =3 k =0 1/4 1/8 1/16 1/32 k =1 0 1/8 1/8 (c) Conditional on N = 2, K is a binomial random variable. So we immediately see that ⎪⎨ 1/2, pK|N (k|2) = if k = 0, if k = 1, if k = 2, otherwise. This is a normalized row of the table in the previous part. pK|N (k | 2) 1/2 (d) To get K = 2 heads, there must have been at least 3 coin tosses, so only N = 3 and N = 4 have positive conditional probability given K =",
+ "tests": [],
+ "solution_ref": "recitations/solutions/f88c8cdefe2ab4e818dc29b231aec685_MIT6_041SCF13_rec06_sol.pdf",
+ "skills": [
+  "probability",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

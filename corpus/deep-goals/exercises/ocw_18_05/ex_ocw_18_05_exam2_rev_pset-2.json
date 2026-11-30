@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam2_rev_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam2_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. MLE examples. For each of the following, there is an unknown parameter and some data. Give the likelihood function and find the MLE.\n(a) We have a coin with probability of heads . We toss it 10 times and get 3 heads.\n(b) Wait time follows exp(). In 5 independent trials wait 3, 5, 4, 5, 2\n(c) We have 4, 6, 8, 12 and 20-sided dice. One is chosen at random and rolled twice giving resulting in a 9 and a 5.",
+  "answer": "Solution: Exponential density is (|) = e-. So, since the sum of the data is 19,\n\nLikelihood = (data|) = 5e-19.\n\nLog likelihood = 5 ln() - 19.\n\n5\n\n 5\n\nTake the derivative and set to 0: - 19 = 0   = .\n\n19\n\n(c) We have 4, 6, 8, 12 and 20-sided dice. One is chosen at random and rolled twice giving resulting in a 9 and a 5.\n\nSolution: We give the likelihood in a table. The hypothesis is , the number of sides\n\non the chosen die.\n\nHypothesis  Likelihood  (data | )\n\n4-sided\n\n0\n\n6-sided\n\n0\n\n8-sided\n\n0\n\n12-sided\n\n1/144\n\n20-sided\n\n1/400\n\nRead directly from the table: MLE = 12-sided die.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam2_rev_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

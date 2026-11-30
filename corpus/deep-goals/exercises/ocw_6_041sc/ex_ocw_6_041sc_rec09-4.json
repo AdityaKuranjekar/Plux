@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:rec09-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec09",
+ "doc_type": "exercise",
+ "prompt": "We have a stick of unit length, and we break it into three pieces. We choose randomly and independently two points on the stick using a uniform PDF, and we break the stick at these points. What is the probability that the three pieces we are left with can form a triangle? Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/ae20ad329744ae8e8f0ff9cc4d8944f0_MIT6_041SCF13_rec09_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

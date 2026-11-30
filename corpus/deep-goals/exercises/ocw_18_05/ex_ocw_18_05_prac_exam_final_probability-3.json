@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final_probability-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final_probability",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. (Counting) (a) How many arrangements of the letters in the word probability are there? (b) Suppose all of these arrangements are written in a list and one is chosen at random. What is the probability it begins with `b'.\nProbability\n� Sample space, outcome, event, probability function. Rule:  () =  ()+ ()-  (  ). Special case:  () = 1 -  () ( and  disjoint   (  ) =  () +  ().)\n� Conditional probability, multiplication rule, trees, law of total probability, independence\n� Bayes' theorem, base rate fallacy",
+  "answer": "(b) Solution: Here are two ways to do this problem.\n\nMethod 1. Since every arrangement has equal probability of being chosen we simply have to count the number that start with the letter `b'. After putting a `b' in position 1 there are 10 letters: p, r, o, b, a, i,i, l, t, y, to place in the last 10 positions. We count this in the same manner as part (a). That is Choose the position for p: 10 ways. Choose the positions for r,o,b,a,: 9  8  7  6 ways. Choose two positions for the two i's: 5 choose 2 ways. Choose the position for l: 3 ways. Choose the position for t: 2 ways. Choose the position for y: 1 ways.\n\nMultiplying this together we get 10987 6(5)321 = 10! arrangements start with the\n\n2\n\n2!\n\nletter b. Therefore the probability a random arrangement starts with b is 10!/2! = 2 11!/2!  2! 11\n\nMethod 2. Suppose we build the arrangement by picking a letter for the first position, then the second position etc. Since there are 11 letters, two of which are b's we have a 2/11 chance of picking a b for the first letter.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_probability_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

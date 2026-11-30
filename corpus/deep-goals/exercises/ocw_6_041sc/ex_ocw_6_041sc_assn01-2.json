@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:assn01-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn01",
+ "doc_type": "exercise",
+ "prompt": "You flip a fair coin 3 times, determine the probability of the below events. Assume all sequences are equally likely. (a) Three heads: HHH (b) The sequence head, tail, head: HTH (c) Any sequence with 2 heads and 1 tail (d) Any sequence where the number of heads is greater than or equal to the number of tails",
+ "answer": "Since all outcomes are equally likely we apply the discrete uniform probability law to solve the problem. To solve for any event we simply count the number of elements in the event and divide by the total number of elements in the sample space. There are 2 possible outcomes for each flip, and 3 flips. Thus there are 23 = 8 elements (or sequences) in the sample space. (a) Any sequence has probability of 1/8. Therefore P({H, H, H}) = 1/8 . (b) This is still a single sequence, thus P({H, T, H}) = 1/8 . (c) The event of interest has 3 unique sequences, thus P({HHT, HT H, T HH}) = 3/8 . (d) The sequences where there are more heads than tails are A : {HHH, HHT, HT H, T HH}. 4 unique sequences gives us P(A) = 1/2 .",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/eb6d1a9cfd04480f9cb05c0e351c651d_MIT6_041SCF13_assn01_sol.pdf",
+ "skills": [
+  "probability",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

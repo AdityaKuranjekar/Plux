@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01a-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01a",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. Two dice are rolled.  = `sum of two dice equals 3'  = `sum of two dice equals 7'  = `at least one of the dice shows a 1' (a) What is  (|)? (b) What is  (|)? (c) Are  and  independent? What about  and ?",
+  "answer": "? Solution: Sample space =\n = {(1, 1), (1, 2), (1, 3), ... , (6, 6) } = {(, ) | ,  = 1, 2, 3, 4, 5, 6 }.\n\n(Each outcome is equally likely, with probability 1/36.)\n\n = {(1, 2), (2, 1)},\n\n = {(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)}\n\n = {(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1)}\n\n(a)  (|) =  (  ) = 2/36 = 2 ..\n\n ()\n\n11/36 11\n\n(b)  (|) =  (  ) = 2/36 = 2 ..\n\n ()\n\n11/36 11\n\n(c)  () = 2/36   (|), so they are not independent. Similarly,  () = 6/36   (|), so they are not independent.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01a_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn10-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn10",
+ "doc_type": "exercise",
+ "prompt": "A financial parable. An investment bank is managing $1 billion, which it invests in various financial instruments (“assets”) related to the housing market (e.g., the infamous “mortgage backed securities”). Because the bank is investing with borrowed money, its actual assets are only $50 million (5%). Accordingly, if the bank loses more than 5%, it becomes insolvent. (Which means that it will have to be bailed out, and the bankers may need to forgo any huge bonuses for a few months.) (a) The bank considers investing in a single asset, whose gain (over a 1-year period, and measured in percentage points) is modeled as a normal random variable R, with mean 7 and standard deviation 10. (That is, the asset is expected to yield a 7% profit.) What is the probability that the bank will become insolvent? Would you accept this level of risk? (b) In order to safeguard its position, the bank decides to diversify its investments. It considers investing $50 million in each of twenty different assets, with the ith one having a gain Ri, which is again normal with mean 7 and standard deviation 10; the bank’s gain will be (R1 + · · · + R20)/20. These twenty assets are chosen to reflect the housing sectors at different states or even countries, and the bank’s rocket scientists choose to model the Ri as independent random variables. According to this model, what is the probability that the bank becomes insolvent? (c) Based on the calculations in part (b), the bank goes ahead with the diversified investment strategy. It turns out that a global economic phenomenon can affect the housing sectors in different states and countries simultaneously, and therefore the gains Ri are in fact positively correlated. Suppose that for every i and j where i = j, the correlation coefficient ρ(Ri, Rj) is equal to 1/2. What is the probability that the bank becomes insolvent? You can assume that (R1 + · · · + R20)/20 is normal.",
+ "answer": "A financial parable. (a) The bank becomes insolvent if the asset’s gain R ≤ −5 (i.e., it loses more than 5%). This probability is the CDF of R evaluated at −5. Since R is normally distributed, we can convert this CDF to be in terms of a standard normal random variable by subtracting away the mean and dividing by the standard deviation, and then look up the value in a standard normal CDF table. var(R) = 102 = 100, P(R ≤ −5) = P R − 7 ≤ −5 − 7 = Φ(−1.2) ≈ 0.115. Thus, by investing in just this one asset, the bank has a 11.5% chance of becoming insolvent. (b) If we model the Ri’s as independent normal random variables, then their sum R = (R1 + · · · + R20)/20 is also a normal random variable (see Example 4.11 on page 214 of the text). Thus, we can calculate the mean and variance of this new R and proceed as in part (a). Note that since the random variables are assumed to be independent, the variance of their sum is just the sum of their individual variances. E[R] = (E[R1] + · · · + E[R20])/20 = 7, var(R) = 2 (var(R1) + · · · + var(R20)) = P(R ≤ −5) = P √ ≤ √ = Φ(−5.367) ≈ 0.0000000439 = 4.39 · 10 . Thus, by diversifying and assuming that the 20 assets have independent gains, the bank has seemingly decreased its probability of becoming insolvent to a palatable value. (c) Now, if the gains Ri are positively correlated, then we can no longer sum up the individual variances; we need to account for the covariance between pairs of random variables. The covariance is given by cov(Ri, Rj) = ρ(Ri, Rj) var(Ri)var(Rj) = 1 √102 · 102 = 50. 2 From page 220 in the text, we know that the variance in this case is var(R) = var = 400  var(Ri) + cov(Ri, Rj) = 1 (20 · 100 + 380 · 50) = 52.5. 400 Since we assume that R = (R1 + · · · + R20)/20 is still normal, we can again apply the same steps as in parts (a) and (b): E[R] = (E[R1] + · · · + E[R20])/20 = 7, var(R) = 52.5, P(R ≤ −5) = P √ ≤ √ = Φ(−1.656) ≈ 0.0488. Thus, by taking into account the positive correlation between the assets’ gains, we are no longer as comfortable with the probability of insolvency as we thought we were in part (b).",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/3eb4d737fb5d6ae75bbbf6c29cf52ebd_MIT6_041SCF13_assn10_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class20_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class20_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Stop! Experiments are run to test a coin that is suspected of being biased towards heads. The significance level is set to  = 0.1 Experiment 1: Toss a coin 5 times. Report the sequence of tosses. Experiment 2: Toss a coin until the first tails. Report the sequence of tosses. (a) Give the test statistic, null distribution and rejection region for each experiment. List all sequences of tosses that produce a test statistic in the rejection region for each experiment. (b) Suppose the data is      . (i) Do the significance test for both types of experiment. (ii) Do a Bayesian update starting from a flat prior: Beta(1,1). Draw some conclusions about the fairness of coin from your posterior. (Use R: pbeta for computation in part (b).)",
+  "answer": ").) Solution: (a) Experiment 1: The test statistic is the number of heads  out of 5 tosses. The null distribution is binomial(5,0.5). The rejection region is { = 5}. The sequence of tosses  is the only one that leads to rejection. Experiment 2: The test statistic is the number of heads  until the first tails. The null distribution is geom(0.5), the rejection region {  4}. The sequences of tosses that lead to rejection are { ,    }, where '' means an arbitrary length string of heads. (b) (i) For experiment 1 and the given data, `as or more extreme' means 4 or 5 heads. So for experiment 1 the -value is  (4 or 5 heads | fair coin) = 6/32  0.20. For experiment 2 and the given data `as or more extreme' means at least 4 heads at the start. So  = 1 - pgeom(3,0.5) = 0.0625. (ii) Since the likelihood functions are proportional, the Bayesian posterior will be the same for both experiments. Let  be the probability of heads, Since we have a conjugate pair (beta-binomial or beta-geometric), Bayesian updating is just updating the parameters in the Beta distribution. Four heads and a tail updates the prior Beta(1,1) to the posterior Beta(5,2). Using R we can compute\n (Coin is biased to heads|data) =  ( > 0.5|data) = 1 -pbeta(0.5, 5,2) = 0.89.\nIf the prior is reasonable then the probability the coin is biased towards heads is fairly high.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class20_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

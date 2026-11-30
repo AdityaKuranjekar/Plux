@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:pset03-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset03",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. (20: 5,5,10 pts.) Gallery of continuous random variables. The pnorm() function on R gives the cdf of the normal distribution, e,g, if   N(, 2) then pnorm(, , ) =  (  ) = (). (a) Suppose  is a standard normal random variable. Use R to compute (i)  (  0), (ii)  ( > 1.5) (iii)  (|| < 1.5). (b) Let   N(, 2) where  = 2 and  = 3. Use R to compute (i)  (  ), (ii)  ( -  > 1.5) (iii)  (| - | < 1.5). (c) Let   exp(). Compute the cdf of  by integrating the pdf. What is the probability   1/? (You need to do an integration, but you can check your work numerically using the pexp() function in R.)",
+  "answer": "Solution: (i) You don't need R for this:  (  0) = 0.5.\n\n(ii)  ( > 1.5) = 1 - pnorm(1.5) = 0.0668072.\n(iii)  (||  1.5) = pnorm(1.5) - pnorm(-1.5) = 0.8663856. (b) Let   N(, 2) where  = 2 and  = 3. Use R to compute\n(i)  (  ), (ii)  ( -  > 1.5) (iii)  (| - | < 1.5).\nSolution: The trick you were supposed to notice is that these answers are identical to the ones in part (a). This is because  = ( - )/ is standard normal. In the R code below mu = 2, sigma = 3\n(i)  (  ) = pnorm(mu, mu, sigma) = 0.5.\n(ii)  ( -  > 1.5  ) =  ( >  + 1.5  ) = 1 - pnorm(mu + 1.5*sigma, mu, sigma) = 0.0668072.\n(iii)  (| -| < 1.5) =  ( < +1.5)- ( < -1.5) = pnorm(mu + 1.5*sigma, mu, sigma) - pnorm(mu - 1.5*sigma, mu, sigma) = 0.8663856.\n(c) Let   exp(). Compute the cdf of  by integrating the pdf. What is the probability   1/? (You need to do an integration, but you can check your work numerically using the pexp() function in R.) Solution: The pdf is  () = e-. The range of  starts at 0. We compute the cdf by integration\n\n () =  (  ) =  e-  = 1 - e-.\n0\nWe use this to compute the probability asked for:\n (  1/) =  (1/) = 1 - e-1  0.6321206.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset03_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

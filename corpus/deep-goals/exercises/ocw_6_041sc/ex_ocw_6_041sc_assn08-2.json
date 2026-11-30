@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:assn08-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn08",
+ "doc_type": "exercise",
+ "prompt": "Consider a Markov chain X1, X2, . . . modeling a symmetric simple random walk with barriers, as shown below: (a) Explain why |X1|, |X2|, |X3|, . . . also satisfies the Markov property and draw the associated chain. (b) Suppose that we also wish to keep track of the largest deviation from the origin, i.e., define the largest deviation at time t as Yt = max{|X1|, |X2|, . . . , |Xt|}. Draw a Markov chain that keeps track of the largest deviation and explain why it satisfies the Markov property.",
+ "answer": "(a) Consider any possible sequence of values x1, x2, . . . , xt−1, i for X1, X2, . . . , Xt, and note that  2  1 0 < |i| < m P(|Xt+1| = |i| + 1 |Xt = i, Xt−1 = xt−1, . . . X1 = x1 ) = 1 i = 0 P(|Xt+1| = |i| |Xt = i, Xt−1 = xt−1, . . . X1 = x1 ) = 21 |i| = m , 0 |i| = m P(|Xt+1| = |i| − 1 |Xt = i, Xt−1 = xt−1, . . . X1 = x1 ) = 12 0 < |i| ≤ m , 0 i=0 P(|Xt+1| = j |Xt = i, Xt−1 = xt−1, . . . X1 = x1 ) = 0 , ||i| − j| > 1 . As the conditional probabilities above only depend on |i|, where |Xt| = |i|, it follows that |X1|, |X2|, . . . satisfy the Markov property. The associated Markov chain is illustrated below. (b) Note that Y1, Y2, . . . is not a Markov chain for m > 1, because P(Yt+1 = d + 1|Yt = d, Yt−1 = d − 1) = 1 2 does not equal P(Yt+1 = d + 1|Yt = d, Yt−1 = d, Yt−2 = d − 1) = 0 , for 0 < d < m (the idea is that if Yt−2 = d − 1, Yt−1 = d, and Yt = d, then |Xt| = d − 1, while if Yt−1 = d − 1, and Yt = d, then |Xt| = d). If, however, we keep track of |Xt| and Yt, we do have a Markov chain, because for any possible sequence of pairs of values (x1, y1), . . . , (xt−1, yt−1), (i1, i2) for (|X1|, Y1), . . . , (|Xt−1|, Yt−1), (|Xt|, Yt), P((|Xt+1|, Yt+1) = (i1 + 1, i2 + 1) | (|Xt|, Yt) = (i1, i2), . . . (|X1|, Y1) = (x1, y1))  2  1 0 < i1 = i2 < m = 1 i1 = i2 = 0  0 otherwise P((|Xt+1|, Yt+1) = (i1 − 1, i2) | (|Xt|, Yt) = (i1, i2), . . . (|X1|, Y1) = (x1, y1)) 1 = 2 0 < i1 ≤ i2 ≤ m , 0 otherwise P((|Xt+1|, Yt+1) = (i1, i2) | (|Xt|, Yt) = (i1, i2), . . . (|X1|, Y1) = (x1, y1)) 1 = 2 i1 = i2 = m , 0 otherwise from which it is clear that the conditional probabilities only depend on (i1, i2), the values of |Xt| and Yt, respectively. The corresponding Markov chain is illustrated below.",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/3c9c19f135c654e0118340f2acdc9475_MIT6_041SCF13_assn08_sol.pdf",
+ "skills": [
+  "probability",
+  "markov-chains"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

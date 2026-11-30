@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class17_pset-2b",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class17_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. More coins Two coins: probability of heads is 0.5 for 1; and 0.6 for 2. We pick one at random, flip it 8 times and get 6 heads.\nHere are the probability tables for the two coins\n\nk (| = 0.5) (| = 0.6)\n\n0 0.004 0.001\n\n1 0.031 0.008\n\n2 0.109 0.041\n\n3 0.219 0.124\n\n4 0.273 0.232\n\n5 0.219 0.279\n\n6 0.109 0.209\n\n7 0.031 0.090\n\n8 0.004 0.017\n\n(a) 0 = 'The coin is 1'  = 'The coin is 2'\n\nDo you reject 0 at the significance level  = 0.05?\n\n(Hint: First decide if this test is two-sided, left-sided or right-sided. Then determine the rejection region.)\n\n(b) 0 = 'The coin is 2'  = 'The coin is 1'\n\nDo you reject 0 at the significance level  = 0.05? (c) Do your answers to (a) and (b) seem paradoxical\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: (a) Since 0.6 > 0.5 we use a right-sided rejection region.\nUnder 0 the probability of heads is 0.5. Using the table we find a one sided rejection region {7, 8}. That is we will reject 0 in favor of  only if we get 7 or 8 heads in 8 tosses.\nSince the value of our data  = 6 is not in our rejection region we do not reject 0.\n(b) Since 0.6 > 0.5 we use a left-sided rejection region.\nNow under 0 the probability of heads is 0.6. Using the table we find a one sided rejection region {0, 1, 2}. That is we will reject 0 in favor of  only if we get 0, 1 or 2 heads in 8 tosses.\nSince the value of our data  = 6 is not in our rejection region we do not reject 0.\n(c) The fact that we don't reject 1 in favor of 2 or 2 in favor of 1 reflects the asymmetry in NHST. The null hypothesis is the cautious choice. That is, we only reject 0 if the data is extremely unlikely when we assume 0. This is not the case for either 1 or 2.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class17_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

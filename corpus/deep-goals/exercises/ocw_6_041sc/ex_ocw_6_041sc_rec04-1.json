@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:rec04-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec04",
+ "doc_type": "exercise",
+ "prompt": "Problem 1.50, page 67 in the text. The birthday problem. Consider n people who are attending a party. We assume that every person has an equal probability of being born on any day during the year, independently of everyone else, and ignore the additional complication presented by leap years (i.e., nobody is born on February 29). What is the probability that each person has a distinct birthday?",
+ "answer": "The sample space consists of all possible choices for the birthday of each person. Since there are n persons, and each has 365 choices for their birthday, the sample space has 365n elements. Let us now consider those choices of birthdays for which no two persons have the same birthday. Assuming that n ≤ 365, there are 365 choices for the first person, 364 for the second, etc., for a total of 365 · 364 · · · (365 − n + 1). Thus, 365 · 364 · · · (365 − n + 1) P(no two birthdays coincide) = It is interesting to note that for n as small as 23, the probability that there are two persons with the same birthday is larger than 1/2. 100 10-1 10-2 10-3 10-4 10-5 10-6 10-7 10-8 10-9 10-10 Image by",
+ "tests": [],
+ "solution_ref": "recitations/solutions/90007687cd614b870be739778506348e_MIT6_041SCF13_rec04_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

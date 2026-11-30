@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-28",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 28. The random variable  takes values -1, 0, 1 with probabilities 1/8, 2/8, 5/8 respectively.\n(a) Compute []. (b) Give the pmf of  = 2 and use it to compute [ ]. (c) Instead, compute [2] directly from an extended table.\n(d) Compute Var().",
+  "answer": "(). (a) Solution: We have\n\n values: -1 0 1\n\nprob: 1/8 2/8 5/8\n\n2\n\n1 0 1\n\nSo, [] = -1/8 + 5/8 = 1/2.\n\n(b) Solution:  values: 0 1  [ ] = 6/8 = 3/4. prob: 2/8 6/8\n(c) Solution: The change of variables formula just says to use the bottom row of the table in part (a): [2] = 1  (1/8) + 0  (2/8) + 1  (5/8) = 3/4 (same as part (b)).\n(d) Solution: Var() = [2] - []2 = 3/4 - 1/4 = 1/2.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

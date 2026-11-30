@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02_post-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02_post",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. Suppose data 1, ... ,  are i.i.d. and drawn from N(, 2), where  and  are unknown. Suppose a data set is taken and we have  = 49, sample mean  = 92 and sample standard deviation  = 0.75. Find a 90% confidence interval for .",
+  "answer": ".  -\nSolution: We need to use the studentized mean  =  .. /\n\nWe know   (-1) = (48). So we use the  = 48 line of the  table and find 0.05 = 1.677.\n\nThus,\n\n -   (-1.677 <  < 1.677 | ) = 0.90.\n/\n\nUnwinding this, we get the 90% confidence interval for  is\n\n0.75\n\n0.75\n\n[ -   1.677,  +   1.677] = [92 -  1.677, 92 +  1.677] = [91.82, 92.18].\n\n7\n\n7",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02_post_sol.pdf",
+  "skills": [
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

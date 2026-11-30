@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:quiz02-f09-5",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:quiz02-f09",
+ "doc_type": "exercise",
+ "prompt": "(21 points) Let X and Y be independent continuous random variables with marginal PDFs fX and fY , and marginal CDFs FX and FY , respectively. Let S = min{X, Y }, L = max{X, Y }. (a) (7 points) If X and Y are standard normal, find the probability that S ≥ 1. (b) (7 points) Fix some s and £ with s ≤ £. Give a formula for P(s ≤ S and L ≤ £) involving FX and FY , and no integrals. (c) (7 points) Assume that s ≤ s + δ ≤ £. Give a formula for P(s ≤ S ≤ s + δ, £ ≤ L ≤ £ + δ), as an integral involving fX and fY . Each question is repeated in the following pages. Please write your answer on the appropriate page. Problem 2. (42 points) The random variable X is exponential with parameter 1. Given the value x of X, the random variable Y is exponential with parameter equal to x (and mean 1/x). Note: Some useful integrals, for λ > 0: ∞ xe−λx dx = 1 , 2 −λx ∞ 2 x e dx = 3 . (a) (7 points) Find the joint PDF of X and Y . (b) (7 points) Find the marginal PDF of Y . (c) (7 points) Find the conditional PDF of X, given that Y = 2. (d) (7 points) Find the conditional expectation of X, given that Y = 2. (e) (7 points) Find the conditional PDF of Y , given that X = 2 and Y ≥ 3. (f) (7 points) Find the PDF of e2X . Problem 3. (10 points) For the following questions, mark the correct answer. If you get it right, you receive 5 points for that question. You receive no credit if you get it wrong. A justification is not required and will not be taken into account. Let X and Y be continuous random variables. Let N be a discrete random variable. (a) (5 points) The quantity E[X | Y ] is always: (i) A number. (ii) A discrete random variable. (iii) A continuous random variable. (iv) Not enough information to choose between (i)-(iii). (b) (5 points) The quantity E[ E[X | Y, N ] | N ] is always: (i) A number. (ii) A discrete random variable. (iii) A continuous random variable. (iv) Not enough information to choose between (i)-(iii). Problem 4. (25 points) The probability of obtaining heads in a single flip of a certain coin is itself a random variable, denoted by Q, which is uniformly distributed in [0, 1]. Let X = 1 if the coin flip results in heads, and X = 0 if the coin flip results in tails. (a) (i) (5 points) Find the mean of X. (ii) (5 points) Find the variance of X. (b) (7 points) Find the covariance of X and Q. (c) (8 points) Find the conditional PDF of Q given that X = 1. Problem 5. (21 points) Let X and Y be independent continuous random variables with marginal PDFs fX and fY , and marginal CDFs FX and FY , respectively. Let S = min{X, Y }, L = max{X, Y }. (a) (7 points) If X and Y are standard normal, find the probability that S ≥ 1. (b) (7 points) Fix some s and £ with s ≤ £. Give a formula for P(s ≤ S and L ≤ £) involving FX and FY , and no integrals. (c) (7 points) Assume that s ≤ s + δ ≤ £. Give a formula for P(s ≤ S ≤ s + δ, £ ≤ L ≤ £ + δ), as an integral involving fX and fY .",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "exams/solutions/b2ab1cbf41967f99d9b715b4d3b47054_MIT6_041SCF13_qu02_f09_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "expectation",
+  "variance"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

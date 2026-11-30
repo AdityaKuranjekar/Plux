@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam1_rev_pset-14",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam1_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 14. Compute the expectation and variance of a Bernoulli() random variable.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: Make a table:\n\n:\n\n0 1\n\nprob: (1-p) p\n\n2\n\n0 1.\n\nFrom the table, [] = 0  (1 - ) + 1   = . Since  and 2 have the same table [2] = [] = . Therefore, Var() =  - 2 = (1 - ).\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam1_rev_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn11-6",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn11",
+ "doc_type": "exercise",
+ "prompt": "Given the five data pairs (xi,yi) in the table below, x 0.8 2.5 5 7.3 9.1 y -2.3 20.9 103.5 215.8 334 we want to construct a model relating x and y. We consider a linear model Yi = θ0 + θ1xi + Wi, i = 1, · · · , 5, and a quadratic model Yi = β0 + β1xi2 + Vi, i = 1, · · · , 5. where Wi and Vi represent additive noise terms, modeled by independent normal random variables with mean zero and variance σ21 and σ22, respectively. (a) Find the ML estimates of the linear model parameters. (b) Find the ML estimates of the quadratic model parameters. Note: You may use the regression formulas and the connection with ML described in pages 478-479 of the text. However, the regression material is outside the scope of the final. Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/7fcc2325155ea6be487a0b2e556e9848_MIT6_041SCF13_assn11_sol.pdf",
+ "skills": [
+  "probability",
+  "inference",
+  "conditioning",
+  "expectation"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

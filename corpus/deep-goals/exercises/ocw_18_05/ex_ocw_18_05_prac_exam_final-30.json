@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-30",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 30. You independently draw 100 data points from a normal distribution. (a) Suppose you know the distribution is N(, 4) (4 = 2) and you want to test the null hypothesis 0   = 3 against the alternative hypothesis     3. If you want a significance level of  = 0.05. What is your rejection region?\nYou must clearly state what test statistic you are using.\n(b) Suppose the 100 data points have sample mean 5. What is the -value for this data?\n\n\fPractice Final, Spring 2022\n\n8\n\nShould you reject 0? (c) Determine the power of the test using the alternative    = 4.",
+  "answer": ". (a) Solution: We will use the standardized mean based on 0 as a test statistic:\n\n - 0  - 3\n\n=  =\n\n= 5( - 3).\n\n/  2/10\n\nAt  = 0.05 we reject 0 if\n\n < 0.975 = -1.96 or  > 0.025 = 1.96.\n\n(Or we could have used  as a test statistic and got the corresponding rejection region.)\n\n(b)\n\nSolution:\n\nWith\n\nthis\n\ndata\n\nwe\n\nhave\n\n=\n\n5-3 2/10\n\n=\n\n10.\n\nThe\n\nrejection\n\nregion\n\nis\n\ntwo\n\nsided\n\nso\n\n =  (|| > ||) =  (|| > 10) = 0.\n\nYes, since  <  you should reject 0. (c) Solution: Power =  (reject |  = 4)\n\n\fPractice Final, Spring 2022\n\n15\n\nOur -statistic is  =  - 3 and we don't reject if 2/10\n-1.96    1.96  -1.96   - 3  1.96  2.61    3.39 2/10\nSo,\nPower =  (reject |  = 4) = 1 -  (don't reject |  = 4) = 1 -  (2.61 <  < 3.39 |  = 4)\n\nWe standardize using the given mean  = 4\n\n= 1 -  ( 2.61 - 4 <  < -0.61 )\n\n2/10\n\n2/10\n\n= 1 -  (-6.9 <  < -3.05)\n\n= 1 - (-3.05) + (-6.9)\n\n= 1 - 0.0011 + 0 = 0.9989 .\n\nThe probabilities were looked up in the -table. We used (-6.9)  0.\n(We could have used much less calculation to find that the non-rejection range is  between -7 and -3 from the mean  = 4.)",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

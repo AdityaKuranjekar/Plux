@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn11-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn11",
+ "doc_type": "exercise",
+ "prompt": "Caleb builds a particle detector and uses it to measure radiation from far stars. On any given day, the number of particles Y that hit the detector is conditionally distributed according to a Poisson distribution conditioned on parameter x. The parameter x is unknown and is modeled as the value of a random variable X, exponentially distributed with parameter μ as follows. � μe−μx fX (x) = 0 x ≥ 0 otherwise Then, the conditional PDF of the number of particles hitting the detector is, e−x xy pY |X (y | x) = y!0 y = 0, 1, 2, ... otherwise (a) Find the MAP estimate of X from the observed particle count y. (b) Our goal is to find the conditional expectation estimator for X from the observed particle count y. i. Show that the posterior probability distribution for X given Y is of the form fX|Y (x | y) = xy e−λx , and find the parameter λ. You may find the following equality useful (it is obviously true if the equation above describes a true PDF): �∞ ay+1xye−ax dx = y! for any a > 0 ii. Find the conditional expectation estimate of X from the observed particle count y. Hint: you might want to express xfX|Y (x | y) in terms of fX|Y (x | y + 1). (c) Compare the two estimators you constructed in part (a) and part (b).",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/7fcc2325155ea6be487a0b2e556e9848_MIT6_041SCF13_assn11_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes",
+  "inference",
+  "conditioning"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

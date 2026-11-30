@@ -1,0 +1,116 @@
+{
+  "course_description": "This course covers the process of identifying and quantifying market opportunities, then conceptualizing, planning, and starting a new, technology-based enterprise. Students develop detailed business plans for a startup. It is intended for students who want to start their own business, further develop an existing business, be a member of a management team in a new enterprise, or better understand the entrepreneur and the entrepreneurial process.\n",
+  "course_description_html": "This course covers the process of identifying and quantifying market opportunities, then conceptualizing, planning, and starting a new, technology-based enterprise. Students develop detailed business plans for a startup. It is intended for students who want to start their own business, further develop an existing business, be a member of a management team in a new enterprise, or better understand the entrepreneur and the entrepreneurial process.",
+  "course_image": {
+    "content": "20ebb9d7-d0fd-6dfe-9615-20a9ede7c7d9",
+    "website": "15-390-new-enterprises-spring-2013"
+  },
+  "course_image_metadata": {
+    "content_type": "resource",
+    "description": "Photo: \"Entering startup.\" (Courtesy dierkin <www.flickr.com/photos/dierken/948171048/> on Flickr. License CC-BY.)\r\n",
+    "draft": false,
+    "file": "/courses/15-390-new-enterprises-spring-2013/20ebb9d7d0fd6dfe961520a9ede7c7d9_15-390s13.jpg",
+    "file_size": 106274,
+    "file_type": "image/jpeg",
+    "image_metadata": {
+      "caption": "This course explores the unique territory of startup businesses. Photo: \"Entering startup.\" (Courtesy of {{% resource_link \"55d13f83-7a61-44b8-a86d-6b87abe58c74\" \"dierkin\" %}} on Flickr. License: CC-BY.)",
+      "credit": "Courtesy dierkin on Flickr. License CC-BY.",
+      "image-alt": "Photo of town sign that reads: \"Entering Startup.\""
+    },
+    "iscjklanguage": false,
+    "learning_resource_types": [],
+    "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "ocw_type": "OCWImage",
+    "resourcetype": "Image",
+    "title": "15-390s13.jpg",
+    "uid": "20ebb9d7-d0fd-6dfe-9615-20a9ede7c7d9"
+  },
+  "course_image_thumbnail": {
+    "content": "01e6e602-43da-aa98-ef2b-7bf270068482",
+    "website": "15-390-new-enterprises-spring-2013"
+  },
+  "course_title": "New Enterprises",
+  "department_numbers": [
+    "15"
+  ],
+  "extra_course_numbers": "",
+  "image_src": "./static_resources/20ebb9d7d0fd6dfe961520a9ede7c7d9_15-390s13.jpg",
+  "instructors": [
+    {
+      "first_name": "William",
+      "last_name": "Aulet",
+      "middle_initial": "",
+      "salutation": "",
+      "title": "William Aulet",
+      "uid": "e462d837-736a-f30b-0341-8f4ed77b651f",
+      "url": "https://ocw.mit.edu/search/?q=William+Aulet"
+    },
+    {
+      "first_name": "Howard",
+      "last_name": "Anderson",
+      "middle_initial": "",
+      "salutation": "",
+      "title": "Howard Anderson",
+      "uid": "97f7e924-d81c-b47a-82ca-3be96f5e4425",
+      "url": "https://ocw.mit.edu/search/?q=Howard+Anderson"
+    },
+    {
+      "first_name": "Matt",
+      "last_name": "Marx",
+      "middle_initial": "",
+      "salutation": "Prof.",
+      "title": "Prof. Matt Marx",
+      "uid": "14d7596e-95f5-d304-ccf4-4d27531323c8",
+      "url": "https://ocw.mit.edu/search/?q=Prof.+Matt+Marx"
+    }
+  ],
+  "learning_resource_types": [
+    "Lecture Notes",
+    "Tutorial Videos",
+    "Activity Assignments",
+    "Written Assignments"
+  ],
+  "legacy_uid": "2dcbb628-80c9-066c-f33f-c8057b2c6d15",
+  "level": [
+    "Graduate"
+  ],
+  "mit_learn_topics": [
+    [
+      "Business & Management",
+      "Entrepreneurship"
+    ],
+    [
+      "Business & Management",
+      "Management"
+    ],
+    [
+      "Business & Management",
+      "Organizations & Leadership"
+    ],
+    [
+      "Innovation & Entrepreneurship",
+      "Startups/New Enterprises"
+    ]
+  ],
+  "primary_course_number": "15.390",
+  "site_short_id": "15.390-spring-2013",
+  "site_uid": "189bc060-a296-4deb-a128-ea663676fcb7",
+  "site_url_path": "courses/15-390-new-enterprises-spring-2013",
+  "term": "Spring",
+  "title": "Course Metadata",
+  "topics": [
+    [
+      "Business",
+      "Entrepreneurship"
+    ],
+    [
+      "Business",
+      "Leadership"
+    ],
+    [
+      "Business",
+      "Management"
+    ]
+  ],
+  "year": "2013"
+}

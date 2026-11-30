@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:assn03-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn03",
+ "doc_type": "exercise",
+ "prompt": "The hats of n persons are thrown into a box. The persons then pick up their hats at random (i.e., so that every assignment of the hats to the persons is equally likely). What is the probability that (a) every person gets his or her hat back? (b) the first m persons who picked hats get their own hats back? (c) everyone among the first m persons to pick up the hats gets back a hat belonging to one of the last m persons to pick up the hats? Now assume, in addition, that every hat thrown into the box has probability p of getting dirty (independently of what happens to the other hats or who has dropped or picked it up). What is the probability that (d) the first m persons will pick up clean hats? (e) exactly m persons will pick up clean hats?",
+ "answer": "The hats of n persons are thrown into a box. The persons then pick up their hats at random (i.e., so that every assignment of the hats to the persons is equally likely). What is the probability that (a) every person gets his or her hat back? Answer: 1n! . Solution: consider the sample space of all possible hat assignments. It has n! elements (n hat selections for the first person, after that n − 1 for the second, etc.), with every singleelement event equally likely (hence having probability 1/n!). The question is to calculate the probability of a single-element event, so the answer is 1/n! (b) the first m persons who picked hats get their own hats back? Answer: n! (n−m)! . Solution: consider the same sample space and probability as in the solution of (a). The probability of an event with (n − m)! elements (this is how many ways there are to disribute the remaining n − m hats after the first m are assigned to their owners) is (n − m)!/n! (c) everyone among the first m persons to pick up the hats gets back a hat belonging to one of the last m persons to pick up the hats? Answer: n! m!(n−m)! = n1 = (m) (n−m) Solution: there are m! ways to distribute m hats among the first m persons, and (n − m)! ways to distribute the remaining n − m hats. The probability of an event with m!(n − m)! elements is m!(n − m)!/n!. Now assume, in addition, that every hat thrown into the box has probability p of getting dirty (independently of what happens to the other hats or who has dropped or picked it up). What is the probability that (d) the first m persons will pick up clean hats? Answer: (1 − p)m. Solution: the probability of a given person picking up a clean hat is 1 − p. By the independence assumption, the probability of m selected persons picking up clean hats is (1 − p)m. (e) exactly m persons will pick up clean hats? Answer: (1 − p)mp m n−m� n �. Solution: every group G of m persons defines the event “everyone from G picks up a clean hat, everyone not from G picks up a dirty hat”. The events are disjoint. Each has probability (1 − p)mpn−m. Since there are m � n � such events, the answer follows.",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/b590b59f4660654ab2d7ae104a1ac274_MIT6_041SCF13_assn03_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

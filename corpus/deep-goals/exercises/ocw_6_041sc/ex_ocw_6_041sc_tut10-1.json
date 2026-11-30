@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:tut10-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut10",
+ "doc_type": "exercise",
+ "prompt": "Define X as the height in meters of a randomly selected Canadian, where the selection probability is equal for each Canadian, and denote E[X] by h. Bo is interested in estimating h. Because he is sure that no Canadian is taller than 3 meters, Bo decides to use 1.5 meters as a conservative (large) value for the standard deviation of X. To estimate h, Bo averages the heights of n Canadians that he selects at random; he denotes this quantity by H. (a) In terms of h and Bo’s 1.5 meter bound for the standard deviation of X, determine the expected value and standard deviation for H. (b) Help Bo by calculating a minimum value of n (with n > 0) such that the standard deviation of Bo’s estimator, H, will be less than 0.01 meters. (c) Bo would like to be 99% sure that his estimate is within 5 centimeters of the true average height of Canadians. Using the Chebyshev inequality, calculate the minimum value of n that will make Bo happy. (d) If we agree that no Canadians are taller than three meters, why is it correct to use 1.5 meters as an upper bound on the standard deviation for X, the height of any Canadian selected at random?",
+ "answer": "Note that n is deterministic and H is a random variable. (a) Use X1, X2, . . . to denote the (random) measured heights. H = X1 + X2 + · · · + Xn n E[H] = E[X1 + X2 + · · · + Xn] = nE[X] = h � σH = var(H) = 2 n var(X) (var of sum of independent r.v.s is sum of vars) (b) solve for to obtain (c) Apply the Chebyshev inequality to H with E[H] and var(H) from part (a): � P(|H − h| ≥ t) ≤ σH �2 t � P(|H − h| < t) ≥ 1 − σH �2 t To be “99% sure” we require the latter probability to be at least 0.99. Thus we solve � 1 − σH �2 ≥ 0.99 t with and to obtain � n ≥ 1.5 �2 1 = 90000. 0.05 0.01 (d) Intuitively, the variance of a random variable X that takes values in the range [0, b] is maximum when X takes the value 0 with probability 0.5 and the value b with probability 0.5, in which case the variance of X is b2/4 and its standard deviation is b/2. More formally, since E[(X − c)2] is minimized when c = E[X], we have for any random variable X taking values in [0, b], var(X) ≤ E[(X − b )2] 2 = E[X2] − bE[X] + b2 4 = E[X(X − b)] + b2 4 since 0 ≤ X ≤ b ⇒ X(X − b) ≤ 0. Thus σX ≤ b/2. In our example, we have b = 3, so σX ≤ 3/2.",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/1619f5e97ff59a8ae8ef3387316a2f1a_MIT6_041SCF13_tut10_sol.pdf",
+ "skills": [
+  "probability",
+  "limit-theorems",
+  "inference",
+  "expectation"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

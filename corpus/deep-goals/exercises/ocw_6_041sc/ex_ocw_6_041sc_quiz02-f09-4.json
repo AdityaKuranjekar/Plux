@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:quiz02-f09-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:quiz02-f09",
+ "doc_type": "exercise",
+ "prompt": "(25 points) The probability of obtaining heads in a single flip of a certain coin is itself a random variable, denoted by Q, which is uniformly distributed in [0, 1]. Let X = 1 if the coin flip results in heads, and X = 0 if the coin flip results in tails. (a) (i) (5 points) Find the mean of X. (ii) (5 points) Find the variance of X. (b) (7 points) Find the covariance of X and Q. (c) (8 points) Find the conditional PDF of Q given that X = 1.",
+ "answer": "(25 points) (a) (i) (5 points) Using the Law of Iterated Expectations, we have 1 E[X] = E[E[X | Q]] = E[Q] = . (ii) (5 points) is Bernoulli random variable with mean and its variance is var(X ) p(1 − p) = 1/4. (b) (7 points) We know that cov(X, Q) = E[XQ] − E[X]E[Q], so first let’s calculate E[XQ]: E[XQ] = E[E[XQ | Q]] = E[QE[X | Q]] = E[Q2] = 1 . 3 Therefore, we have 1 11 1 cov(X, Q) = − · = . (c) (8 points) Using Bayes’ Rule, we have fQ|X (q | 1) = fQ(q)pX|Q(1 | q) = fQ(q)P(X = 1 | Q = q) , Additionally, we know that P(X = 1 | Q = q) = q, and that for Bernoulli random variables 1 P(X = 1) = E[X] = . Thus, the conditional PDF of Q given X = 1 is 1·q fQ|X (q | 1) = 1/2 0 ≤ q ≤ 1, otherwise.",
+ "tests": [],
+ "solution_ref": "exams/solutions/b2ab1cbf41967f99d9b715b4d3b47054_MIT6_041SCF13_qu02_f09_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "expectation",
+  "variance"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

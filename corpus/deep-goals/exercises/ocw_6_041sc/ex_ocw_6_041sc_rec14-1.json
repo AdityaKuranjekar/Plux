@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec14-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec14",
+ "doc_type": "exercise",
+ "prompt": "You are visiting the rainforest, but unfortunately your insect repellent has run out. As a result, at each second, a mosquito lands on your neck with probability 0.5. If one lands, with probability 0.2 it bites you, and with probability 0.8 it never bothers you, independently of other mosquitoes. (a) What is the expected time between successive mosquito bites? What is the variance of the time between successive mosquito bites? (b) In addition, a tick lands on your neck with probability 0.1. If one lands, with probability 0.7 it bites you, and with probability 0.3, it never bothers you, independently of other ticks and mosquitoes. Now, what is expected time between successive bug bites? What is the variance of the time between successive bug bites?",
+ "answer": "(a) Let X = (time between successive mosquito bites) = (time until the next mosquito bite). The mosquito bites occur according to a Bernoulli process with parameter p = 0.5·0.2 = 0.1. is geometric random variable, so, var(X) = 2 1 − p = 2 1 − 0.1 = 90. (b) Mosquito bites occur according to a Bernoulli process with parameter p = 0.1. Tick bites occur according to another independent Bernoulli process with parameter q = 0.1 · 0.7 = 0.07. Bug bites (mosquito or tick) occur according to a merged Bernoulli process from the mosquito and tick processes. Therefore, the probability of success at any time point for the merged Bernoulli process is r = p + q − pq = 0.1 + 0.07 − 0.1 · 0.07 = 0.163. Let Y be the time between successive bug bites. As before, Y is a geometric random variable, so var(Y ) = 2 1 − r = 2 1 − 0.163 ≈ 31.503",
+ "tests": [],
+ "solution_ref": "recitations/solutions/8f96f922911d51c572ba925a8f73def8_MIT6_041SCF13_rec14_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "variance",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "ex:ocw_6_041sc:rec12-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec12",
+ "doc_type": "exercise",
+ "prompt": "Problem 4.20, page 250 in text. Schwarz inequality. Show that for any random variables X and Y , we have (E[XY ])2 ≤ E[X2]E[Y 2]. Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/3704dac4aa21f20636b8dfed50838a62_MIT6_041SCF13_rec12_sol.pdf",
+ "skills": [
+  "probability"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

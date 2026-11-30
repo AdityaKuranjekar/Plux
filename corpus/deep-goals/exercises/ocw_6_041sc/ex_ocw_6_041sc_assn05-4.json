@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn05-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn05",
+ "doc_type": "exercise",
+ "prompt": "Signal Classification: Consider the communication of binary-valued messages over some transmission medium. Specifically, any message transmitted between locations is one of two possible symbols, 0 or 1. Each symbol occurs with equal probability. It is also known that any numerical value sent over this wire is subject to distortion; namely, if the value X is transmitted, the value Y received at the other end is described by Y = X + N where the random variable N represents additive noise that is independent of X. The noise N is normally distributed with mean μ = 0 and variance σ2 = 4. (a) Suppose the transmitter encodes the symbol 0 with the value X = −2 and the symbol 1 with the value X = 2. At the other end, the received message is decoded according to the following rules: • If Y ≥ 0, then conclude the symbol 1 was sent. • If Y < 0. then conclude the symbol 0 was sent. Determine the probability of error for this encoding/decoding scheme. Reduce your calculations to a single numerical value. (b) In an effort to reduce the probability of error, the following modifications are made. The transmitter encodes the symbols with a repeated scheme. The symbol 0 is encoded with the vector X = [−2, −2, −2]⊺ and the symbol 1 is encoded with the vector X = [2, 2, 2]⊺. The vector Y = [Y1, Y2, Y3]⊺ received at the other end is described by Y = X + N . The vector N = [N1, N2, N3]⊺ represents the noise vector where each Ni is a random variable assumed to be normally distributed with mean μ = 0 and variance σ2 = 4. Assume each Ni is independent of each other and independent of the Xi’s. Each component value of Y is decoded with the same rule as in part (a). The receiver then uses a majority rule to determine which symbol was sent. The receiver’s decoding rules are: • If 2 or more components of Y are greater than 0, then conclude the symbol 1 was sent. • If 2 or more components of Y are less than 0, then conclude the symbol 0 was sent. Determine the probability of error for this modified encoding/decoding scheme. Reduce your calculations to a single numerical value.",
+ "answer": "(a) If the transmitter sends the 0 symbol, the received signal is a normal random variable with a mean of −2 and a variance of 4. In other words, fY |X (y | −2) = N (−2, 4). Also, fY |X(y | 2) = N (2, 4) These conditional pdfs are shown in the graph below. fY |X (y | −2) P(error | X = 2) fY |X (y | 2) P(error | X = −2) The probability of error can be found using the total probability theorem. P(error) = P(error | X = −2)P(X = −2) + P(error | X = 2)P(X = 2) = 1 (P(Y ≥ 0 | X = −2) + P(Y < 0 | X = 2)) 2 = 1 (P(N ≥ 2 | X = −2) + P(N < −2 | X = 2)) 2 = 1 (P(N ≥ 2) + P(N < −2)) 2 = 1 (P( N − 0 ≥ 2 − 0 ) + P( N − 0 < −2 − 0 )) = 1 ((1 − Φ(1)) + (1 − Φ(1))) 2 (b) With 3 components, the probability of error given an obervation of X is the probability of decoding 2 or 3 of the components incorrectly. For each component, the probability of error is 0.1587. Therefore, P(error | sent 0) = 2 (0.1587) (1 − 0.1587) + (0.1587) By symmetry, P(error | sent 1) = P(error | sent 0). Therefore, P(error) = P(error | sent 0)P(sent 0) + P(error | sent 1)P(sent 1) = 0.0676.",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/65274f6aba8ca1fa1a62d106fcbba2a6_MIT6_041SCF13_assn05_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "variance",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

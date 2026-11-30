@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01b-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01b",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. Corrupted by their power, the judges running the popular game show America's Next Top Mathematician have been taking bribes from many of the contestants. Each episode, a given contestant is either allowed to stay on the show or is kicked off. If the contestant has been bribing the judges they will be allowed to stay with probability 1. If the contestant has not been bribing the judges, they will be allowed to stay with probability 1/3. Suppose that 1/4 of the contestants have been bribing the judges. The same contestants bribe the judges in both rounds, i.e., if a contestant bribes them in the first round, they bribe them in the second round too (and vice versa). (a) If you pick a random contestant who was allowed to stay during the first episode, what is the probability that they were bribing the judges? (b) If you pick a random contestant, what is the probability that they are allowed to stay during both of the first two episodes? (c) If you pick random contestant who was allowed to stay during the first episode, what is the probability that they get kicked off during the second episode?",
+  "answer": "?\nSolution: The following tree shows the setting. Stay1 means the contestant was allowed to stay during the first episode and stay2 means the they were allowed to stay during the second.\n\n1/4\n\n3/4\n\nBribe\n\n1\n\n0\n\nStay1\n\n1\n\n0\n\nLeave1\n\nStay2 Leave2\n\nHonest\n\n1/3\n\n2/3\n\nStay1\n\n1/3\n\n2/3\n\nLeave1\n\nStay2 Leave2\n\nLet's name the relevant events:\n = the contestant is bribing the judges\n = the contestant is honest (not bribing the judges)\n1 = the contestant was allowed to stay during the first episode 2 = the contestant was allowed to stay during the second episode 1 = the contestant was asked to leave during the first episode 2 = the contestant was asked to leave during the second episode\n\n(a) We first compute  (1) using the law of total probability.  (1) =  (1|) () +  (1|) () = 1  14 + 13  34 = 12 .\nWe therefore have (by Bayes' rule)  (|1) =  (1|)  ()  ( = 1  1/4 = 1 . 1) 1/2 2 (b) Using the tree we have the total probability of 2 is\n (2) = 14 + 34  13  13 = 13 (c) We want to compute  (2|1) =  (2  1)  ( . 1) From the calculation we did in part (a),  (1) = 1/2. For the numerator, we have (see the tree)\n (2  1) =  (2  1|) () +  (2  1|) () = 0  14 + 29  34 = 16\n\n\fExam 1 Practice II, Spring 2022\n\n3\n\nTherefore  (2|1) = 1/6 1/2 = 13 .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01b_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

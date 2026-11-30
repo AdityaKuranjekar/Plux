@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-10",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Concept Problem 10. Consider the following joint pdf's for the random variables\n\n\fPractice Final, Spring 2022\n\n3\n\nand  . Circle the ones where  and  are independent and cross out the other ones.\n\nA. (, ) = 423\n\nB. (, ) = 12 (3 + 3).\n\nC. (, ) = 6-3-2",
+  "answer": "Solution: A. Independent. The variables can be separated: the marginal densities are () = 2 and  () = 3 for some constants  and  with  = 4.\n\nB. Not independent.  and  are not independent because there is no way to factor  (, ) into a product () ().\n\nC. Independent. The variables can be separated: the marginal densities are () = e-3 and  () = e-2 for some constants  and  with  = 6.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "mcq",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

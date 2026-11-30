@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Concept Problem 5. If the original data has  points then a bootstrap sample should have\nA. Fewer points than the original because there is less information in the sample than in the underlying distribution. B. The same number of points as the original because we want the bootstrap statistic to mimic the statistic on the original data. C. Many more points than the original because we have the computing power to handle a lot of data.\nCircle the best answer: A B C.",
+  "answer": ".\nSolution: B.\n\n1\n\n\fPractice Final, Spring 2022\n\n2",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "mcq",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

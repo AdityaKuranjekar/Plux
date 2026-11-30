@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:rec12-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec12",
+ "doc_type": "exercise",
+ "prompt": "Romeo and Juliet have a date at a given time, and each, independently, will be late by amounts of time, X and Y , respectively, that are exponentially distributed with parameter λ. (a) Find the PDF of Z = X − Y by first finding the CDF and then differentiating. (b) Find the PDF of Z by using the total probability theorem.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/3704dac4aa21f20636b8dfed50838a62_MIT6_041SCF13_rec12_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

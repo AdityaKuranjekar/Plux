@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:assn10-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn10",
+ "doc_type": "exercise",
+ "prompt": "Let Sn be the number of successes in n independent Bernoulli trials, where the probability of success in each trial is p = 12 . Provide a numerical value for the limit as n tends to infinity for each of the following three expressions: (a) (b) P( n2 − n10 ≤ Sn ≤ n2 + n10 ) (c) P( 2 2",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/3eb4d737fb5d6ae75bbbf6c29cf52ebd_MIT6_041SCF13_assn10_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

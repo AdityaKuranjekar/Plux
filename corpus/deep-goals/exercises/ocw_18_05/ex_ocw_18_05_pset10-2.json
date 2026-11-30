@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset10-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset10",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. (10 pts.) (Soda) Consider a machine that is known to fill soda cans with amounts that follow a normal distribution with (unknown) mean  and standard deviation  = 3 mL. We measure the volume of soda in a sample of bottles and obtain the following data (in mL):\n352, 351, 361, 353, 352, 358, 360, 358, 359\nFor this problem, you will probably want to use R to make the calculations. (a) Construct a precise 95% confidence interval for the mean . (b) Now construct a 98% confidence interval for the mean . (c) Suppose now that  is not known. Redo parts (a) and (b), and compare your answers to those above.",
+  "answer": "Solution: The sample mean is  = 356. Since 0.025  1.96,  = 3 and  = 9, the 95% confidence interval is\n  � 0.025    356 � 1.96 = [354.04, 357.96]\n\n(We can find 0.025 in our memory or using R: z = qnorm(1-0.025).) (b) Now construct a 98% confidence interval for the mean . Solution: We have 0.01 = qnorm(0.99)  2.33. So the 98% confidence interval is\n  � 0.01    356 � 2.33 = [353.67, 358.33].\n\n1\n\n(c) Suppose now that  is not known. Redo parts (a) and (b), and compare your answers to those above. Solution: The sample standard deviation is\n =  ( - )2 = sd(c(352 351 361 353 352 358 360 358 359))  3.94.  - 1\nSince  = 9 the number of degrees of freedom for the -statistic is 8. Redo (a): 8,0.025 = qt(0.975, 8)  2.31. So the 95% t-confidence interval is\n  � 8,0.025    356 � 3.03 = [352.97, 359.03].\n\nRedo (b): 8,0.01 = qt(0.99, 8)  2.896. So the 98% confidence interval is\n � 8,0.01    356 � 3.89 = [352.20, 359.80].\nThese intervals are larger than the corresponding intervals from parts (a) and (b). The new uncertainly regarding the value of  means we (generally) have larger intervals for the same level of confidence. This is reflected in the fact that the  distribution has fatter tails than the normal distribution.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset10_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

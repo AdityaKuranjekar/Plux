@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-29",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 29. Note. In this problem the geometric() distribution is defined as the total number of trials to the first failure (the value includes the failure), where  is the probabilitiy of success.\n(a) What sample statistic would you use to estimate ?\n(b) Describe how you would use the parametric bootstrap to estimate a 95% basic confidence interval for . You can be brief, but you should give careful step-by-step instructions.",
+  "answer": ".\n\n(a) Solution: Since  = 1/(1 - ), so  = 1 - 1/, we should use the approximation  = 1 - 1/ .\n\n(b) Solution: Step 1. Approximate  by  = 1 - 1/.\n\nStep\n\n2.\n\nGenerate\n\na\n\nbootstrap\n\nsample\n\n1\n\n,\n\n...\n\n,\n\nfrom\n\ngeom( ).\n\nStep 3. Compute  = 1 - 1/ and  =  - .\n\nRepeat steps 2 and 3 many times (say 104 times.\n\nStep 4. List all the  and find the critical values.\n\nLet\n\n0.025\n\n=\n\n0.025\n\ncritical\n\nvalue\n\n=\n\n0.975\n\nquantile.\n\nLet\n\n0.975\n\n=\n\n0.975\n\ncritical\n\nvalue\n\n=\n\n0.025\n\nquantile.\n\nStep 5. The basic bootstrap confidence interval is [ - 0.025,  - 0.975].",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

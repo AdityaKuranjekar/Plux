@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec18-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec18",
+ "doc_type": "exercise",
+ "prompt": "There are n fish in a lake, some of which are green and the rest blue. Each day, Helen catches 1 fish. She is equally likely to catch any one of the n fish in the lake. She throws back all the fish, but paints each green fish blue before throwing it back in. Let Gi denote the event that there are i green fish left in the lake. (a) Show how to model this fishing exercise as a Markov chain, where {Gi} are the states. Explain why your model satisfies the Markov property. (b) Find the transition probabilities {pij }. (c) List the transient and the recurrent states. Textbook problem removed due to copyright restrictions. Drake, Fundamentals of Applied Probability Theory, Problem 5.02. 3. Consider the following Markov chain, with states labelled from s0, s1, . . . , s5: Given that the above process is in state s0 just before the first trial, determine by inspection the probability that: (a) The process enters s2 for the first time as the result of the kth trial. Textbook problems are courtesy of Athena Scientific, and are used with permission. (b) The process never enters s4. (c) The process enters s2 and then leaves s2 on the next trial. (d) The process enters s1 for the first time on the third trial. (e) The process is in state s3 immediately after the nth trial. Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": "a) The number of remaining green fish at time n completely determines all the relevant information of the system’s entire history (relevant to predicting the future state.) Therefore it is immediate that the number of green fish is the state of the system and the process has the Markov property: P(Xm+1 = j|Xm = i, Xm−1 = im−1, . . . , X1 = i1) = P(Xm+1 = j|Xm = i). b) For j > i clearly pij = 0, since a blue fish will never be painted green. For 0≤i, j≤k, we have the following: pij = P(i − j green fish are caught|current state =i) = j = i j =i−1 otherwise c) The state 0 is an absorbing state since there is a positive probability that the system will enter it, and once it does, it will remain there forever. Therefore the state with 0 green fish is the only recurrent state, and all other states are then transient. Textbook problem removed due to copyright restrictions. Drake, Fundamentals of Applied Probability Theory, Problem 5.02. 3. (a) Let Ak be the event that the process enters s2 for first time on trial k. The only way to enter state s2 for the first time on the kth trial is to enter state s3 on the first trial, remain in s3 for the next k − 2 trials, and finally enter s2 on the last trial. Thus, P(Ak) = p03 · p33 k−2 · p32 = 1 3 for k = 2, 3, . . . (b) Let A be the event that the process never enters s4. There are three possible ways for A to occur. The first two are if the first transition is either from s0 to s1 or s0 to s5. This occurs with probability 23 . The other is if The first transition is from s0 to s3, and that the next change of state after that is to the state s2. We know that the probability of going from s0 to s3 is 13 . Given this has occurred, and given a change of state occurs from state s3, we know that the probability that the state transitioned to is the state s2 is simply Thus, the probability of transitioning from s0 to s3 and then eventually transitioning to s2 is 19 . Thus, the probability of never entering is (c) P({process enters s2 and then leaves s2 on next trial}) = P({process enters s2})P({leaves s2 on next trial }|{ in s2}) ∞ 1 = P(Ak) · 2 ∞ = 1 ( 1 )k−1 · 1 (d) This event can only happen if the sequence of state transitions is as follows: s0 −→ s3 −→ s2 −→ s1. Thus, P({process enters for first time on third trial}) (e) P({process in s3 immediately after the N th trial}) = P({moves to s3 in first trial and stays in s3 for next N − 1 trials}) for n = 1, 2, 3, . . . †Required for 6.431; optional for 6.041",
+ "tests": [],
+ "solution_ref": "recitations/solutions/935d4c27c5306305cd4193b97e923b1f_MIT6_041SCF13_rec18_sol.pdf",
+ "skills": [
+  "probability",
+  "markov-chains",
+  "conditioning",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

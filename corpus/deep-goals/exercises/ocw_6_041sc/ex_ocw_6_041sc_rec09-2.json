@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec09-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec09",
+ "doc_type": "exercise",
+ "prompt": "(Example 3.13 of the text book, page 165) Exponential Random Variable is Memoryless. The time T until a new light bulb burns out is an exponential random variable with parameter λ. Ariadne turns the light on, leaves the room, and when she returns, t time units later, finds that the bulb is still on, which corresponds to the event A = {T > t}. Let X be the additional time until the bulb burns out. What is the conditional CDF of X, given the event A?",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/ae20ad329744ae8e8f0ff9cc4d8944f0_MIT6_041SCF13_rec09_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "continuous-random-variables",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

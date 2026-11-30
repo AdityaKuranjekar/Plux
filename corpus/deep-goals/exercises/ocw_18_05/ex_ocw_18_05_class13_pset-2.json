@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class13_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class13_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Bent coin 1 We have a `bent' coin with an unknown probability  of heads. Assume the following:\n� Prior for the value of :  () = 2 on [0, 1]. � Data: toss once and get heads.\n(a) Find the posterior pdf to this data. (b) Suppose you toss again and get tails. Update your posterior from part (a) using this data. (c) On one set of axes graph the prior and the posteriors from parts (a) and (b).\n1",
+  "answer": "(a) Solution: Here's the update table\n\nhypoth. range prior likelihood\n\n[0, 1] 2\n\nBayes numerator\n22\n\nposterior 32\n\nTotal [0, 1] 1\n\n = 01 22  = 2/3 1\n\nPosterior pdf: (|) = 32. (Graph below.)\n\nNote: We don't really need to compute  . Once we know the posterior density is of the form 2 we only have to find the value of  makes it have total probability 1.\n\n(b) Solution:\n\nhypoth. range prior likelihood\n\n[0, 1] 32  1 -\n\nBayes numerator 32(1 - ),\n\nposterior 122(1 - )\n\nTotal [0, 1] 1\n\n01 32(1 - )  = 1/4 1\n\nPosterior pdf: (|) = 122(1 - ).\n\n(c) Solution: Here is the plot of the prior and the two posteriors. Notice that posterior b is 0 at  = 1. This happened because the tails on the second toss means  cannot equal 1.\n\nPrior, posterior a, posterior b Posterior a Prior\n\nPosterior b\n\n0.0 0.5 1.0 1.5 2.0 2.5 3.0\n\n0.0\n\n0.2\n\n0.4\n\n0.6\n\n0.8\n\n1.0",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class13_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

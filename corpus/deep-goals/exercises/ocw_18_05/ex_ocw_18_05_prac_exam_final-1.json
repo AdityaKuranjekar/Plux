@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Concept Problem 1. Which of the following represents a valid probability table?\n\n(i) outcomes 1 2 3 4 5 probability 1/5 1/5 1/5 1/5 1/5\n\n(ii) outcomes 1 2 3\n\n4\n\n5\n\nprobability 1/2 1/5 1/10 1/10 1/10\n\nCircle the best choice:\n\nA. (i) B. (ii) C. (i) and (ii) D. Not enough information",
+  "answer": "Solution: C. (i) and (ii)",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "mcq",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

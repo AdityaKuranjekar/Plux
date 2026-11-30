@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec05-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec05",
+ "doc_type": "exercise",
+ "prompt": "A marksman takes 10 shots at a target and has probability 0.2 of hitting the target with each shot, independently of all other shots. Let X be the number of hits. (a) Calculate and sketch the PMF of X. (b) What is the probability of scoring no hits? (c) What is the probability of scoring more hits than misses? (d) Find the expectation and the variance of X. (e) Suppose the marksman has to pay $3 to enter the shooting range and he gets $2 dollars for each hit. Let Y be his profit. Find the expectation and the variance of Y . (f) Now let’s assume that the marksman enters the shooting range for free and gets the number of dollars that is equal to the square of the number of hits. Let Z be his profit. Find the expectation of Z.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/5de531018ac36835acc83ab06de2dbfa_MIT6_041SCF13_rec05_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "variance",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

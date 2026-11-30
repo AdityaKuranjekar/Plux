@@ -1,0 +1,20 @@
+{
+ "id": "ex:ocw_6_041sc:tut04-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut04",
+ "doc_type": "exercise",
+ "prompt": "Let X and Y be Gaussian random variables, with X ∼ N (0, 1) and Y ∼ N (1, 4). (a) Find P(X ≤ 1.5) and P(X ≤ −1). (b) What is the distribution of 2 Y −1 ? (c) Find P(−1 ≤ Y ≤ 1).",
+ "answer": "Tutorial 4: Solutions P(X ≤ 1.5) = Φ(1.5) = 0.9332. P(X ≤ −1) = 1 − P(X ≤ 1) = 1 − Φ(1) = 1 − 0.8413 = 0.1587. (b) � E Y − 1 � = 1 (E[Y ] − 1) � var Y − 1 � � = var Y � = 1 varY 4 Thus, the distribution of is (c) P(−1 ≤ Y ≤ 1) = P( −1 − 1 ≤ Y − 1 ≤ 1 − 1 ) = Φ(0) − Φ(−1) = Φ(0) − (1 − Φ(1)) 2. Example 3.15, page 169 in text. See solutions in the text. 3. Problem 3.20, page 191 in text. See online solutions.",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/6cf3ade65d1c7f3d195546e82231aa30_MIT6_041SCF13_tut04_sol.pdf",
+ "skills": [
+  "probability"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "partial"
+}

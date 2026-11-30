@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-62",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 62. (Simple Joint Probability) Let  and  each have range {1,2,3,4}. The following formula gives their joint pmf\n\nCompute each of the following:\n\n ( = ,  = ) =  +  80\n\n(a)  ( =  ).\n\n(b)  ( = 6).\n\n(c)  (1    2, 2 <   4).",
+  "answer": "Solution: First we'll make the table for the joint pmf. Then we'll be able to answer the questions by summing up entries in the table.\n\n \\\n\n12\n\n3\n\n4\n\n1 2/80 3/80 4/80 5/80\n\n2 3/80 4/80 5/80 6/80\n\n3 4/80 5/80 6/80 7/80\n\n4 5/80 6/80 7/80 8/80\n\n(a)  ( =  ) = (1, 1) + (2, 2) + (3, 3) + (4, 4) = 20/80 = 1/4. (b)  ( = 6) = (2, 3) + (3, 2) = 10/80 = 1/8.\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n30\n\n(c)  (1    2, 2 <   4) = sum of 4 orange probabilities in the upper right corner of the table = 20/80 = 1/4.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

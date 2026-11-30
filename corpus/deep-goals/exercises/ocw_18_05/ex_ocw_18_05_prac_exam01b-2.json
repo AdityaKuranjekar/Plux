@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01b-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01b",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Let  and  be two events with  () = 0.25,  () = 0.45, and  (  ) = 0.1. What is  (  )?",
+  "answer": "(  )?\nSolution:  is the disjoint union of    and   .\n\nSo,  (  ) +  (  ) =  ()   (  ) =  () -  (  ) = 0.45 - 0.1 = 0.35.\n(We never use  () = 0.25.)\n\n0.1 0.45-0.1",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01b_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

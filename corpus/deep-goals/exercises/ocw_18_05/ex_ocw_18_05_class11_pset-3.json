@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class11_pset-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class11_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. Iterated updates Suppose I rolled a 9 and then a 5. (a) Do the Bayesian update in two steps: Step 1: First update for the 9. Step 2: Then update the update for the 5. (b) Do the Bayesian update in one step. That is, the data is  = `9 followed by 5'",
+  "answer": "'\nSolution: (a) Tabular solution: two steps\n\n1 = `rolled a 9', 2 = `rolled a 5' Bayes numerator1 = likelihood1� prior. Bayes numerator2 = likelihood2� Bayes numerator1\n\nhyp.\n\n4 6 8 12 20 total\n\nprior  ()\n1/5 1/5 1/5 1/5 1/5\n1\n\nlikel. 1  (1|)\n0 0 0 1/12 1/20\n\nBayes num. 1\n   0 0 0\n1/60 1/100\n\nlikel. 2\n (2|) 0 1/6 1/8\n1/12 1/20\n\nBayes num. 2\n   0 0 0\n1/720 1/2000 0.0019\n\nposterior  (|1, 2)\n0 0 0 0.735 0.265 1\n\n(b) Tabular solution: one step\n\n = `rolled a 9 then a 5'\nhypothesis  4 6 8 12 20 total\n\nprior  ()\n1/5 1/5 1/5 1/5 1/5\n1\n\nlikelihood  (|)\n0 0 0 1/144 1/400\n\nBayes numerator  (|) ()\n0 0 0 1/720 1/2000 0.0019\n\nposterior  (|)\n0 0 0 0.735 0.265 1",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class11_pset_sol.pdf",
+  "skills": [
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

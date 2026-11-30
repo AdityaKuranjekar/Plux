@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset02-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset02",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. (25: 5,10,5,5 pts.) (Dice) There are four dice in a drawer: one D4 (4 sides), one D6 (6-sides), and two D8 (8 sides). As usual, the sides of a die are numbered 1 to , where  is the number of sides. Your friend secretly grabs one of the four dice at random. Let  be the number of sides on the chosen die. (a) What is the pmf of S? (b) Now, without showing it to you, your friend rolls the chosen die and tells you the result. Let  be the result of the roll. Use Bayes' rule to find  ( =  |  = 3) for  = 4, 6, 8. Which die is most likely if  = 3? Terminology: You are computing the pmf of ` given  = 3'. (c) Which die is most likely if  = 6? Hint: You can either repeat the computation in (b), or you can reason based on your result in (b). (d) Which die is most likely if  = 7? No computations are needed!\n1",
+  "answer": "Solution: Here is the pmf:\nvalue  4 6 8 pmf () 1/4 1/4 1/2\n(b) Now, without showing it to you, your friend rolls the chosen die and tells you the result. Let  be the result of the roll.\nUse Bayes' rule to find  ( =  |  = 3) for  = 4, 6, 8. Which die is most likely if  = 3? Terminology: You are computing the pmf of ` given  = 3'.\nSolution: Bayes' rule says\n ( = | = 3) =  ( = 3 |  = ) ( = ) .  ( = 3)\nWe summarize what we know in a tree. In the tree the notation 4 means the 4-sided die ( = 4), likewise 3 means a 3 was rolled ( = 3). Because we only care about the case  = 3 the tree does not include other possible rolls.\n\nChosen die Roll result\n\n1/4 4 1/4\n3\n\n1/4 6 1/6\n3\n\n1/2 8 1/8\n3\n\nWe have the following probabilities (you should identify them in the tree):\n\n ( = 3 |  = 4) = 1/4,  ( = 3 |  = 6) = 1/6,  ( = 3 |  = 8) = 1/8.\n\nThe law of total probability gives (again, see how the tree tells us this):\n\n ( = 3) =  ( = 3 |  = 4) ( = 4) +  ( = 3 |  = 6) ( = 6) +  ( = 3 |  = 8) ( = 8) =11+11+11 44 64 82 = 1. 6\nHence,\n\n ( = 4 |  = 3) =  ( = 3 |  = 4)   ( = 4) = (1/4)  (1/4) = 3\n\n ( = 3)\n\n1/6\n\n8\n\n ( = 6 |  = 3) =  ( = 3 |  = 6)   ( = 6) = (1/6)  (1/4) = 1\n\n ( = 3)\n\n1/6\n\n4\n\n ( = 8 |  = 3) =  ( = 3 |  = 8)   ( = 8) = (1/8)  (1/2) = 3 .\n\n ( = 3)\n\n1/6\n\n8\n\nWe see that the 4 and 8 sided dice are equally most likely given  = 3.\n(c) Which die is most likely if  = 6? Hint: You can either repeat the computation in (b), or you can reason based on your result in (b).\nSolution: In a similar vein, we have\n\n ( = 6| = 4) = 0,  ( = 6| = 6) = 1/6,  ( = 6| = 8) = 1/8.\n\nand  ( = 6) = 0  1 + 1  1 + 1  1 = 5 . 4 6 4 8 2 48\nSo,\n\n ( = 4| = 6) = 0,  ( = 6| = 6) = 1/24 = 2 ,  ( = 8| = 6) = 1/16 = 3 .\n\n5/48 5\n\n5/48 5\n\nThe eight-sided die is more likely. Note, the denominator is the same in each probability, i.e. the total probability  ( = 6), so all we really had to check was the numerator.\n(d) Which die is most likely if  = 7? No computations are needed!\n\nSolution: The only way to get  = 7 is if we picked an 8-sided die D8.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset02_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

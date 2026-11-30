@@ -1,0 +1,2 @@
+delay=10 stop=CAPTCHA at https://prsindia.org/bills/state-legislative-briefs/the-rajasthan-prohibition-of-unlawful-conversion-of-religion-bill-2025 saved=26
+

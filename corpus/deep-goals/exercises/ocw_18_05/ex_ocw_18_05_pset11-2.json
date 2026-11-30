@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset11-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset11",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. (10 pts.) Confidence intervals from standardized statistics The Beta distribution arises in a surprising way: draw a sample of size  from a uniform(0,1) distribution and let 2 be the second smallest value. Then it turns out that\n2  Beta(2,  - 1).\nNow suppose you draw a sample of size  from a uniform(0, ) distribution, where  is unknown. If we let 2 be the second smallest data value then the standardized order statistic\n2/  Beta(2,  - 1). Use 2 and qbeta in R, to define a 95% confidence interval for . (Because  and 2 are not given this will be a general formula not numbers.) Finally, supposing  = 9 and 2 = 1.5, give the 95% confidence interval for .",
+  "answer": ". Solution: This is a problem about using a standardized statistic and `pivoting' to compute confidence intervals. We are told that 2/  Beta(2,  - 1). If 0.025 amd 0.975 are the critical values for Beta(2,  - 1) then this means that\n (0.975 < 2 < 0.025 | ) = 0.95.\nHere, in R notation, 0.975 = qbeta(0.025, 2, n-1) and 0.025 = qbeta(0.975, 2, n-1). Doing some algebra to isolate  in the middle, this becomes\n\nIf  = 9 we have\n\n ( 2 <  < 2 | ) = 0.95.\n\n0.025\n\n0.975\n\n0.025 = qbeta(0.975, 2, 8) = 0.482, 0.975 = qbeta(0.025, 2, 8) = 0.0281 So, in this case, the 95% confidence interval is\n\n[ 2 , 1.5 ]  [ 1.5 , 1.5 ]  [3.1, 53.3] .\n\n0.025 0.975\n\n0.482 0.0281",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset11_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

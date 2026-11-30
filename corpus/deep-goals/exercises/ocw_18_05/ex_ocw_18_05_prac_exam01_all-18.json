@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-18",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 18. A multiple choice exam has 4 choices for each question. A student has studied enough so that the probability they will know the answer to a question is 0.5, the probability that they will be able to eliminate one choice is 0.25, otherwise all 4 choices seem equally plausible. If they know the answer they will get the question right. If not they have to guess from the 3 or 4 choices. As the teacher you want the test to measure what the student knows. If the student answers a question correctly what's the probability they knew the answer?\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n4",
+  "answer": "Solution: We show the probabilities in a tree:\n\nKnow\n\n1\n\n0\n\n1/2\n\n1/4 1/4\n\nEliminate 1\n\n1/3\n\n2/3\n\nTotal guess\n\n1/4\n\n3/4\n\nCorrect Wrong Correct Wrong Correct Wrong\n\nFor a given problem let  be the event the student gets the problem correct and  the event the student knows the answer.\nThe question asks for  (|).\nWe'll compute this using Bayes' rule:\n\n (|) =  (|)  () =\n\n1  1/2\n\n= 24  0.774 = 77.4%\n\n ()\n\n1/2 + 1/12 + 1/16 31",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "mcq",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

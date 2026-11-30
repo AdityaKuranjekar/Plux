@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class15_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class15_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Beta priors Suppose you are testing a new medical treatment with unknown probability of success . You don't know , but your prior belief is that it's probably not too far from 0.5. You capture this intuition with a Beta(5,5) prior on .\n\nBeta(5,5) for\n\n0.0 1.0 2.0\n\n0.0 0.2 0.4 0.6 0.8 1.0 To sharpen this distribution you take data and update the prior.\n� Beta(, ):  () = ( +  - 1)! -1(1 - )-1 ( - 1)!( - 1)!\n� Treatment has prior  ()  Beta(5, 5)\n\n(a) Suppose you test it on 25 patients and have 20 successes. - Find the posterior distribution on . - Identify the type of the posterior distribution. (b) Suppose you recorded the order of the results and got\n\n(20 S and 5 F). Find the posterior based on this data. (c) Using your answer to (b) give an integral for the posterior predictive probability of success with the next patient. (d) Don't do in class. Use what you know about pdf's to evaluate the integral without computing it directly",
+  "answer": "Solution: (a) Prior pdf is () = 9! 4! 4! 4(1 - )4 = 14(1 - )4.\n\nhyp.\n\nprior\n\nlikelihood\n\nBayes numer. posterior\n\n 14(1 - )4  (25 20)20(1 - )5 324(1 - )9  Beta(25, 10)\n\nBeta(5, 5)\n\nbinom. prob.\n\nBeta(25, 10)\n\nWe know the normalized posterior is a Beta distribution because it has the form of a Beta distribution (-1(1 - )-1 on [0,1]) so by our earlier observation it must be a Beta\ndistribution.\n\n(b) The answer is the same. The only change is that the likelihood has a coefficient of 1 instead of a binomial coefficent.\n\n(c) The posterior on  is Beta(25, 10) which has density\n\n( |, data) = 34! 24(1 - )9. 24! 9!\nThe law of total probability says that the posterior predictive probability of success is\n\n1\n\n (success | data) =  (success | )  ( | data)\n\n0\n\n1 =    34! 24(1 - )9 1  =  34! 25(1 - )9\n\n0 24! 9!\n\n0 24! 9!\n\n(d) We compute the integral in (c) by relating it to the pdf of Beta(26, 10). That pdf is 35! 25(1 - )9. Since any pdf integrates to 1 we have 25! 9!\n\n1  35! 25(1 - )9 = 1   25(1 - )9 1 = 25! 9! .\n\n0 25! 9!\n\n0\n\n35!\n\nThus, we can compute the integral in part (c):\n\n1  (Success | data) =  34! 25(1 - )9  = 34!  25! 9! . = 25  0.71 .\n\n0 24! 9!\n\n24! 9! 35!\n\n35",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class15_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

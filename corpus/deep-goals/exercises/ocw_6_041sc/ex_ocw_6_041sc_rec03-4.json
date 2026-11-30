@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec03-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec03",
+ "doc_type": "exercise",
+ "prompt": "(a) Can an event A be independent of itself? (b) Problem 1.43(a) on page 63 in text. Let A and B be independent events. Use the definition of independence to prove that the events A and Bc are independent. (c) Problem 1.44 on page 64 in text. Let A, B, and C be independent events, with P(C) > 0. Prove that A and B are conditionally independent of C. Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": "(a) A is independent of itself if and only if P(A ∩ A) = P(A)P(A). Since A ∩ A = A then A must satisfy P(A) = (P(A))2. Therefore, A is independent of itself if and only if P(A) = 1 or P(A) = 0. (b) See solution to Problem 1.43(a) in text on pages 63-64. (c) See solution to Problem 1.44 in text on page 64.",
+ "tests": [],
+ "solution_ref": "recitations/solutions/a94e255195b8c7a392304f9150300aff_MIT6_041SCF13_rec03_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "joint-distributions",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

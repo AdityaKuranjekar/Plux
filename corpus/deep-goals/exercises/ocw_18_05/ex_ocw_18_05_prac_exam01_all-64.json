@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-64",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 64. Covariance and Independence Let  be a random variable that takes values -2, -1, 0, 1, 2; each with probability 1/5. Let  = 2.\n(a) Fill out the following table giving the joint frequency function for  and  . Be sure to include the marginal probabilities.\n -2 -1 0 1 2 total  0 1 4 total\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n12\n\n(b) Find [] and [ ]. (c) Show  and  are not independent. (d) Show Cov(,  ) = 0. This is an example of uncorrelated but non-independent random variables. The reason this can happen is that correlation only measures the linear dependence between the two variables. In this case,  and  are not at all linearly related.",
+  "answer": "Solution:\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n31\n\n -2 -1 0 1 2\n\n0\n\n0 0 1/5 0 0 1/5\n\n1\n\n0 1/5 0 1/5 0 2/5\n\n4\n\n1/5 0 0 0 1/5 2/5\n\n1/5 1/5 1/5 1/5 1/5 1\n\nEach column has only one nonzero value. For example, when  = -2 then  = 4, so in the  = -2 column, only  ( = -2,  = 4) is not 0.\n\n(b) Find [] and [ ].\n\nSolution: Using the marginal distributions:\n\n[ ] = 0  1 + 1  2 + 4  2 = 2.\n\n5\n\n5\n\n5\n\n(c) Show  and  are not independent.\n\n[] = 15 (-2 - 1 + 0 + 1 + 2) = 0.\n\nSolution: We show the probabilities don't multiply:  ( = -2,  = 0) = 0   ( = -2)   ( = 0) = 1/25. Since these are not equal  and  are not independent. independent of .)\n\n(It is obvious that 2 is not\n\n(d) Show Cov(,  ) = 0. This is an example of uncorrelated but non-independent random variables. The reason this can happen is that correlation only measures the linear dependence between the two variables. In this case,  and  are not at all linearly related.\n\nSolution: Using the table from part (a) and the means computed in part (d) we get:\n\nCov(,  ) = [ ] - [][ ]\n\n= 1 (-2)(4) + 1 (-1)(1) + 1 (0)(0) + 1 (1)(1) + 1 (2)(4)\n\n5\n\n5\n\n5\n\n5\n\n5\n\n= 0.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

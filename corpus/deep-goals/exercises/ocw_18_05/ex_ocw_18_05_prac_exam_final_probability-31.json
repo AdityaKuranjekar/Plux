@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final_probability-31",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final_probability",
+  "doc_type": "exercise",
+  "prompt": "Problem 31. More Transforming Normal Distributions (a) Suppose  is a standard normal random variable and let  =  + , where  > 0 and  are constants. Show   N(, 2) (remember our notation for normal distributions uses mean and variance). (b) Suppose   N(, 2). Show  -  follows a standard normal distribution.",
+  "answer": ".\n\n13\n\n\fSolution: By part (a),   N(, 2)   =  + . But, this implies ( - )/ =   N(0, 1). QED",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_probability_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

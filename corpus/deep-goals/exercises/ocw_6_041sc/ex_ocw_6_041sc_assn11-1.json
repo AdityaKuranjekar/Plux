@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:assn11-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn11",
+ "doc_type": "exercise",
+ "prompt": "Problem 7, page 509 in textbook Derive the ML estimator of the parameter of a Poisson random variable based of i.i.d. observations X1, . . . , Xn. Is the estimator unbiased and consistent?",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/7fcc2325155ea6be487a0b2e556e9848_MIT6_041SCF13_assn11_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes",
+  "inference"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

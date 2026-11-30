@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-32",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 32. Your friend grabs a die at random from a drawer containing two 6-sided dice, one 8-sided die, and one 12-sided die. She rolls the die once and reports that the result is 7. (a) Make a discrete Bayes table showing the prior, likelihood, and posterior for the type of die rolled given the data. (b) What are your posterior odds that the die has 12 sides? (c) Given the data of the first roll, what is your probability that the next roll will be a 7?\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "(a) Solution: Let  represent the number of sides to the die. The data is 1 = 7\n\nHypothesis\n\n = 6  = 8  = 12\n\nprior\n()\n1/2 1/4 1/4\n\nlikelihood\n(1 = 7 | )\n0 1/8 1/12\n\nBayes numer.\n()(1 = 7 | )\n0 1/32 1/48\n\nposterior ( | 1 = 7) = ()(1 = 7 | ) (1 = 7)\n0 3/5 2/5\n\n(b) Solution: Odds = ( = 12 | 1 = 7) = 2/5 = 2 . (  12 | 1 = 7) 3/5 3\n(c) We extend the table in order to compute the posterior predictive probability.\n\n  = 6  = 8  = 12 Total\n\n( | 1 = 7) 0\n3/5\n2/5\n\n(2 = 7 | ) 0\n1/8\n1/12\n\n( | 1 = 7)(2 = 7 | ) 0\n3/40 2/60 13/120\n\nThe total probability (2 = 7 | 1 = 7) = 13 120 .\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final_probability-9",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final_probability",
+  "doc_type": "exercise",
+  "prompt": "Problem 9. On a quiz show the contestant is given a multiple choice question with 4 options. Suppose there is a 70% chance the contestant actually knows the answer. If they don't know the answer they guess with a 25% chance of getting it right. Suppose they get it right. What is the probability that they were guessing?",
+  "answer": "?\nSolution: Let  be the event the contestant gets the question correct and  the event the contestant guessed.\n\n3\n\n\fThe question asks for  (|). We'll compute this using Bayes' rule:  (|) =  (|)  () .\n () We're given:  (|) = 0.25,  () = 0.7. Law of total prob.:  () =  (|)  () +  (|)  () = 0.25  0.3 + 1.0  0.7 = 0.775 Therefore  (|) = 0.075 = 0.097 = 9.7%.\n0.775",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_probability_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "mcq",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

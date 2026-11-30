@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-66",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 66. Correlation Flip a coin 3 times. Use a joint pmf table to compute the covariance and correlation between the number of heads on the first 2 and the number of heads on the last 2 flips.",
+  "answer": ".\n\nSolution: Let  = the number of heads on the first 2 flips and  the number in the last\n\n2. Considering all 8 possibe tosses: ,  etc we get the following joint pmf for\n\nand\n\n / 0 1 2\n\n0\n\n1/8 1/8 0 1/4\n\n1\n\n1/8 1/4 1/8 1/2\n\n2\n\n0 1/8 1/8 1/4\n\n1/4 1/2 1/4 1\n\nUsing the table we find\n\n[ ] = 1 + 2 1 + 2 1 + 4 1 = 5 . 4 8 8 84\n\nWe know [] = 1 = [ ] so\n\nCov(,  ) = [ ] - [][ ] = 5 - 1 = 1 .\n\n4\n\n4\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n33\n\nSince  is the sum of 2 independent Bernoulli(0.5) we have  = 2/4\n\nCor(,  ) = Cov(,  ) = 1/4 = 1 .\n\n(2)/4 2",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

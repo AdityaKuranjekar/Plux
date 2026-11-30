@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn06-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn06",
+ "doc_type": "exercise",
+ "prompt": "Random variables X and Y have the joint PDF shown below: f (x,y) = 0.1 (a) Find the conditional PDFs fY |X(y | x) and fX|Y (x | y), for various values of x and y, respectively. (b) Find E[X | Y = y], E[X], and var(X | Y = y). Use these to calculate var(X). (c) Find E[Y | X = x], E[Y ], and var(Y | X = x). Use these to calculate var(Y ).",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/4cdc614a5dac9b4b6c1c227ae92b3ffc_MIT6_041SCF13_assn06_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "variance",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

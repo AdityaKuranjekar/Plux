@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. (a) How many ways can you arrange the letters in the word STATISTICS? (e.g. SSSTTTIIAC counts a one arrangement.) (b) If all arrangements are equally likely, what is the probabilitiy the two 'i's are next to each other.",
+  "answer": ".\nSolution: (a) Create an arrangement in stages and count the number of possibilities at each stage: Stage 1: Choose three of the 10 slots to put the S's: (10)\n3 Stage 2: Choose three of the remaining 7 slots to put the T's: (7)\n3 Stage 3: Choose two of the remaining 4 slots to put the I's: (4)\n2 Stage 4: Choose one of the remaining 2 slots to put the A: (2)\n1 Stage 5: Use the last slot for the C: (1)\n1 Number of arrangements:\n(10)(7)(4)(2)(1) = 50400. 3 3211\n(b) The are (10) = 45 equally likely ways to place the two I's. 2\nThere are 9 ways to place them next to each other, i.e. in slots 1 and 2, slots 2 and 3, ..., slots 9 and 10.\nSo the probability the I's are adjacent is 9/45 = 0.2.\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n3",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

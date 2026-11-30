@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:pset03-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset03",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. (30: 10,10,10 pts.) Dice Let  be the result of rolling a fair 4-sided die. Let  be the result of rolling a fair 6-sided die. Let  be the average of  and  . (a) Find the standard deviation of , of  , and of . (b) Carefully graph the pmf and cdf of . (c) Here is a gambling game: You win 2 dollars if  >  and lose 1 dollar otherwise. After playing this game 60 times, what is your expected total gain (positive) or loss (negative)?",
+  "answer": "Solution: We compute Var() = [2] - []2 etc. from the tables.\n\n1 2 3 4\n() 1/4 1/4 1/4 1/4 2 1 4 9 16\n\n1 2 3 4 5 6\n() 1/6 1/6 1/6 1/6 1/6 1/6  2 1 4 9 16 25 36\n\nSo, [] = 14 (1 + 2 + 3 + 4) = 52 ,\n\n[2]\n\n=\n\n1 4\n\n(1\n\n+\n\n4\n\n+\n\n9\n\n+\n\n16)\n\n=\n\n215 .\n\nThus,\n\nVar() = [2] - []2 = 5/4.\n\nSimilarly, [ ] = 72 , [ 2] = 691 . So, Var( ) = 12 35 .\n\nSince  and  are independent,\n\nVar() = Var (  +  ) = 1 (Var() + Var( )) = 25 .\n\n2\n\n4\n\n24\n\nTaking the square root of the variances we get:\n\n = 5/2  1.118\n\n = 35/12  1.708\n\n = 25/24  1.021\n\n(b) Carefully graph the pmf and cdf of . Solution: To compute the pmf of  we need all the ways  and  can be averaged.\n\n=1  = 3/2 =2  = 5/2 =3  = 7/2 =4  = 9/2 =5\n\n (,  ) = {(1, 1)}  (,  ) = {(1, 2), (2, 1)}  (,  ) = {(1, 3), (2, 2), (3, 1)}  (,  ) = {(1, 4), (2, 3), (3, 2), (4, 1)}  (,  ) = {(1, 5), (2, 4), (3, 3), (4, 2)}  (,  ) = {(1, 6), (2, 5), (3, 4), (4, 3)}  (,  ) = {(2, 6), (3, 5), (4, 4)}  (,  ) = {(3, 6), (4, 5)}  (,  ) = {(4, 6)}\n\nSince each (,  ) pair has probability 1/24, the pmf and cdf of  are\n\n 1 3/2 2 5/2\n\n3\n\n7/2\n\n4\n\n9/2\n\n5\n\n() 1/24 2/24 3/24 4/24 4/24 4/24 3/24 2/24 1/24\n\n() 1/24 3/24 6/24 10/24 14/24 18/24 21/24 23/24 24/24\n\nWe graph the pmf of  as point plot and then as a density histogram. The cdf is a staircase\n\ngraph.\n\nprobability 0.04 0.08 0.12 0.16\nP(Z <= z)\n\n1\n\n2\n\n3\n\n4\n\n5\n\nz\n\n1 0.8 0.6 0.4 0.2\n0 0 2 4 6 8 10 12 z\n\n(c) Here is a gambling game: You win 2 dollars if  >  and lose 1 dollar otherwise. After playing this game 60 times, what is your expected total gain (positive) or loss (negative)?\n\nSolution: We see that the only pairs of (,  ) which satisfy  >  are {(2, 1), (3, 1), (3, 2), (4, 1), (4, 2), (4, 3)} . So  ( >  ) = 246 . Let  be the amount won in one gaime. Again, since each (,  ) pair has probability 1/24,  has the probability table\n\n 4\n\n6\n\n8\n\n-1\n\n() 1/24 2/24 3/24 18/24\n\nSo [ ] = 4  1 + 6  2 + 8  3 - 1  18 = 22 = 11\n\n24\n\n24\n\n24\n\n24 24 12\n\nNow if you played the game 60 times, and received winnings 1, ... , 60, (with [] = 11 12 ), your expected total gain is\n\n[1 +  + 60] = [1] +  + [60] = 60  1112 = 55.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset03_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam2_rev_pset-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam2_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. Discrete prior-discrete likelihood. Jon has 1 four-sided, 2 six-sided, 2 eight-sided, 2 twelve sided, and 1 twenty-sided dice. He picks one at random and rolls a 7.\n(a) For each type of die, find the posterior probability Jon chose that type.\n(b) What are the posterior odds Jon chose the 20-sided die?\n(c) Compute the prior predictive probability of rolling a 7 on the first roll.\n(d) Compute the posterior predictive probability of rolling an 8 on the second roll.",
+  "answer": "Solution: Make a table. (The last column is included for part (d).)\n\nHypothesis\n4-sided 6-sided 8-sided 12-sided 20-sided Total\n\nPrior  () 1/8 1/4 1/4 1/4 1/8\n1\n\nLikelihood (1 = 7 | )\n0 0 1/8 1/12 1/20\n\nBayes numerator\n0 0 1/32 1/48 1/160  = 321 + 481 + 160 1\n\nposterior ( | 1 = 7)\n0 0 1/32  0.536 1/48  0.357 1/160  0.107 1\n\nlikelihood  (2 = 8 | )\n0 0 1/8 1/12 1/20\n\n\f18.05 Exam 2 in-class review solutions\n\nSpring 2022\n\n3\n\nThe posterior probabilities are given in the 5th column of the table. The total probability\n\n=\n\n7 120\n\nis\n\nalso\n\nthe\n\nanswer\n\nto\n\npart\n\n(c).\n\n(b) What are the posterior odds Jon chose the 20-sided die?\n\nSolution: Odds(20-sided | 1 = 7) =  (20-sided | 1 = 7)  (not 20-sided |  = 1/160 = 0.12. 1 = 7) 1/32 + 1/48 (c) Compute the prior predictive probability of rolling a 7 on the first roll.\n\nSolution:  (1 = 7) =  = 7/120.\n\n(d) Compute the posterior predictive probability of rolling an 8 on the second roll.\n\nSolution:\n\nSee\n\nthe\n\nlast\n\ntwo\n\ncolumns\n\nin\n\nthe\n\ntable.\n\n (2\n\n=\n\n8\n\n|\n\n1\n\n=\n\n7)\n\n=\n\n1 32\n\n1 8\n\n+\n\n1 48\n\n1 12\n\n+\n\n160 1  201 = 480 49 .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam2_rev_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

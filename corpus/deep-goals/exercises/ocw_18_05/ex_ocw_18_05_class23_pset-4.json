@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class23_pset-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class23_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. Pivoting: Chi square confidence intervals for variance\n\nThis was not used in class, but it is a nice problem, so we included it here.\nAssume we have independent data 1, ... ,    (, t2rue), where true is unknown and our parameter of interest.\n\n2\n\n( - 1)2 2\n\nLet  be the sample variance. We know that 2   ( - 1). Thus,\n\ntrue\n\n( - 1)2\n\n (1-/2\n\n2  /2 |, true = ) = 1 - .\n\nHere, /2 is the right critical point for the 2( - 1) distribution.\n\nUsing this, for a two-sided significance test with with 0  true = , the non-rejection region for 2 at significance level  is\n\n1-/2 2  2  /2 2\n\n-1\n\n-1\n\nPivoting, we get the 1 -  confidence interval for 2 produced by the data is\n\n( - 1)2  2  ( - 1)2\n\n/2\n\n1-/2\n\nDisplay this graphically on the 2-2 axes shown. 2 2 = 1-/2  2 -1\n\n2 = /2  2 2  - 1\n0\n\n2\n\n2\n\n2\n\n2\n\n1\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: In the graph below, the blue horizontal segements at height 2 is the non-\n\nrejection\n\nregion\n\nfor\n\n0\n\n2\ntrue\n\n=\n\n2,\n\ni.e.\n\nit is a range of 2.\n\nThe vertical orange segment\n\nover 2 is the confidence interval produced by data 2.\n\n2 2 = 1-/2  2 -1\n2 = ( - 1)2 1-/2\n\n2 = /2  2 -1\n\n2\n\n2 ( - 1)2\n\n0\n\n=\n\n/2\n\n2\n\n2\n\n2\n\n2\n\n1\n\nThe horizontal and vertical segments run between the same guides -this is the geometric\n\nmeaning of pivoting. Pivoting is seen algebraically by changing the formulas for the guides from 2 as a function of 2 to 2 as a function of 2.\n\nSo, the confidence interval produced by data 2 consists of all 2 for which the null hypoth-\n\nesis\n\n2\ntrue\n\n=\n\n2\n\nwill\n\nnot\n\nreject\n\n(upon\n\nseeing\n\nthe\n\ndata\n\n2).\n\nSaid\n\ndifferently,\n\nif\n\nthe\n\nhorizontal\n\nnon-rejection\n\nregion\n\nbased\n\non\n\n0\n\n2\ntrue\n\n=\n\n2\n\nintersects\n\nthe vertical confidence interval based on 2. Then both of the following statements are true.\n\n1.\n\n2\n\nis\n\nin\n\nthe\n\nnon-rejection\n\nregion\n\n(based\n\non\n\n0\n\n2\ntrue\n\n=\n\n2).\n\n2. 2 is in the confidence interval (based on data 2).\n\nFor\n\nexample,\n\n2\n1\n\nis\n\nin\n\nthe\n\nnon-rejection\n\nregion\n\nfor\n\n0\n\n2\ntrue\n\n=\n\n2\n0\n\nand\n\n2\n0\n\nis\n\nin\n\nthe\n\nconfidence\n\ninterval\n\nproduced\n\nby\n\ndata\n\n21.\n\nLikewise\n\n2\n0\n\nand\n\n2\n2\n\nare\n\nnot\n\nin\n\neach\n\nother's\n\nintervals.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class23_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

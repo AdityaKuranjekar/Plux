@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class05b_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class05b_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Gallery of distributions Open the Gallery of probability distributions applet at\nhttps://mathlets.org/mathlets/probability-distributions/ (a) For the standard normal distribution N(0, 1) how much probability is within 1 of the mean? Within 2? Within 3? (b) For N(0, 32) how much probability is within  of the mean? Within 2? Within 3. (c) Does changing  change your answer to problem 2? (d) Use the applet to find the median of the exp(0.5) distribution. (The median is the value of  where half the probability is below  and half above.)",
+  "answer": ".) Solution: (a) Using the applet:\n (-1    1) = 0.683,  (-2    2) = 0.954,  (-3    3) = 0.997.\n(b) We set  = 3 in the app. Since the mean is 0, the range within  of the mean is [-3, 3]. Likewise within 2 of the mean has range [-6, 6], and 3 has range [-9, 9].\n1\n\nLet   N(0, 32). According to the applet\n (-    ) = 0.683,  (-2    2) = 0.954,  (-3    3) = 0.997.\nThese are the same probabilities as in part (a). (c) No, changing  does not change the probability of being in a given range around the mean. The range with  of the mean is [ - ,  + ] and\n ( -      + ) =  (-   -   ) = 0.683.\n(d) The median is the value , where  (  ) = 0.50. Using the applet for exp(0.5), we set the left edge of the probability interval at 0 and adjust the right edge until we get 0.50 probability. The applet shows that  is somewhere between 1.35 and 1.40.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class05b_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

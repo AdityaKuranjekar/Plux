@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:tut02-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut02",
+ "doc_type": "exercise",
+ "prompt": "Consider a random variable X such that x 2 pX(x) = for x ∈ {−3, −2, −1, 1, 2, 3}, P(X = x) = 0 for x ∈ {−3, −2, −1, 1, 2, 3}, a where a > 0 is a real parameter. (a) Find a. (b) What is the PMF of the random variable Z = X2 ?",
+ "answer": "Consider a random variable X such that x2 pX(x) = for x ∈ {−3, −2, −1, 1, 2, 3}, a where a > 0 is a real parameter. P(X = x) = 0 for x ∈ {−3, −2, −1, 1, 2, 3}, (a) Find a. Solution. The sum of the values of the PMF of a random variable over all values that it takes with positive probability must be equal to 1. Hence, we have = 9+4+1+1+4+9 aaaaaa which implies that a = 28. (b) What is the PMF of the random variable Z = X2 ? Solution. The following table shows the value of Z for a given value of X and the probability of that event. -3 -2 -1 1 2 3 pX (x) 9/28 1/7 1/28 1/28 1/7 9/28 Z|X = x 9 4 1 We see that Z can take only three possible values with non-zero probability, namely 1,4, and 9. In addition, for each value, there correspond two values of X. So we have, for example, pZ(9) = P(Z = 9) = P(X = −3) + P(X = 3) = pX(−3) + pX(3). Hence the PMF of Z is given by  1/14 if z = 1,  pZ(z) = 2/7 if z = 4, 9/14 if z = 9.",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/3445b1b8f88b5f5d44b3c38fee7e51db_MIT6_041SCF13_tut02_sol.pdf",
+ "skills": [
+  "probability",
+  "discrete-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

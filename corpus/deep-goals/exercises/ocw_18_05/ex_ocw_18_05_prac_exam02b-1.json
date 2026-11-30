@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02b-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02b",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Concept questions (a) A certain august journal publishes psychological research. They will only publish results that are statistically significant when tested at a significance level of 0.05.\n\nCould all of their published results be true? Yes\n\nNo\n\nCould all of their published results be false? Yes\n\nNo\n\n(b) True or false: Setting the prior probability of a hypothesis to 0 means that no amount of data will make the posterior probability of that hypothesis the maximum over all hypotheses.\n\nTrue\n\nFalse\n\n(c) A researcher collected data that fit the criteria for a two-sided -test. He set the significance level at 0.05. He ran 80 trials and got a -value of 1.7. This gave a -value of 0.0892, so he could not reject the null hypothesis. Convinced that his alternative hypothesis was correct he ran 80 more trials. The combined data from the 160 trials now had a -value of 2.1. He wrote a paper carefully describing his experiments and submitted it to the journal in part (a).\n\nWill the journal publish his results? Yes\n\nNo\n\n(d) Let  be the probability of heads for a bent coin. Suppose your prior  () is Beta(6, 8). Also suppose you flip the coin 7 times, getting 2 heads and 5 tails. What is the posterior pdf (|)?",
+  "answer": "(|)?\nAnswers. (a) Yes and yes. Frequentist statistics don't give the probability an hypothesis is true.\n(b) True. Bayesian updating involves multiplying the likelihood and the prior. If the prior is 0 then this product will be 0.\n(c) No. The actual experiment that was run would reject the null hypothesis if it were true, more than 5% of the time.\n(d) Beta(8,13).",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02b_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "mcq",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

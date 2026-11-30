@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-14",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Concept Problem 14. Each day Jane arrives  hours late to class, with   uniform(0, ). Jon models his initial belief about  by a prior pdf  (). After Jane arrives  hours late to the next class, Jon computes the likelihood function (|) and the posterior pdf (|).\nCircle the probability computations a frequentist would consider valid. Cross out the others.\nA. prior B. posterior C. likelihood",
+  "answer": "Solution: A. Not valid B. not valid C. valid\nBoth the prior and posterior measure a belief in the distribution of hypotheses about the value of . The frequentist does not consider them valid.\nThe likelihood (|) is perfectly acceptable to the frequentist. It represents the probability of data from a repeatable experiment, i.e. measuring how late Jane is each day. Conditioning on  is fine. This just fixes a model parameter . It doesn't require computing probabilities for .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

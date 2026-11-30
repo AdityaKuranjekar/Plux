@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class06b_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class06b_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. CLT (a) Carefully write the statement of the central limit theorem. (b) To head the newly formed US Dept. of Statistics, suppose that 50% of the population supports the team of Alessandre, Gabriel, Sarah and So Hee, 25% support Jen and 25% support Jerry. A poll asks 400 random people who they support. What is the probability that at least 55% of those polled prefer the team? (c) What is the probability that less than 20% of those polled prefer Jen?",
+  "answer": "?\n\nSolution: (b) Let  be the fraction polled who support the team. So  is the average of\n400 Bernoulli(0.5) random variables. That is, let  = 1 if the ith person polled prefers the team and 0 if not, so  = average of the .\n\nThe question asks for the probability  > 0.55.\n\nEach  has  = 0.5 and 2 = 0.25. So, [] = 0.5 and 2 = 0.25/400 or  = 1/40 = 0.025.\n\nBecause  is the average of 400 Bernoulli(0.5) variables, the CLT says it is approximately\n\nnormal and standardizing gives\n\n - 0.5   0.025\n\nSo,\n\n ( > 0.55)   ( > 2)  0.025.\n\n(c) Let  be the fraction polled who support Jen. The question asks for the probability that  < 0.2.\n\nSimilar to part (b),  is the average of 400 Bernoulli(0.25) random variables. So,\n\n[ ] = 0.25\n\nand\n\n2   = (0.25)(0.75)/400   = 3/80.\n\n - 0.25\n\nSo,\n\n . Thus,\n\n3/80\n\n ( < 0.2)   ( < -4/3) = pnorm(-4/sqrt(3), 0, 1)  0.0105",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class06b_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

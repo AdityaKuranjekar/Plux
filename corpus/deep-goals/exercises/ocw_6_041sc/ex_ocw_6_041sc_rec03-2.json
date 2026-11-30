@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:rec03-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec03",
+ "doc_type": "exercise",
+ "prompt": "Imagine a drunk tightrope walker, in the middle of a really long tightrope, who manages to keep his balance, but takes a step forward with probability p and takes a step back with probability (1 − p). (a) What is the probability that after two steps the tightrope walker will be at the same place on the rope? (b) What is the probability that after three steps, the tightrope walker will be one step forward from where he began? (c) Given that after three steps he has managed to move ahead one step, what is the probability that the first step he took was a step forward?",
+ "answer": "(a) In order to wind up in the same place after two steps, the tightrope walker can either step forwards, then backwards, or vice versa. Therefore the required probability is: 2 · p · (1 − p). (b) The probability that after three steps he will be one step ahead of his starting point is the probability that out of 3 steps in total, 2 of them are forwards, and one is backwards. This equals: 3 · p2 · (1 − p). (c) Given that out of his three steps only one is backwards, the sample space for the experiment is: {(F, F, B); (F, B, F ); (B, F, F )} where F denotes a step forwards, and B a step backwards. Each of these sample points is equally likely, therefore the probability that his first step is a step forward is 23 .",
+ "tests": [],
+ "solution_ref": "recitations/solutions/a94e255195b8c7a392304f9150300aff_MIT6_041SCF13_rec03_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

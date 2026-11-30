@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn03-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn03",
+ "doc_type": "exercise",
+ "prompt": "Two fair three-sided dice are rolled simultaneously. Let X be the difference of the two rolls. (a) Calculate the PMF, the expected value, and the variance of X. (b) Calculate and plot the PMF of X2.",
+ "answer": "(a) For each value of X, we count the number of outcomes which have a difference that equals that value:  2/9 pX (x) = x = −2, 2 x = −1, 1 x =0 otherwise. xpX (x) = −2 + −1 + 0 + 1 + 2 = 0 . We can also see that E[X] = 0 because the PMF is symmetric around 0. To find the variance of X, we first compute x pX (x) = 4 + 1 + 0 + 1 + 4 = 3 . and var(X) = E[X2] − (E[X])2 = 43 . (b) Let Z = X2. By matching the possible values of X and their probabilities to the possible values of Z, we obtain  4/9 pZ (z) = z =4 z =1 z =0 otherwise.",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/b590b59f4660654ab2d7ae104a1ac274_MIT6_041SCF13_assn03_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "variance",
+  "discrete-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec07-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec07",
+ "doc_type": "exercise",
+ "prompt": "Problem 2.33, page 128 in the text. A coin that has probability of heads equal to p is tossed successively and independently until a head comes twice in a row or a tail comes twice in a row. Find the expected value of the number of tosses. Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/f652dd20ad9dc6e2508a71ec8bf228ab_MIT6_041SCF13_rec07_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "joint-distributions",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

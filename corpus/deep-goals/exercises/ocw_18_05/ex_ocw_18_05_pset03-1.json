@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:pset03-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset03",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. (25: 10,5,10 pts.) Independence Three events , , and  are pairwise independent if each pair is independent. They are mutually independent if they are pairwise independent and if, in addition,\n\n (    ) =  () () ().\n\n(1)\n\n(a) Suppose we roll two 6-sided die. Consider the events:\n\n = `odd on die 1'  = `odd on die 2'  = `odd sum'\n\nAre , , and  pairwise independent? Are they mutually independent?\n(b) Consider the Venn diagram below. ,  and  are the overlapping circles and the probabilities of each region are as marked. Does equation (1) hold. Are the events , ,  mutually independent?\n\n0.225 0.05 0.225\n\n0.125\n\n0.1\n\n0.1\n\n0.175\n\n(c) Consider a litter of  puppies. What value(s) of  makes the events `the litter has puppies of both sexes' and `there is at most one female' independent.",
+  "answer": "Solution: We have  () =  () =  () = 1/2. Writing the outcome of die 1 first, we can easily list all outcomes in the following intersections.\n\n   = {(1, 1), (1, 3), (1, 5), (3, 1), (3, 3), (3, 5), (5, 1), (5, 3), (5, 5)}    = {(1, 2), (1, 4), (1, 6), (3, 2), (3, 4), (3, 6), (5, 2), (5, 4), (5, 6)}    = {(2, 1), (4, 1), (6, 1), (2, 3), (4, 3), (6, 3), (2, 5), (4, 5), (6, 5)}\n\nBy counting we see Likewise,\n\n (  ) = 1 =  () (). 4\n\n (  ) = 1 =  () () and  (  ) = 1 =  () ().\n\n4\n\n4\n\nSo, we see that , , and  are pairwise independent.\n\nHowever,      = , since if we roll an odd on die 1 and an odd on die 2, then the sum of the two will be even. So, in this case,\n\n (    ) = 0   () () (),\n\nand we conclude that ,  and  are not mutually independent.\n\n(b) Consider the Venn diagram below. ,  and  are the overlapping circles and the probabilities of each region are as marked. Does equation (1) hold. Are the events , ,  mutually independent?\n\n0.225 0.05 0.225\n\n0.125\n\n0.1\n\n0.1\n\n0.175\n\n1\n\nSolution: We start by totaling the probabilities in the regions shown to get the following probabilities.\n\n () = 0.225 + 0.05 + 0.1 + 0.125 = 0.5,  () = 0.175 + 0.1 + 0.1 + 0.125 = 0.5,  (  ) = 0.1 + 0.125 = 0.225,  (    ) = 0.125\n\n () = 0.225 + 0.05 + 0.1 + 0.125 = 0.5  (  ) = 0.05 + 0.125 = 0.175  (  ) = 0.1 + 0.125 = 0.225\n\nWe see that  () () () = 0.5  0.5  0.5 = 0.125 =  (    ). So, yes, equation (1) holds.\nBut,  () () = 0.50.5 = 0.25   (). Since, mutual independence requires pairwise independence as well as the multiplication formula for all three events, we see that the three events are not independent. (Likewise  () ()   () and  () ()   ().)\n(c) Consider a litter of  puppies. What value(s) of  makes the events `the litter has puppies of both sexes' and `there is at most one female' independent.\nSolution: Let  be the event \"the litter has puppies of both sexes\" and  be the event \"there is at most one female.\" In order for  to ever be true, we first assume that  > 1.\nNow, if we let  be the number of female puppies then we have\n\n () =  (1     - 1),  () =  (  1),  (  ) =  ( = 1)\n\n1\n\n1\n\nSince   binomial(, 1/2) we have:  ( = 0) =  and  ( = 1) = ( )  =  . So,\n\n2\n\n12 2\n\n2  () = 1 -  ( = 0) -  ( = ) = 1 -\n2  + 1  () =  ( = 0) +  ( = 1) =\n2   (  ) =  ( = 1) =  . 2\n\nSince we are told that  and  are independent, we must have  () () =  (  ).\n\nThis implies\n\n+1\n\n2\n\n(  ) (1 -  ) =\n\n2\n\n2\n\n2\n\nSome algebra yields\n\n( + 1) (1 - 2 2 ) =    + 1 - 2-1  + 1 =   2-1 =  + 1\n\nPlugging small values of  into the above equation, we find that the two events are independent when  = 3.\nIf  = 1 then  () = 0, so  and  are (vacuously) independent, i.e.  = 1 is technically also a solution.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset03_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

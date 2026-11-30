@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn05-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn05",
+ "doc_type": "exercise",
+ "prompt": "Paul is vacationing in Monte Carlo. The amount X (in dollars) he takes to the casino each evening is a random variable with the PDF shown in the figure. At the end of each night, the amount Y that he has on leaving the casino is uniformly distributed between zero and twice the amount he took in. fX(x ) x (dollars) 40 (a) Determine the joint PDF fX,Y (x, y). Be sure to indicate what the sample space is. (b) What is the probability that on any given night Paul makes a positive profit at the casino? Justify your reasoning. (c) Find and sketch the probability density function of Paul’s profit on any particular night, Z = Y − X. What is E[Z]? Please label all axes on your sketch.",
+ "answer": "(a) By definition fX,Y (x, y) = fX (x)fY |X (y | x). fX (x) = ax as shown in the graph. We have that ax dx = 800a. From the problem statement for Therefore, � 1/1600, if 0 ≤ x ≤ 4 and 0 < y < 2x, fX,Y (x, y) = 0, otherwise. (b) Paul makes a positive profit if Y > X. This occurs with probability � � � 40 � 2x 1 1 fX,Y (x, y) dy dx = x 1600 dy dx = 2 . We could have also arrived at this answer by realizing that for each possible value of X, there is a 1/2 probability that Y > X. (c) The joint density function satisfies fX,Z(x, z) = fX (x) fZ|X(z|x). Since Z is conditionally uniformly distributed given X, for −x ≤ z ≤ x. Therefore, fX,Z(x, z) = 1/1600 for 0 ≤ x ≤ 40 and −x ≤ z ≤ x. The marginal density fz(z) is calculated as fZ(z) = fX,Z(x, z) dx = 1 dx = 1600 � 40−|z| , if |z| < 40, otherwise.",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/65274f6aba8ca1fa1a62d106fcbba2a6_MIT6_041SCF13_assn05_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "continuous-random-variables",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

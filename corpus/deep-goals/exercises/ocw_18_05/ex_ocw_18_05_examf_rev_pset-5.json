@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:examf_rev_pset-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:examf_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. (Confidence intervals) A statistician chooses 20 randomly selected class days and counts the number of students present in 18.05. They find a standard deviation of 4.06 students If the number of students present is normally distributed, find the 95% confidence interval for the population standard deviation of the number of students in attendance.\n2\n\n\fProblem 6. Linear regression (least squares) (a) Set up fitting the least squares line through the points (1, 1), (2, 1), and (3, 3).",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_examf_rev_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

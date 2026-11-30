@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-45",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 45. Let  be a random variable with range [0, 1] and cdf  () = 22 - 4 for 0    1.\n(a) Compute  ( 14    34 ). (b) What is the pdf of ?\n\n6 Distributions with Names",
+  "answer": "Solution: (a)  (1/4    3/4) =  (3/4) -  (1/4) = 11/16 = 0.6875. (b) () =  () = 4 - 43 in [0,1].\n6 Distributions with Names",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

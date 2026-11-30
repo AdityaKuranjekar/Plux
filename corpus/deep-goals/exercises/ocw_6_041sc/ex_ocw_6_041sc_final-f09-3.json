@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:final-f09-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:final-f09",
+ "doc_type": "exercise",
+ "prompt": "(25 points) Consider a Markov chain Xn whose one-step transition probabilities are shown in the figure. (a) (5 points) What are the recurrent states? (b) (5 points) Find P(X2 = 4 | X0 = 2). (c) (5 points) Suppose that you are given the values of rij(n) = P(Xn = j | X0 = i). Give a formula for r11(n + 1) in terms of the rij(n). (d) (5 points) Find the steady-state probabilities πj = limn→∞ P(Xn = j | X0 = i), or explain why they do not exist. (e) (5 points) What is the probability of eventually visiting state 4, given that the initial state is X0 = 1?",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "exams/solutions/18c78ae1f1a76986cc1e17242eab6abd_MIT6_041SCF13_fin_f09_sol.pdf",
+ "skills": [
+  "probability",
+  "markov-chains",
+  "conditioning",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

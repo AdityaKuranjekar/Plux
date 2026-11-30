@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:assn02-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn02",
+ "doc_type": "exercise",
+ "prompt": "Oscar has lost his dog in either forest A (with a priori probability 0.4) or in forest B (with a priori probability 0.6). On any given day, if the dog is in A and Oscar spends a day searching for it in A, the conditional probability that he will find the dog that day is 0.25. Similarly, if the dog is in B and Oscar spends a day looking for it there, the conditional probability that he will find the dog that day is 0.15. The dog cannot go from one forest to the other. Oscar can search only in the daytime, and he can travel from one forest to the other only at night. (a) In which forest should Oscar look to maximize the probability he finds his dog on the first day of the search? (b) Given that Oscar looked in A on the first day but didn’t find his dog, what is the probability that the dog is in A? (c) If Oscar flips a fair coin to determine where to look on the first day and finds the dog on the first day, what is the probability that he looked in A? (d) If the dog is alive and not found by the N th day of the search, it will die that evening with probability N+2 N . Oscar has decided to look in A for the first two days. What is the probability that he will find a live dog for the first time on the second day?",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/01954b71c5311eeebc0494b75b2b15cf_MIT6_041SCF13_assn02_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

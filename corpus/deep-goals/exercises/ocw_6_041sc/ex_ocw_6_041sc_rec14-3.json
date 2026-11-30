@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:rec14-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec14",
+ "doc_type": "exercise",
+ "prompt": "Suppose there are n papers in a drawer. You draw a paper and sign it, and then, instead of filing it away, you place the paper back into the drawer. If any paper is equally likely to be drawn each time, independent of all other draws, what is the expected number of papers that you will draw before signing all n papers? You may leave your answer in the form of a summation.",
+ "answer": "Let M be the total number of draws you make until you have signed all n papers. Let Ti be the number of draws you make until drawing the next unsigned paper after having signed i papers. Then M = T0 + · · · + Tn−1. We can view the process of selecting the next unsigned paper after having signed i papers as a sequence of independent Bernoulli trials with probability of success pi = n n−i , since there are n − i unsigned papers out of a total of n papers and receiving any paper is equally likely in a particular draw. The PMF governing the number of attempts we make until we succeed in drawing the next unsigned paper after having signed i papers is geometric. More concretely, the probability that it takes k tries to draw the next unsigned paper after having signed i papers is P(Ti = k) = (1 − pi)k−1pi. With this model, the expected value of M , the number of draws you make until you sign all n papers is: E[M ] = E Ti = E [Ti] = n − i = n k . For large n, this is on the order of: n 1 x � n 1 dx = n log n.",
+ "tests": [],
+ "solution_ref": "recitations/solutions/8f96f922911d51c572ba925a8f73def8_MIT6_041SCF13_rec14_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

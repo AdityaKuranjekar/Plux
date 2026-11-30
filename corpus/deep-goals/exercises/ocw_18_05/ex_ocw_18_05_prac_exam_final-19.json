@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-19",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 19. You roll a fair six sided die repeatedly until the sum of all numbers rolled is greater than 6. Let  be the number of times you roll the die. Let  be the cumulative distribution function for . Compute  (1),  (2), and  (7).",
+  "answer": ").\n\n\fPractice Final, Spring 2022\n\n6\n\nSolution:  (1): Since you never get more than 6 on one roll we have  (1) = 0 .  (2) =  ( = 1) +  ( = 2):  ( = 1) = 0  ( = 2) =  (total on 2 dice = 7,8,9,10,11,12) = 21 = 7 .\n36 12  (7): The smallest total on 7 rolls is 7, so  (7) = 1 .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

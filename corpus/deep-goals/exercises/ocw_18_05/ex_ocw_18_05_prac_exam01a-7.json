@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01a-7",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01a",
+  "doc_type": "exercise",
+  "prompt": "Problem 7. Suppose 100 people all toss a hat into a box and then proceed to randomly pick out of a hat. What is the expected number of people to get their own hat back. Hint: express the number of people who get their own hat as a sum of random variables whose expected value is easy to compute.",
+  "answer": ".\n\nSolution: Let  be the number of people who get their own hat.\n\nFollowing the hint: let  represent whether person  gets their own hat. That is,  = 1 if person  gets their hat and 0 if not.\n\n100\n\n100\n\nWe have,  =  , so [] =  [].\n\n=1\n\n=1\n\nSince person  is equally likely to get any hat, we have  ( = 1) = 1/100. Thus,   Bernoulli(1/100)  [] = 1/100  [] = 1.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01a_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class06a_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class06a_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. The random variable  has range [0,1] and pdf () = 2. (a) Find . (b) Find the mean, variance and standard deviation of . (c) Find the median value of . (d) Suppose 1, ... 16 are independent identically-distributed copies of . Let  be their average. What is the standard deviation of ? (e) Suppose  = 4. Compute [ ] (f) Find the pdf of  .",
+  "answer": ".\n\n1\n(a) Solution: Total probability is 1:  2  = 1   = 3 .\n0\n\n1\n\n1\n\n(b) Solution:  =  ()  =  33  = 3/4.\n\n0\n\n0\n\n2 =  ( - )2()  =  ( - 3/4)2 32 1 1  = 3 - 9 + 9 = 3 .\n\n0\n\n0\n\n5 8 16 80\n\n = 3/80 = 14 3/5  0.194\n\n(c) Solution: By definition:  (0.5) = 0.5, so we solve for 0.5.\n\n () =\n\n32\n\n=\n\n3.\n\nTherefore,\n\n (0.5)\n\n=\n\n3\n0.5\n\n=\n\n0.5.\n\n0\n\nWe get, 0.5 = (0.5)1/3 .\n\n(d) Solution: Because they are independent\n\nVar(1 + ... + 16) = Var(1) + Var(2) + ... + Var(16) = 16Var(). Thus, Var() = 162 16Var() = 16 Var() . Finally,  =  4 = 0.194/4 .\n\n(e) Solution: [ ] =  42 1  = 7 1 =  = 3 .\n\n0\n\n70 7 7\n\n(f) Method 1, use the cdf:\n\n () =  (4 < ) =  ( <  41 ) = ( 41 ) =  43 .\n\nNow differentiate.  () =  () = 34 - 41 .\n\nMethod 2, use the pdf:\n\nWe have  = 4. So,\n\n = 43   43/4  = .\n\nThis implies\n\n1/4\n\n32/4\n\n()  = ( ) 3/4 = 3/4 =\n\n3 1/4 .\n\n4\n\n4\n\n4\n\n3 Therefore.  () = 1/4\n4",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class06a_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

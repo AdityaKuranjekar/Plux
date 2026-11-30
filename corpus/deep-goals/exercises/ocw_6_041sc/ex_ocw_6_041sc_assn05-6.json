@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn05-6",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn05",
+ "doc_type": "exercise",
+ "prompt": "A defective coin minting machine produces coins whose probability of heads is a random variable P with PDF � 1 + sin(2πp), if p ∈ [0, 1], otherwise. In essence, a specific coin produced by this machine will have a fixed probability P = p of giving heads, but you do not know initially what that probability is. A coin produced by this machine is selected and tossed repeatedly, with successive tosses assumed independent. (a) Find the probability that the first coin toss results in heads. (b) Given that the first coin toss resulted in heads, find the conditional PDF of P . (c) Given that the first coin toss resulted in heads, find the conditional probability of heads on the second toss. G1†. Let C be the circle {(x, y) | x2 +y2 ≤ 1}. A point a is chosen randomly on the boundary of C and another point b is chosen randomly from the interior of C (these points are chosen independently and uniformly over their domains). Let R be the rectangle with sides parallel to the x- and y-axes with diagonal ab. What is the probability that no point of R lies outside of C? †Required for 6.431; optional for 6.041",
+ "answer": "(a) Let A be the event that the first coin toss resulted in heads. To calculate the probability P(A), we use the continuous version of the total probability theorem: P(A) = P(A | P = p)fP (p) dp = p(1 + sin(2πp)) dp, which after some calculation yields P(A) = π − 1 . 2π (b) Using Bayes rule, fP |A(p) = P(A | P = p)fP (p) P(A)  2πp(1 + sin(2πp)) , if 0 ≤ p ≤ 1, otherwise. (c) Let B be the event that the second toss resulted in heads. We have P(B | P = p, A)fP |A(p) dp P(B | P = p)fP |A(p) dp = 2π p2 � 1 (1 + sin(2πp)) dp. π−1 0 After some calculation, this yields P(B | A) = 2π · 2π − 3 = 2π − 3 ≈ 0.5110. G1†. Let a = (cos θ, sin θ) and b = (bx, by). We will show that no point of R lies outside C if and only if |b| ≤ | sin θ|, and |a| ≤ | cos θ| The other two vertices of R are (cos θ, by) and (bx, sin θ). If |bx| ≤ | cos θ| and |by| ≤ | sin θ|, then each vertex (x, y) of R satisfies x2 + y2 ≤ cos2 θ + sin2 θ = 1 and no points of R can lie outside of C. Conversely if no points of R lie outside C, then applying this to the two vertices other than a and b, we find cos2 θ + b2 ≤ 1, and a2 + sin2 θ ≤ 1. which is equivalent to 2. These conditions imply that (bx, by) lies inside or on C, so for any given θ, the probability that the random point b = (bx, by) satisfies (2) is and the overall probability is 2| cos θ| · 2| sin θ| = 2 | sin(2θ)| | sin(2θ)|dθ = 2 sin(2θ)dθ = 2 †Required for 6.431; optional for 6.041",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/65274f6aba8ca1fa1a62d106fcbba2a6_MIT6_041SCF13_assn05_sol.pdf",
+ "skills": [
+  "probability",
+  "limit-theorems",
+  "conditioning",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-11",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 11. Suppose we have 8 teams labeled 1, ..., 8. Suppose they are ordered by placing their names in a hat and drawing the names out one at a time. (a) How many ways can it happen that all the odd numbered teams are in the odd numbered slots and all the even numbered teams are in the even numbered slots? (b) What is the probability of this happening?\n\n2 Conditional Probability and Bayes' Theorem",
+  "answer": "Solution: Slots 1, 3, 5, 7 are filled by 1, 3, 5, 7 in any order: 4! ways. Slots 2, 4, 6, 8 are filled by 2, 4, 6, 8 in any order: 4! ways. Solution: 4!  4! = 576.\n(b) What is the probability of this happening?\nSolution: There are 8! ways to fill the 8 slots in any way.\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n6\n\nSince each outcome is equally likely the probabilitiy is 4!  4! = 576 = 0.143 = 1.43%. 8! 40320\n\n2 Conditional Probability and Bayes' Theorem",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

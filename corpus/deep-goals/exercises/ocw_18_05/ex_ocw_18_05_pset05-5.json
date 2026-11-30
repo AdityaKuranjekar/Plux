@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset05-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset05",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. (10 pts.) Overlapping sums Suppose 1, 2, ... are independent exponential(2) random variables. Suppose also that  is the sum of the first  and  is the sum of -7 to 2-8. Compute Cov(,  ) and Cor(,  ). You should assume that   8.\nHints: The variance of an exponential() random variable is 1/2. Use the linearity rules for covariance. What is the size of the overlap?\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: The problem states that\n\n =\n=1\n\n2-8\n =\n=-7\n\nNotice that  and  have an overlap of 8 terms. We can use the linearity rules for covariance:\n\n2-8\n\n 2-8\n\nCov(,  ) = Cov ( ,  ) =   Cov(, ).\n\n=1\n\n=-7\n\n=1 =-7\n\nThat is, Cov(,  ) is the sum of all pairs consisting of a term from  and a term from  .\nSince the different terms are independent we know that Cov(, ) = 0 if   . So only the overlap contributes to the covariance:\n\n  1 Cov(,  ) =  Cov(, ) =  Var() =\n\n=-7\n\n=-7\n\n=-7 4\n\nThere are 8 such terms, all with the variance 1/4, so Cov(,  ) = 8  1/4 = 2.\nSince  is the sum of  independent variables with variance 1/4 we have Var() = /4. Likewise Var( ) = /4. So\n\nCor(,  ) = Cov(,  ) = 2 = 8 .\n\n/4\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset05_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

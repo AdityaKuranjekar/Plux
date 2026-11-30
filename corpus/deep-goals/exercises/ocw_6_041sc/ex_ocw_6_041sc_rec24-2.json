@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec24-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec24",
+ "doc_type": "exercise",
+ "prompt": "Given the five data pairs (xi,yi) in the table below, x 0.8 2.5 5 7.3 9.1 y -2.3 20.9 103.5 215.8 334 we want to construct a model relating x and y. We consider a linear model Yi = θ0 + θ1xi + Wi, i = 1, . . . , 5, and a quadratic model Yi = β0 + β1xi2 + Vi, i = 1, . . . , 5. where Wi and Vi represent additive noise terms, modeled by independent normal random variables with mean zero and variance σ21 and σ22, respectively. (a) Find the ML estimates of the linear model parameters. (b) Find the ML estimates of the quadratic model parameters. Note: You may use the regression formulas and the connection with ML described in pages 478-479 of the text. However, the regression material is outside the scope of the final. The figure below shows the data points (xi, yi), i = 1, . . . , 5, the estimated linear model y = 40.53x − 65.86, and the estimated quadratic model y = 4.09x2 − 3.07. Sample data points Estimated first-order model Estimated second-order model Image by",
+ "answer": "(a) Using the regression formulas of Section 9.2, we have � (xi − x ̄)(yi − y ̄) � (xi − x ̄)2 θˆ0 = y ̄ − θˆ1x ̄, where x ̄ = 5 xi = 4.94, The resulting ML estimates are y ̄ = 5 yi = 134.38. θˆ1 = 40.53, θˆ0 = −65.86. (b) Using the same procedure as in part (a), we obtain � (x2i − x ̄)(yi − y ̄) � (x2i − x ̄)2 θˆ0 = y ̄ − θˆ1x ̄, where xi2 = 33.60, which for the given data yields y ̄ = 5 yi = 134.38. Figure 1 shows the data points (xi, yi), i = 1, . . . , 5, the estimated linear model y = 40.53x − 65.86, and the estimated quadratic model y = 4.09x2 − 3.07. Sample data points Estimated first-order model Estimated second-order model 0 Figure 1: Regression Plot †Required for 6.431; optional for 6.041 Image by",
+ "tests": [],
+ "solution_ref": "recitations/solutions/08a141959f5d1effbb5fdcd6d3fd53be_MIT6_041SCF13_rec24_sol.pdf",
+ "skills": [
+  "probability",
+  "inference",
+  "conditioning",
+  "expectation"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

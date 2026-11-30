@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn04-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn04",
+ "doc_type": "exercise",
+ "prompt": "Consider 10 independent tosses of a biased coin with a probability of heads of p. (a) Let A be the event that there are 6 heads in the first 8 tosses. Let B be the event that the 9th toss results in heads. Show that events A and B are independent. (b) Find the probability that there are 3 heads in the first 4 tosses and 2 heads in the last 3 tosses. (c) Given that there were 4 heads in the first 7 tosses, find the probability that the 2nd head occurred during the 4th trial. (d) Find the probability that there are 5 heads in the first 8 tosses and 3 heads in the last 5 tosses.",
+ "answer": "(a) Since P(A) > 0, we can show independence through P(B) = P(B | A): P(B ∩ A) 6 �8�p6(1 − p)2p Therefore, A and B are independent. (b) Let C be the event “3 heads in the first 4 tosses” and let D be the event “2 heads in the last 3 tosses”. Since there are no overlap in tosses in C and D, they are independent: P(C ∩ D) = P(C)P(D) = 3 p (1 − p) · 2 p (1 − p) = 12p5(1 − p)2. (c) Let E be the event “4 heads in the first 7 tosses” and let F be the event “2nd head occurred during 4th trial”. We are asked to find P(F | E) = P(F ∩ E)/P(E). The event F ∩ E occurs if there is 1 head in the first 3 trials, 1 head on the 4th trial, and 2 heads in the last 3 trials. Thus, we have P(F ∩ E) 1 �3�p(1 − p)2 · p · 2 �3�p2(1 − p) 1 �3� · 1 · 2 �3� 9 = �7� = . Alternatively, we can solve this by counting. We are given that 4 heads occurred in the first 7 tosses. Each sequence of 7 trials with 4 heads is equally probable, the discrete uniform probability law can be used here. There are 4 �7� outcomes in E. For the event E ∩ F , there are 1 �3� ways to arrange 1 head in the first 3 trials, 1 way to arrange the 2nd head in the 4th trial and 2 �3� ways to arrange 2 heads in the first 3 trials. Therefore, 1 �3� · 1 · 2 �3� 9 P(F | E) = �7� = . (d) Let G be the event “5 heads in the first 8 tosses” and let H be the event “3 heads in the last 5 tosses”. These two events are not independent as there is some overlap in the tosses (the 6th, 7th, and 8th tosses). To compute the probability of interest, we carefully count all the disjoint, possible outcomes in the set G ∩ H by conditioning on the number of heads in the 6th, 7th, and the 8th tosses. We have P(G ∩ H) = P(G ∩ H | 1 head in tosses 6–8)P(1 head in tosses 6–8) + P(G ∩ H | 2 heads in tosses 6–8)P(2 heads in tosses 6–8) + P(G ∩ H | 3 heads in tosses 6–8)P(3 heads in tosses 6–8) = 4 p (1 − p) · p · 1 p(1 − p) + 3 p (1 − p) · 1 p(1 − p) · 2 p (1 − p) �� + 5 p2(1 − p)3 · (1 − p)2 · p3. = 15p7(1 − p)3 + 60p6(1 − p)4 + 10p5(1 − p)",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/ab683c18c51881c120e4d3d011620e05_MIT6_041SCF13_assn04_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "joint-distributions",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

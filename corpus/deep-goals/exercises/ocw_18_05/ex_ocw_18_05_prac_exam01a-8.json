@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01a-8",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01a",
+  "doc_type": "exercise",
+  "prompt": "Problem 8. Let  be the waiting time for customers in a queue. Suppose that  is exponential with pdf  () = 2e-2 on [0, ). Find the pdf of the rate at which customers are served  = 1/ .\n1\n\n\fExam 1 Practice I, Spring 2022\n\n2",
+  "answer": "Solution: The CDF for  is\n\n () =  (  ) =  2e-2  = -e-20 = 1 - e-2.\n0\nNext, we find the CDF of .  takes values in (0, ). For 0 < ,\n() =  (  ) =  (1/ < ) =  ( > 1/) = 1 -  (1/) = e-2/.\n\n\fExam 1 Practice I, Spring 2022\n\n4\n\nWe differentiate to get () =  (e-2/) = 22 e-2/.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01a_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

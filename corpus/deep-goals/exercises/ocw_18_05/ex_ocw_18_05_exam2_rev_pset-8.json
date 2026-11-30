@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam2_rev_pset-8",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam2_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 8.  and one-sample -test. For both problems use significance level  = 0.05.\n\nAssume the data 2, 4, 4, 10 are independent draws from a  (, 2) distribution.\n\nTake 0:  = 0;\n\n:   0.\n\n\f18.05 Exam 2 in-class review problems\n\nSpring 2022\n\n6\n\n(a) Assume 2 = 16 is known and test 0 against . (b) Now assume 2 is unknown and test 0 against .",
+  "answer": "Solution: We have  = 5, 2 = 9+1+1+25 3 = 12\n\nWe'll use  for the test statistic (we could also use ).\n\n - 0 5  =  = = 2.5.\n/  2\n\nThe null distribution for  is N(0, 1). This is a two-sided test so the rejection region is\n\n(  0.975 or   0.025) = (-, -1.96]  [1.96, )\n\nSince our -statistic in the rejection region we reject 0 in favor of . Repeating the test using a -value:\n\n =  (||  2.5 | 0) = 2  pnorm(-2.5, 0, 1)  0.012\n\nSince  <  we reject 0 in favor of .\n\n(b) Now assume 2 is unknown and test 0 against .\n\nSolution: We have  = 5, 2 = 9+1+1+25 3 = 12\n\nWe'll\n\nuse\n\n =\n\n- /\n\nfor\n\nthe\n\ntest\n\nstatistic.\n\nThe\n\nnull\n\ndistribution\n\nfor\n\nis\n\n3.\n\nFor\n\nthe\n\ndata\n\nwe\n\nhave  = 5/ 3. This is a two-sided test so the -value is\n\n  =  (||  5/ 3|0) = 2  pt(-5/sqrt(3), 3)  0.06318\n\nSince  >  we do not reject 0.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam2_rev_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

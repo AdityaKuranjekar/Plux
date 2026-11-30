@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:tut11-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut11",
+ "doc_type": "exercise",
+ "prompt": "Continuous random variables X and Y have a joint PDF given by fX,Y (x, y) = 2/3 if (x, y) belongs to the closed shaded region 0 otherwise We want to estimate Y based on X. 1 2 x (a) Find the LMS estimator g(X) of Y . (b) Calculate the conditional mean squared error E (Y − g(X))2 | X = x . (c) Calculate the mean squared error E (Y − g(X))2 . Is it the same as E [var(Y |X)]? (d) Derive L(X), the linear LMS estimator of Y based on X. (e) How do you expect the mean squared error of L(X) to compare to that of g(X)? (f) What problem do you expect to encounter, if any, if you try to find the MAP estimator for Y based on observations of X.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "tutorials/solutions/2c4a4dfc092562412ccd01f047f64301_MIT6_041SCF13_tut11_sol.pdf",
+ "skills": [
+  "probability",
+  "inference",
+  "conditioning",
+  "expectation"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

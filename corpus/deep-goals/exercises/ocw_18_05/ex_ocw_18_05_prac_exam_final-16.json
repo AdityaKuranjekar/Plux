@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-16",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Concept Problem 16. interval for a parameter .\n\nConsider the following statements about a 95% confidence\n\n\fPractice Final, Spring 2022\n\n4\n\nA.  (0 is in the CI |  = 0)  0.95 B.  (0 is in the CI )  0.95 C. An experiment produces the CI [-1, 1.5]:  ( is in [-1, 1.5] |  = 0)  0.95\nCircle the letter of each correct statement and cross out the others: ABC",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

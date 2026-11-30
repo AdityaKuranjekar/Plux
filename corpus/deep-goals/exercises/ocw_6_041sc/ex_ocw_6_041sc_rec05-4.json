@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec05-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec05",
+ "doc_type": "exercise",
+ "prompt": "Problem 2.21, page 123 in the text. St. Petersburg paradox. You toss independently a fair coin and you count the number of tosses until the first tail appears. If this number is n, you receive 2n dollars. What is the expected amount that you will receive? How much would you be willing to pay to play this game? Textbook problems are courtesy of Athena Scientific, and are used with permission. Recitation 5: Extra Handout September 23, 2010 1. To show some relavant computations to Problem 4, the results (plotted as histograms) of simulations of this game have been plotted below for various numbers of simulations. 20 simulations, observed average = $19.20 15 200 simulations, observed average = $11.16 Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": "The expected value of the gain for a single game is infinite since if X is your gain, then 2k · 2−k = 1 = ∞ Thus if you are faced with the choice of playing for given fee f or not playing at all,and your objective is to make the choice that maximizes your expected net gain, you would be willing to pay any value of f . However, this is in strong disagreement with the behavior of individuals. In fact experiments have shown that most people are willing to pay only about $20 to $30 to play the game. The discrepancy is due to a presumption that the amount one is willing to pay is determined by the expected gain. However, expected gain does not take into account a persons attitude towards risk taking. Below are histograms showing the payout results for various numbers of simulations of this game: 20 simulations, observed average = $19.20 15 200 simulations, observed average = $11.16",
+ "tests": [],
+ "solution_ref": "recitations/solutions/5de531018ac36835acc83ab06de2dbfa_MIT6_041SCF13_rec05_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "joint-distributions",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

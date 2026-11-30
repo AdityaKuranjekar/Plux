@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:pset01-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset01",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. (20: 10,10 pts.) (Non-transitive dice) In class we worked with non-transitive dice:\n\nBlue: 3 3 3 3 3 6; Orange: 1 4 4 4 4 4; White: 2 2 2 5 5 5.\n\n(a) Find the probability that white beats orange, the probability that orange beats blue and the probability that blue beats white.\n\nCan you line the dice up in order from best to worst? (Hint: this is why these are called `non-transitive'.)\n\n(b) Suppose you roll two white dice against two blue dice. What is the probability that the sum of the white dice is greater than the sum of the blue dice?\n\nFor hints on this problem and ways to make money with your dice, watch at least the first six minutes of the following video.\n\nhttps://www.youtube.com/watch?v=zWUrwhaqq_c\n\nHere a tree is used to organize the calculation rather than a table. We will discuss this method in Week 2.",
+  "answer": ".\n\nSolution: P(sum of 2 white beats sum of 2 blue) = 85/144. Notice, this is a little surprising since a single blue tends to beat a single white.\n\nThe reasoning is similar to part (a) with slightly larger tables.\n\nOutcomes Probability\n\n2 Blue die\n\n6\n\n9\n\n12\n\n25/36 10/36 1/36\n\n2 White die 4 7 10 1/4 1/2 1/4\n\n2 White\n\n4\n\n7\n\n10\n\n6 25/144 50/144 25/144\n\n2 Blue 9 10/144 20/144 10/144\n\n12 1/144 2/144 1/144\n\nSumming the different entries, We see,  (white wins) = 85/144 (so  (blue wins) = 59/144).",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset01_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

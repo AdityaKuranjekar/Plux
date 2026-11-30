@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final_probability-21",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final_probability",
+  "doc_type": "exercise",
+  "prompt": "Problem 21. (a) Suppose that  has probability density function () = e- for   0. Compute the cdf, ().\n(b) If  = 2, compute the pdf and cdf of  .",
+  "answer": ". (a) Solution: We have cdf of ,\n\n() =  e- = 1 - e-.\n0\nNow for   0, we have (b) Solution:\n () =  (  ) =  (2  ) =  (  ) = 1 - e-.\nDifferentiating  () with respect to , we have\n () = 2 - 12 e-.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_probability_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

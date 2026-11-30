@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-46",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 46. Exponential Distribution Suppose that buses arrive are scheduled to arrive at a bus stop at noon but are always  minutes late, where  is an exponential random variable with probability density function () = e-. Suppose that you arrive at the bus stop precisely at noon. (a) Compute the probability that you have to wait for more than five minutes for the bus to arrive. (b) Suppose that you have already waiting for 10 minutes. Compute the probability that you have to wait an additional five minutes or more.",
+  "answer": "Solution: We compute\n5\n (  5) = 1 -  ( < 5) = 1 -  e- = 1 - (1 - e-5) = e-5.\n0\n\n(b) Suppose that you have already waiting for 10 minutes. Compute the probability that you have to wait an additional five minutes or more.\nSolution: We want  (  15|  10). First observe that  (  15,   10) =  (  15). From similar computations in (a), we know\n\n (  15) = e-15\n\n (  10) = e-10.\n\nFrom the definition of conditional probability,\n\n (  15|  10) =  (  15,   10) =  (  15) = e-5\n\n (  10)\n\n (  10)\n\nNote: This is an illustration of the memorylessness property of the exponential distribution.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

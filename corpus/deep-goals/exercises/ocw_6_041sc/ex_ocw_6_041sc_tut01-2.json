@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:tut01-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut01",
+ "doc_type": "exercise",
+ "prompt": "An electrical system consists of identical components that are operational with probability p independently of other components. The components are connected in three subsystems, as shown in the figure. The system is operational if there is a path that starts at point A, ends at point B, and consists of operational components. This is the same as requiring that all three subsystems are operational. What are the probabilities that the three subsystems, as well as the entire system, are operational? Figure 1: A system of identical components that consists of the three subsystems 1, 2, and",
+ "answer": "This problem is similar in nature to Example 1.24, page 40. In order to compute the success probability of individual sub-systems, we make use of the following two properties, derived in that example: • If a serial sub-system contains m components with success probabilities p1, p2...pm, then the probability of success of the entire sub-system is given by P(whole system succeeds) = p1p2p3...pm • If a parallel sub-system contains m components with success probabilities p1, p2...pm, then the probability of success of the entire sub-system is given by P(whole system succeeds) = 1 − (1 − p1)(1 − p2)(1 − p3)...(1 − pm) Let P(X → Y ) denote the probability of a successful connection between node X and Y. Then, P(A → B) = P(A → C)P(C → E)P(E → B) (since they are in series) P(A → C) = p P(C → E) = 1 − (1 − p) (1 − P(C → D)P(D → E)) P(E → B) = 1 − (1 − p)2 The probabilities P(C → D), P(D → E) can be similarly computed as P(C → D) = 1 − (1 − p)3 P(D → E) = p The probability of success of the entire system can be obtained by substituting the subsystem success probabilities: P(A → B) = p (1 − (1 − p)(1 − (1 − (1 − p)3)p) (1 − (1 − p)2).",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/508762d3eeef4cf1dd59c566404e675a_MIT6_041SCF13_tut01_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

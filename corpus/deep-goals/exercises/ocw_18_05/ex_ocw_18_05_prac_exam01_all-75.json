@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-75",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 75. R simulation Consider 1, 2, ...all independent and with distribution N(0, 1). Let  be the average of 1, .... (a) Give [] and  exactly. (b) Use a R simulation to estimate [] and Var() for  = 1, 9, 100. (You should use the rnorm function to simulate 1000 samples of each .)",
+  "answer": "Solution: [] = 0  [] = 0.\n\n1 + ... +  1\n\n1\n\nVar() = 1  Var (\n\n) =   =  .\n\n(b) Use a R simulation to estimate [] and Var() for  = 1, 9, 100. (You should use the rnorm function to simulate 1000 samples of each .)\n\nSolution: Here's my R code:\n\nx = rnorm(100*1000,0,1) data = matrix(x, nrow=100, ncol=1000) data1 = data[1,] m1 = mean(data1) v1 = var(data1) data9 = colMeans(data[1:9,]) m9 = mean(data9) v9 = var(data9) data100 = colMeans(data) m100 = mean(data100) v100 = var(data100) #display the results print(m1) print(v1) print(m9) print(v9) print(m100) print(v100)\n\nNote if  = [1, 2, ... , ] then var(x) actually computes    - 1 instead of    . There is a good reason for this which we will learn in the statistics part of the class. For now, it's enough to note that if  = 1000 the using  or  - 1 won't make much difference.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

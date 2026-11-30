@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:rec11-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec11",
+ "doc_type": "exercise",
+ "prompt": "Let Q be a continuous random variable with PDF � 6q(1 − q), if 0 ≤ q ≤ 1, otherwise. This Q represents the probability of success of a Bernoulli random variable X, i.e., P(X = 1 | Q = q) = q. Find fQ|X(q|x) for x ∈ {0, 1} and all q.",
+ "answer": "We need to apply the version of Bayes rule for a continuous random variable conditioned on a discrete random variable: fQ|X(q | x) = fQ(q)pX|Q(x | q) = � 1 fQ(q)pX|Q(x | q) . 0 fQ(q)pX|Q(x | q) dq For x = 0 and q ∈ [0, 1], fQ|X(q | 0) = � 1 fQ(q)pX|Q(0 | q) 6q(1 − q) · (1 − q) = �1 0 fQ(q)pX|Q(0 | q) dq 0 6q(1 − q)(1 − q) dq = 6q(1 − q) · (1 − q) = 12q(1 − q)2. 1/2 For x = 1 and q ∈ [0, 1], fQ|X(q | 1) = � 1 fQ(q)pX|Q(1 | q) 6q(1 − q) · q = �1 0 fQ(q)pX|Q(1 | q) dq 0 6q(1 − q)q dq = 6q(1 − q) · q = 12q2(1 − q). 1/2 The distributions fQ(q), fQ|X(q | 0), and fQ|X(q | 1) are all in the family of beta distributions, which arise again in Chapter 8.",
+ "tests": [],
+ "solution_ref": "recitations/solutions/c19ea2535196645d8b5c8c3c20884700_MIT6_041SCF13_rec11_sol.pdf",
+ "skills": [
+  "probability",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

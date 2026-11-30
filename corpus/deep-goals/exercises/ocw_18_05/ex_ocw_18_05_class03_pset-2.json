@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class03_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class03_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Independence Roll two dice and consider the following events\n�  = `first die is 3' �  = `sum is 6' �  = `sum is 7'\n\n is independent of (a)  and  (b)  alone\n\n(c)  alone\n\n(d) Neither  or .",
+  "answer": ". Solution: (c). (Explanation below)  () = 1/6,  (|) = 1/5. Not equal, so not independent.  () = 1/6,  (|) = 1/6. Equal, so independent.\n\nNotice that knowing , removes 6 as a possibility for the first die and makes  more probable. So, knowing  occurred changes the probability of . But, knowing  does not change the probabilities for the possible values of the first roll; they are still 1/6 for each value. In particular, knowing  occured does not change the probability of . We could also have done this problem by showing\n (|)   () or  (  )   () ().",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class03_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

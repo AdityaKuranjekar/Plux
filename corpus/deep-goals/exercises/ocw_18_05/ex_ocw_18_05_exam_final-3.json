@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:exam_final-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. (25: 5,5,5,5,5) Suppose random variables  and  have units of dollars and:\n[] = 5, Var() = 62, and [ ] = 10,\n\nVar( ) = 72.\n\nDefine  =  +  . (a) Find [ ]. What are the units of [ ]? (b) Assume  and  are independent. Find Var( ). (c) Assume Cov(,  ) = 21. Find Var( ). (Note: this assumption differs from that in part (b), so Var( ) can also be different.) (d) Assume Cov(,  ) = 21. Compute Cor(,  ). What are the units of Cor(,  )? (e) Define  = ( - []) = ( - 5)/6. Find [] and Var().\nVar()",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

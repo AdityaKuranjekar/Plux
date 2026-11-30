@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec21-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec21",
+ "doc_type": "exercise",
+ "prompt": "Problem 10 in the textbook (page 290) A factory produces Xn gadgets on day n, where the Xn are independent and identically distributed random variables, with mean 5 and variance 9. (a) Find an approximation to the probability that the total number of gadgets produced in 100 days is less than 440. (b) Find (approximately) the largest value of n such that P (X1 + · · · + Xn ≥ 200 + 5n) ≤ 0.05. (c) Let N be the first day on which the total number of gadgets produced exceeds 1000. Calculate an approximation to the probability that N ≥ 220.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/6c1087e5cbd6ec403e5949fc9d1dcbe2_MIT6_041SCF13_rec21_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "variance",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

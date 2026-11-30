@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01b-10",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01b",
+  "doc_type": "exercise",
+  "prompt": "Problem 10. Let  and  be two random variables and let , , , and  be real numbers. (a) Show that Cov( + ,  + ) = Cov(,  ). (b) Show that Cov(,  ) = Cov(,  ). (c) Show that Cov( + ,  + ) = Cov(,  ).",
+  "answer": "(,  ). Solution: (a) First note by linearity of expectation we have [ + ] = [] + , thus  +  - [ + ] =  - []. Likewise  +  - [ + ] =  - [ ]. Now using the definition of covariance we get\nCov( + ,  + ) = [( +  - [ + ])  ( +  - [ + ])] = [( - [])  ( - [ ])] = Cov(,  ).\n\n(b) This is very similar to part (a). We know [] = [], so -[] = (-[]). Likewise  -[ ] = ( -[ ]). Once again using the definition of covariance we get\nCov(,  ) = [( - [])( - [ ])] = [( - [])( - [ ])] (Now we use linearity of expectation to pull out the factor of ) = [( - []( - [ ]))] = Cov(,  )\n\n\fExam 1 Practice II, Spring 2022\n\n6\n\n(c) This is more of the same. We give the argument with far fewer algebraic details\nCov( + ,  + ) = Cov(,  ) (by part (a)) = Cov(,  ) (by part (b))",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01b_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

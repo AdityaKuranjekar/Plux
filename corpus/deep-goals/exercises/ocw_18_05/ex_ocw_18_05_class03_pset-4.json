@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class03_pset-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class03_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. Dice Game\n1. The Randomizer holds the 6-sided die in one fist and the 8-sided die in the other. 2. The Roller selects one of the Randomizer's fists and covertly takes the die. 3. The Roller rolls the die in secret and reports the result to the table. Given the reported number, what is the probability that the 6-sided die was chosen? (Find the probability for each possible reported number.)\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: If the number rolled is 1-6 then  (six-sided) = 4/7.\n\nIf the number rolled is 7 or 8 then  (six-sided) = 0. This is a Bayes' formula problem. For concreteness let's suppose the roll was a 4. What we want to compute is  (6-sided|roll 4). But, what is easy to compute is  (roll 4|6-sided). Bayes' formula says\n (6-sided|roll 4) =  (roll 4|6-sided) (6-sided)  (4)\n= (1/6)(1/2) = 4/7. (1/6)(1/2) + (1/8)(1/2)\nThe denominator is computed using the law of total probability:\n (4) =  (4|6-sided) (6-sided) +  (4|8-sided) (8-sided) = 1  1 + 1  1 . 62 82\nNote that any roll of 1,2,...6 would give the same result. A roll of 7 (or 8) would give clearly give probability 0. This is seen in Bayes' formula because the term  (roll 7|6-sided) = 0.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class03_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

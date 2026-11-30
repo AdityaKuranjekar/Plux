@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02_post-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02_post",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Basketball Suppose that against a certain opponent the number of points the MIT basketball team scores is normally distributed with unknown mean  and unknown variance, 2. Suppose that over the course of the last 10 games between the two teams MIT scored the following points:\n59, 62, 59, 74, 70, 61, 62, 66, 62, 75 (a) Compute a 95% -confidence interval for . Does 95% confidence mean that the probability  is in the interval you just found is 95%? (b) Now suppose that you learn that 2 = 25. Compute a 95% -confidence interval for . How does this compare to the interval in (a)? (c) Let  be the number of points scored in a game. Suppose that your friend is a confirmed Bayesian with a priori belief    (60, 16) and that    (, 25). He computes a 95% probability interval for , given the data in part (a). How does this interval compare to the intervals in (a) and (b)? (d) Which of the three intervals constructed above do you prefer? Why?",
+  "answer": "Solution: We compute the data mean and variance  = 65, 2 = 35.778. The number of\ndegrees of freedom is 9. We look up the critical value 9,0.025 = 2.262 in the -table The 95% confidence interval is\n\n9,0.025\n\n9,0.025\n\n[ -  ,  +  ] = [65 - 2.262 3.5778, 65 + 2.262 3.5778] = [60.721, 69.279]\n\nOn the exam you will be expected to be able to use the -table. We won't ask you to compute by hand the mean and variance of 10 numbers.\n95% confidence means that in 95% of experiments the random interval will contain the true . It is not the probability that  is in the given interval. That depends on the prior distribution for , which we don't know.\n(b) Now suppose that you learn that 2 = 25. Compute a 95% -confidence interval for . How does this compare to the interval in (a)?\nSolution: We can look in the -table or simply remember that 0.025 = 1.96. The 95% confidence interval is\n\n0.025\n\n0.025\n\n1.96  5\n\n1.96  5\n\n[ -  ,  +  ] = [65 -  , 65 +  ] = [61.901, 68.099]\n\n10\n\n10\n\nThis is a narrower interval than in part (a). There are two reasons for this, first the true variance 25 is smaller than the sample variance 35.8 and second, the normal distribution has narrower tails than the  distribution.\n(c) Let  be the number of points scored in a game. Suppose that your friend is a confirmed Bayesian with a priori belief    (60, 16) and that    (, 25). He computes a 95% probability interval for , given the data in part (a). How does this interval compare to the intervals in (a) and (b)?\n\n1\n\n\fPost Exam 2 Practice, Spring 2022\n\n2\n\nSolution: We use the normal-normal update formulas to find the posterior pdf for .\n\n= 1 , 16\n\n = 10 , 25\n\npost = 60 + 65  +  = 64.3,\n\n2\n\n1\n\npost =\n\n= 2.16.\n\n+\n\nThe posterior pdf is (|data) = N(64.3, 2.16). The posterior 95% probability interval for\n\nis\n\n[64.3 - 0.025 2.16, 64.3 + 0.025 2.16] = [61.442, 67.206]\n\n(d) Which of the three intervals constructed above do you prefer? Why?\nSolution: There's no one correct answer; each method has its own advantages and disadvantages. In this problem they all give similar answers.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02_post_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

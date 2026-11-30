@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01a-16",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01a",
+  "doc_type": "exercise",
+  "prompt": "Problem 16. Compute the expectation and variance of a Bernoulli() random variable.",
+  "answer": ". Solution: Make a table:\n\n\fExam 1 Practice I, Spring 2022\n\n8\n\n:\n\n0 1\n\nprob: (1-p) p\n\n2\n\n0 1.\n\nFrom the table, [] = 0  (1 - ) + 1   = . Since  and 2 have the same table [2] = [] = . Therefore, Var() =  - 2 = (1 - ).",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01a_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

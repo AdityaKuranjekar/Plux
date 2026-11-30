@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:quiz01-revi-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:quiz01-revi",
+ "doc_type": "exercise",
+ "prompt": "Additivity: If A and B are disjoint events, then P(A ∪ B) = P(A) + P(B) If A1, A2, . . . , is a sequence of disjoint events, P(A1 ∪ A2 ∪ · · · ) = P(A1) + P(A2) + · · ·",
+ "answer": null,
+ "tests": [],
+ "solution_ref": null,
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

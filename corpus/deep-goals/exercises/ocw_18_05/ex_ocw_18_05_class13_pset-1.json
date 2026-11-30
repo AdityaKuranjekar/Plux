@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class13_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class13_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Total probability (a) A coin has unknown probability of heads  with prior pdf, for the value of , () = 32. Find the probability of throwing tails on the first toss. (b) Describe an experiment with success and failure that this models. Include the reason for the prior in your description.",
+  "answer": ".\nSolution: (a) Take  = 1 for heads and  = 0 for tails. The likelihood ( = 0|) = 1 - .\nThe law of total probability says\n\n1\n\n1\n\n( = 0) =  ( = 0|)()  =  (1 - ) 32  = 1/4.\n\n0\n\n0\n\n(b) There are many possible examples. Here's one:\nA medical treatment has unknown probability  of success. A priori we think it's a good treatment so we use a prior of () = 32 which is biased towards success. If the first use is succesful, then after updating we would believe a little more strongly in the treatment.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class13_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

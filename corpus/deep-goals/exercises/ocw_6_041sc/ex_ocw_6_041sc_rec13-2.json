@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec13-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec13",
+ "doc_type": "exercise",
+ "prompt": "Example 4.17, page 223 in text. We start with a stick of length l. We break it at a point which is chosen randomly and uniformly over its length, and keep the piece that contains the left end of the stick. We then repeat the same process on the piece that we were left with. (a) What is the expected value of the length of the piece that we are left with after breaking twice? (b) What is the variance of the length of the piece that we are left with after breaking twice?",
+ "answer": "Let Y be the length of the piece after we break for the first time. Let X be the length after we break for the second time. (a) The law of iterated expectations states: E[X] = E[E[X|Y ]] We have E[X|Y ] = and E[Y ] = So then: E[X] = E[E[X|Y ]] = E[Y /2] = 1 E[Y ] = 1 l = l (b) We use the Law of Total Variance to find var(X): var(X) = E[var(X | Y )] + var(E[X | Y ]). Recall that the variance of a uniform random variable distributed over [a, b] is (b − a)2/12. Since Y is uniformly distributed over [0, l], we have var(Y ) = l2 , 12 var(X | Y ) = Y 2 . 12 We know that E[X | Y ] = Y /2, and so Also, var(E[X | Y ]) = var(Y /2) = 1 var(Y ) = l2 . � E[var(X | Y )] = E Y 2 � 12 fY (y)dy = 1 · 1 y2 � l dy 12 l 0 Combining these results, we obtain var(X) = E[var(X | Y )] + var(E[X | Y ]) = l2 + l2 = 7l2 . 36 48 144",
+ "tests": [],
+ "solution_ref": "recitations/solutions/8ba4d6a5a579d6bf815d9db3b830f1c3_MIT6_041SCF13_rec13_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "variance",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

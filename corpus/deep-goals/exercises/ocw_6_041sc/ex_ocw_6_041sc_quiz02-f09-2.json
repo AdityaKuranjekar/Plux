@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:quiz02-f09-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:quiz02-f09",
+ "doc_type": "exercise",
+ "prompt": "(42 points) The random variable X is exponential with parameter 1. Given the value x of X, the random variable Y is exponential with parameter equal to x (and mean 1/x). Note: Some useful integrals, for λ > 0: ∞ xe−λx dx = 1 , 2 −λx ∞ 2 x e dx = 3 . (a) (7 points) Find the joint PDF of X and Y . (b) (7 points) Find the marginal PDF of Y . (c) (7 points) Find the conditional PDF of X, given that Y = 2. (d) (7 points) Find the conditional expectation of X, given that Y = 2. (e) (7 points) Find the conditional PDF of Y , given that X = 2 and Y ≥ 3. (f) (7 points) Find the PDF of e2X .",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "exams/solutions/b2ab1cbf41967f99d9b715b4d3b47054_MIT6_041SCF13_qu02_f09_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "expectation",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

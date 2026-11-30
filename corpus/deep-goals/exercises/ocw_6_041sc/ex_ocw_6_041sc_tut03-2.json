@@ -1,0 +1,20 @@
+{
+ "id": "ex:ocw_6_041sc:tut03-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut03",
+ "doc_type": "exercise",
+ "prompt": "Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": null,
+ "skills": [
+  "probability"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

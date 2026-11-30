@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class05b_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class05b_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. I've noticed that taxis drive past 77 Mass. Ave. on the average of once every 10 minutes.\nSuppose time spent waiting for a taxi is modeled by an exponential random variable\n\n  Exponential(1/10);\n\n () = 1 e-/10 10\n\n(a) Sketch the pdf of this distribution (b) Shade the region which represents the probability of waiting between 3 and 7 minutes (c) Compute the probability of waiting between between 3 and 7 minutes for a taxi (d) Compute and sketch the cdf.",
+  "answer": ". Solution: Sketches for (a), (b), (d)\n\n (3 <  < 7) 0.1\n() = e-\n\n () = 1 - e- 1\n\n 2 4 6 8 10 12 14 16\n\n 2 4 6 8 10 12 14 16\n\n(c)\n\n(3 <  < 7) = 7 1 e-/10  = -e-/107 = e-3/10 - e-7/10  0.244\n\n3 10\n\n3",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class05b_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

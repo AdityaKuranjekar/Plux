@@ -1,0 +1,20 @@
+{
+ "id": "ex:ocw_6_041sc:final-s09-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:final-s09",
+ "doc_type": "exercise",
+ "prompt": "Under hypothesis H1, θ =",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "exams/solutions/1b04056aa8ce6d7617ca0dafe875511e_MIT6_041SCF13_finl_s09_sol.pdf",
+ "skills": [
+  "probability"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

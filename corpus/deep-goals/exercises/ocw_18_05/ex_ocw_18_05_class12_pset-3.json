@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class12_pset-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class12_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. CSI Blood Types We need to weigh the evidence at a crime scene:\n� Crime scene: the two perpetrators left blood: one of type O and one of type AB\n� In population 60% are type O and 1% are type AB\n(a) Suspect Oliver is tested and has type O blood. Compute the Bayes factor and posterior odds that Oliver was one of the perpetrators. Is the data evidence for or against the hypothesis that Oliver is guilty? (b) Same question for suspect Alberto who has type AB blood. Hopefully helpful hints: For the question about Oliver we have Hypotheses:\n = `Oliver and another unknown person were at the scene'  = `two unknown people were at the scene' Data:  = `type `O' and `AB' blood were found; Oliver is type O' Prior odds: These are unknown. We can just say (). *From `Information Theory, Inference, and Learning Algorithms' by David J. C. Mackay.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "(a) Solution: (Oliver)\n\nThe trickiest part of this is seeing that  (|)  2  0.6  0.01. We will show this below.\n\nSo,\n\n (|)\n\n0.01\n\nBayes factor =\n\n=\n\n= 0.83.\n\n (| ) 2  0.6  0.01\n\nTherefore the posterior odds = 0.83 � prior odds. That is,\n\n(|) = 0.83  ().\n\nSince the odds of his presence decreased this is (weak) evidence of his innocence.\nComputing  (|): Let's use the following notation:  = number of people in the population of type O.  = number of people in the population of type AB.  = total population.\n\nSo / = 0.6 and / = 0.01.\n\nThe number of ways to choose two people from the population is () = ( - 1) . The\n\n2\n\n2\n\nnumber of ways to choose one person of type O who is not Oliver and one of type AB is\n\n( - 1)  . So\n\n (|) = ( - 1) = 2   - 1    2  0.6  0.01.\n\n( - 1)/2\n\n -1\n\nHere we have assumed that  and  are large enough that subtracting 1 has a negligible\n\neffect, i.e.\n\n - 1  0 = 0.6 and    = 0.01.\n\n-1\n\n(b) For Alberto, the hypotheses are\n = `Alberto and another unknown person were at the scene'  = `two unknown people were at the scene'\n\n (|)\n\n0.6\n\nBayes factor =\n\n=\n\n= 50.\n\n (| ) 2  0.6  0.01\n\nTherefore the posterior odds = 50 � prior odds. That is,\n\n(|) = 50  ().\n\nSince the odds of his presence increased this is (strong) evidence of his presence at the scene.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class12_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

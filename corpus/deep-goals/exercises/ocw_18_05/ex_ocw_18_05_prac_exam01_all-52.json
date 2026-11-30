@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-52",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 52. Let   U(, ). Compute [] and Var().",
+  "answer": "().\n\nSolution: Method 1  (, ) has density () = 1 on [, ]. So,\n -\n\n 1  2  2 - 2\n\n[] =  ()  =\n\n   =\n\n =\n\n=\n\n-\n\n2( - )  2( - )\n\n[2] =  2()  =  1  2  =\n\n3  3 - 3\n\n =\n\n.\n\n-\n\n3( - )  3( - )\n\n + . 2\n\nFinding Var() now requires a little algebra,\n\nVar() = [2] - []2 = 3 - 3 - ( + )2\n\n3( - )\n\n4\n\n= 4(3 - 3) - 3( - )( + )2 = 3 - 32 + 32 - 3 = ( - )3 =\n\n12( - )\n\n12( - )\n\n12( - )\n\n( - )2 . 12\n\nMethod 2 There is an easier way to find [] and Var().\nLet   U(, ). Then the calculations above show [ ] = 1/2 and ([ 2] = 1/3  Var( ) = 1/3 - 1/4 = 1/12.\nNow, we know  = ( - ) + , so [] = ( - )[ ] +  = ( - )/2 +  = ( + )/2 and Var() = ( - )2Var( ) = ( - )2/12.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class19_pset-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class19_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. Chi-square for independence (From Rice, Mathematical Statistics and Data Analysis, 2nd ed. p.489)\n\nConsider the following contingency table of counts\n\nEducation College No college Total\n\nMarried once 550 681 1231\n\nMarried multiple times 61 144 205\n\nTotal 611 825 1436\n\nUse a chi-square test with significance level 0.01 to test the hypothesis that the number of marriages and education level are independent.\n\nQuestion not used in class: z-test We have 16 independent sample values 1, ... , 16 drawn from a Normal(, 82) distribution.\n\nSuppose the sample mean  = 4. Run a -test on this data for the null hypothesis  = 2 vs the alternative   2. Choose a significance of  = 0.04.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: The null hypothesis is that the cell probabilities are the product of the marginal probabilities. Assuming the null hypothesis we estimate the marginal probabilities in orange and multiply them to get the cell probabilities in blue.\n\nEducation College No college Total\n\nMarried once 0.365 0.492\n1231/1436\n\nMarried multiple times 0.061 0.082\n205/1436\n\nTotal 611/1436 825/1436\n1\n\nWe then get expected counts by multiplying the cell probabilities by the total number of women surveyed (1436). The table shows the observed, expected counts:\n\nEducation College No college\n\nMarried once 550, 523.8 681, 707.2\n\nMarried multiple times 61, 87.2\n144, 117.8\n\nWe then have\n\n = 16.55 and 2 = 16.01\n\nThe number of degrees of freedom is (2 - 1)(2 - 1) = 1. (We can count this: we needed the marginal counts to compute the expected counts. Now setting any one of the cell counts determines all the rest because they need to be consistent with the marginal counts from the data.) So, we get\n = 1-pchisq(16.55,1) = 0.000047\nTherefore we reject the null hypothesis in favor of the alternate hypothesis that number of marriages and education level are not independent\n\nQuestion not used in class: z-test We have 16 independent sample values 1, ... , 16 drawn from a Normal(, 82) distribution. Suppose the sample mean  = 4. Run a -test on this data for the null hypothesis  = 2 vs the alternative   2. Choose a significance of  = 0.04.\n - 2 Solution: The -statistic is  =  = 1.\n8/ 16\nThis is a two-sided test and  > 0, so  = 2 ( > 1)  0.32.\nSince  > , the data does not support rejecting 0.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class19_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

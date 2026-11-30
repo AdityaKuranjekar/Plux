@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec13-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec13",
+ "doc_type": "exercise",
+ "prompt": "Widgets are stored in boxes, and then all boxes are assembled in a crate. Let X be the number of widgets in any particular box, and N be the number of boxes in a crate. Assume that X and N are independent integer-valued random variables, with expected value equal to 10, and variance equal to 16. Evaluate the expected value and variance of T , where T is the total number of widgets in a crate. Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/8ba4d6a5a579d6bf815d9db3b830f1c3_MIT6_041SCF13_rec13_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "variance",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

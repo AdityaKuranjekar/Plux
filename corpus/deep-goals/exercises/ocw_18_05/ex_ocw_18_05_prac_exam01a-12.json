@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01a-12",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01a",
+  "doc_type": "exercise",
+  "prompt": "Problem 12. (Table of normal probabilities) Use the table of standard normal probabilities to compute the following. ( is the standard normal.)\n(a) (i)  (  1.5) (ii)  (-1.5 <  < 1.5)  ( > -0.75).\n(b) Suppose   N(2, (0.5)2). Find (i)  (  2) (ii)  (1 <   1.75).",
+  "answer": "). Solution: (a) (i) 0.9332 (ii) 0.9332 - 0.0668 = 0.8664 (iii) By symmetry =  ( < 0.75) = 0.7734. (Or we could have used 1 -  ( > -0.75.)) (b) (i) Since 2 is the mean of the normal distribution,  (  2) = 0.5. (ii) Standardizing,\n\n (1 <   1.75) =  ( 1 - 2 <   1.75 - 2 ) =  (-2 <  < -0.5) = 0.3085-0.0228 = 0.2857 .\n\n0.5\n\n0.5",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01a_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

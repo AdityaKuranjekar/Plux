@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn09-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn09",
+ "doc_type": "exercise",
+ "prompt": "Demonstrate that the Chebyshev inequality is tight, that is, for every μ, σ > 0, and c ≥ σ, construct a random variable X with mean μ and standard deviation σ such that σ2 P(|X − μ| ≥ c) = 2 Hint: You should be able to do this with a discrete random variable that takes on only 3 distinct values with nonzero probability.",
+ "answer": "Consider a random variable X with PMF   p, pX (x) = p,  1 − 2p, if x = μ − c; if x = μ + c; if x = μ. The mean of X is μ, and the variance of X is 2pc2. To make the variance equal σ2, set p = σ2 2c2 . For this random variable, we have σ2 P(|X − μ| ≥ c) = 2p = 2 , c and therefore the Chebyshev inequality is tight.",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/5e8536ab2b8d04f4b6a94d4361a19ed0_MIT6_041SCF13_assn09_sol.pdf",
+ "skills": [
+  "probability",
+  "limit-theorems",
+  "expectation",
+  "discrete-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

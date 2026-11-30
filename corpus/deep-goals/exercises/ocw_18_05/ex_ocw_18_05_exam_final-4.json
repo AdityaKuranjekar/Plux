@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:exam_final-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. (20: 10,5,5) You roll two fair (6-sided) dice. If the sum of the dice is greater than 9, you win $100. If the sum is 9 or less you get to roll again. On the second roll, if your sum of dice is greater than 9, you win $50, otherwise you win nothing. Let  be the random variable of how much money you win by playing this game.\n(a) Construct a probability model for , i.e. make a probability table.\n(b) What is the expected amount you will win playing the game?\n(c) What would you be willing to pay to play this game? (Justify your answer).",
+  "answer": "Solution:\n\nsum of dice 2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n9\n\n10 11 12\n\nprobability 1/36 2/36 3/36 4/36 5/36 6/36 5/36 4/36 3/36 2/36 1/36\n\nSo the probability of rolling less than or equal to 9 is 30/36 = 5/6, and the probability of 10 or more is 6/36 = 1/6. The probabilities for various outcomes of the game can be computed from the following tree.\n\n1/6\n\n5/6\n\nwin $100 replay\n\n1/6\n\n5/6\n\nwin $50\n\n0\n\nThe table of probabilities and outcomes is outcome $100 $50 0 prob. 1/6 5/36 25/36\n(b) What is the expected amount you will win playing the game? Solution: This can be read from the last table in (a) : it's\n\nExpected payoff = (25/36)  $0 + (5/36)  $50 + (1/6)  $100 = $850/36 = $23 11  $23.61 18\n\n(c) What would you be willing to pay to play this game? (Justify your answer).\nSolution: If you pay less than $23.61 , you'll make money in the long run. But you need a big stake to be able to be sure you can keep playing long enough if to win: since you get nothing two-thirds of the time, you have a one in ten chance of winning nothing in ten games, for instance; so you clearly need to have a stake (much) more than ten times the price to be even 90% sure of winning.\nSo I don't think I'd pay much more than $10 a game .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

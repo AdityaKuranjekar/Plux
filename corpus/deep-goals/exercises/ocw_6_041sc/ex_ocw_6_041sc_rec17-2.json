@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec17-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec17",
+ "doc_type": "exercise",
+ "prompt": "Shem, a local policeman, drives from intersection to intersection in times that are independent and all exponentially distributed with parameter λ. At each intersection he observes (and reports) a car accident with probability p. (This activity does not slow his driving at all.) Independently of all else, Shem receives extremely brief radio calls in a Poisson manner with an average rate of μ calls per hour. (a) Determine the PMF for N , the number of intersections Shem visits up to and including the one where he reports his first accident. (b) Determine the PDF for Q, the length of time Shem drives between reporting accidents. (c) What is the PMF for M , the number of accidents which Shem reports in two hours? (d) What is the PMF for K, the number of accidents Shem reports between his receipt of two successive radio calls? (e) We observe Shem at a random instant long after his shift has begun. Let W be the total time from Shem’s last radio call until his next radio call. What is the PDF of W ?",
+ "answer": "(a) Since we are looking for the number of “trials” up to and including the first “success,” N is a geometric random variable with parameter p. pN (n) = (1 − p)n−1p, n ≥ 1. (b) The length of time spent driving to each intersection is exponentially distributed with parameter λ. Since the probability of Shem observing an accident at a given intersection is p, the distribution of the length of time in between accident reports is exponential but with parameter pλ (think of Poisson splitting). Thus, fQ(q) = (pλ)e−qpλ, q ≥ 0. (c) Since the interarrival time of accidents is exponentially distributed with parameter pλ, the number of arrivals in a given amount of time τ is a Poisson random variable with parameter pλτ . Thus, P(m arrivals in 2 hours) = pM (m) = m! , (d) We can view the radio calls to Shem and the accident reports as independent Poisson processes with arrival rates μ and pλ, respectively. When the two independent Poisson processes are joined, the resultant is a Poisson process with arrival rate μ+pλ. Furthermore, the probability of an arrival from the radio calls is μ+pλ μ . Since we are interested in the number of reported accidents between two radio calls, we can view this is a shifted Geometric random variable with parameter μ+pλ μ . Thus, pK (k) = ( μ+pλ pλ )k( μ+pλ μ ), k ≥ 0. (e) If we begin to observe Shem’s radio calls at some random instant in time, due to the memoryless property of Poisson interarrivals, the distribution until he recieves the next call will still be exponential with parameter μ. Also, the time from the previous call until the point at which we begin to observe Shem is also an exponential distribution with parameter μ. Thus, W = X1 + X2, where X1 and X2 have exponential distributions, i.e. W is a second order Erlang PDF. fW (w) = (μ)2we−wμ",
+ "tests": [],
+ "solution_ref": "recitations/solutions/c27265321c689f77d3b140fc128cc423_MIT6_041SCF13_rec17_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

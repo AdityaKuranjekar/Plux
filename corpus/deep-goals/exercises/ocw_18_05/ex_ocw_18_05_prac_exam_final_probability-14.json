@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final_probability-14",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final_probability",
+  "doc_type": "exercise",
+  "prompt": "Problem 14. Directly from the definitions of expected value and variance, compute [] and Var() when  has probability mass function given by the following table:\n\nX -2 -1\n\n0\n\n1\n\n2\n\npmf 1/15 2/15 3/15 4/15 5/15",
+  "answer": "5\n\n\fSolution: We compute\n\n[] = -2  1 + -1  2 + 0  3 + 1  4 + 2  5 = 2 .\n\n15\n\n15\n\n15\n\n15\n\n15 3\n\nThus\n\nVar() = [( - 2 )2] 3\n\n= (-2 - 2 2 )  1 + (-1 - 2 2 )  2 + (0 - 2 2 )  3 + (1 - 2 2 )  4 + (2 - 2 2 )  5\n\n3 15\n\n3 15\n\n3 15\n\n3 15\n\n3 15\n\n= 14 . 9",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_probability_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

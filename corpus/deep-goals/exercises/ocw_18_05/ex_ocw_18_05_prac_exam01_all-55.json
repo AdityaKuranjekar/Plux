@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-55",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 55. Pareto and the 80-20 rule.\n\nPareto was an economist who used the Pareto distribution to model the wealth in a society. For a fixed baseline , the Pareto density with parameter  is\n\n   () = +1\n\nfor   .\n\nAssume  is a random variable that follows such a distribution.\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n10\n\n(a) Compute  ( > ) (you may assume   ).\n(b) Pareto's principle is often paraphrased as the 80-20 rule. That is, 80% of the wealth is owned by 20% of the people. The rule is only exact for a Pareto distribution with  = log(5)/ log(4) = 1.16.\nSuppose  =  = 1. Compute the 0.80 quantile for the Pareto distribution.\nIn general, many phenomena follow the power law described by (). You can look up 'Pareto principle' in Wikipedia to read more about this.\n\n7 Joint Probability, Covariance, Correlation",
+  "answer": "Solution:  ( > ) =  +1 = -   =\n\n .\n\n(b) Pareto's principle is often paraphrased as the 80-20 rule.\n\nis owned by 20% of the people. The rule is only exact for\n\n = log(5)/ log(4) = 1.16.\n\nThat is, 80% of the wealth a Pareto distribution with\n\nSuppose  =  = 1. Compute the 0.80 quantile for the Pareto distribution.\n\nIn general, many phenomena follow the power law described by (). You can look up 'Pareto principle' in Wikipedia to read more about this.\n\nSolution: We want the value 0.8 where  (  0.8) = 0.8.\n\nThis is equivalent to  ( > 0.8) = 0.2. Using part (a) and the given values of  and  we have 1  = 0.2   0.8 0.8 = 5.\n\n7 Joint Probability, Covariance, Correlation",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

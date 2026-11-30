@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class19_pset-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class19_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. Recovery The table shows recovery time in days for three medical treatments.\n(a) Set up and run an F-test testing if the average recovery time is the same for all three treatments. Use significance level 0.05.\n(b) Based on the test, what might you conclude about the treatments?\n\n1 2 3 6 8 13 8 12 9 4 9 11 5 11 8 3 6 7 4 8 12\n\nNote: For  = 0.05, the critical value of 2,15 is 3.68.",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class19_pset_sol.pdf",
+  "skills": [
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:quiz01-revi-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:quiz01-revi",
+ "doc_type": "exercise",
+ "prompt": "Normalization P( ) = 1 Quiz I Review Properties of Probability Laws Given events A, B and C : 1. If A ⊂ B, then P(A) ≤ P(B) 2. P(A ∪ B) = P(A) + P(B) − P(A ∩ B) 3. P(A ∪ B) ≤ P(A) + P(B)",
+ "answer": null,
+ "tests": [],
+ "solution_ref": null,
+ "skills": [
+  "probability",
+  "continuous-random-variables",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

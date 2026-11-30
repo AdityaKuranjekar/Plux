@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:tut07-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut07",
+ "doc_type": "exercise",
+ "prompt": "Problem 6.6, page 328 in text. Sum of a geometric number of independent geometric random variables Let Y = X1 + · · · + XN , where the random variable Xi are geometric with parameter p, and N is geometric with parameter q. Assume that the random variables N, X1, X2, · · · are independent. Show that Y is geometric with parameter pq. Hint: Interpret the various random variables in terms of a split Bernoulli process.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "tutorials/solutions/6cf22e5593f6efab8653211e275cca12_MIT6_041SCF13_tut07_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes",
+  "joint-distributions",
+  "discrete-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class23_pset-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class23_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. Exact binomial confidence interval This was not used in class, but it is a nice problem, so we included it here. Use this table of binomial(8,) probabilities to:\n\n1. find the (two-sided) rejection region with significance level 0.10 for each value of . 2. Given  = 7, find the 90% confidence interval for . 3. Repeat for  = 4.\n\n\\ 0\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n0.1 0.430 0.383 0.149 0.033 0.005 0.000 0.000 0.000 0.000\n\n0.3 0.058 0.198 0.296 0.254 0.136 0.047 0.010 0.001 0.000\n\n0.5 0.004 0.031 0.109 0.219 0.273 0.219 0.109 0.031 0.004\n\n0.7 0.000 0.001 0.010 0.047 0.136 0.254 0.296 0.198 0.058\n\n0.9 0.000 0.000 0.000 0.000 0.005 0.033 0.149 0.383 0.430",
+  "answer": "Solution: For each , the non-rejection region is blue, the rejection region is orange. In each row, the rejection region has probability at most  = 0.10.\n\n\\ 0\n\n1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n7\n\n8\n\n0.1 0.430 0.383 0.149 0.033 0.005 0.000 0.000 0.000 0.000\n\n0.3 0.058 0.198 0.296 0.254 0.136 0.047 0.010 0.001 0.000\n\n0.5 0.004 0.031 0.109 0.219 0.273 0.219 0.109 0.031 0.004\n\n0.7 0.000 0.001 0.010 0.047 0.136 0.254 0.296 0.198 0.058\n\n0.9 0.000 0.000 0.000 0.000 0.005 0.033 0.149 0.383 0.430\n\nFor  = 7 the 90% confidence interval for  is [0.7, 0.9]. These are the values of  we wouldn't reject as null hypotheses. They are the blue entries in the  = 7 column.\n\nFor  = 4 the 90% confidence interval for  is [0.3, 0.7].",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class23_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

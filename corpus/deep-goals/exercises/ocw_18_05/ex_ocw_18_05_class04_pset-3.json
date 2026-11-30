@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class04_pset-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class04_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. Musical chairs or linearity of expectation Suppose that there are  people at your table and everyone got up, ran around the room, and sat back down randomly (i.e., all seating arrangements are equally likely). What is the expected value of the number of people sitting in their original seat?",
+  "answer": "?\nSolution: Number the people from 1 to . Let  be the Bernoulli random variable with value 1 if person  returns to their original seat and value 0 otherwise. Since person  is equally likely to sit back down in any of the  seats, the probability that person  returns to their original seat is 1/. Therefore   (1/) and [] = 1/.\nNow, let  be the number of people sitting in their original seat following the rearrangement. Then\n = 1 + 2 +  + .\nBy linearity of expected values, we have\n\n[] =  [] =  1/ = 1.\n\n=1\n\n=1\n\nExtra discussion of derangements (Not required - for fun only.) � It's neat that the expected value is 1 for any . � If  = 2, then both people either retain their seats or exchange seats. So  ( = 0) = 1/2 and  ( = 2) = 1/2. In this case,  never equals []. � The  are not independent (e.g. for  = 2, 1 = 1 implies 2 = 1). � Expectation behaves linearly even when the variables are dependent.\n\nNeat fact: A permutation of  people in which nobody returns to their original seat is called a derangement. The number of derangements turns out to be the nearest integer to\n\n!/. Since there are ! total permutations, we have:  (everyone in a different seat)  !/ = 1/  0.3679. !\nIt's surprising that the probability is about 37% regardless of , and that it converges to 1/ as  goes to infinity. https://en.wikipedia.org/wiki/Derangement",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class04_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:pset02-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset02",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. (20 pts.) (Trees of cards) There are 8 cards in a hat:\n{1, 1, 1, 1, 2, 2, 2, 2}\nYou draw one card at random. If its rank is 1 you draw one more card; if its rank is two you draw two more cards. Let  be the sum of the ranks on the 2 or 3 cards drawn. Find []. (Note: all the draws are done without replacement.)",
+  "answer": ".)\nSolution: The following tree shows all the possible ways we can draw cards. The first draw is the top row of nodes. The value of the draw is given in the circle. The probability of that draw is given along the edge. Likewise for the second and third draws. At the end of each path we give the value of  resulting from those draws.\n\n4/8\n\n3/7 1 4/7\n\n1\n\n2\n\n = 2\n\n = 3\n\n4/8\n\n4/7 2 3/7\n\n1\n\n2\n\n3/6\n\n3/6\n\n4/6\n\n2/6\n\n1  = 4\n\n2  = 5\n\n1  = 5\n\n2  = 6\n\nThis gives us the probability distribution of :\n\nvalue\n\n2 345 6\n\npmf () 3/14 2/7 1/7 2/7 1/14\n\nSo,\n\n[] = 2  3 + 3  2 + 4  1 + 5  2 + 6  1 = 26  3.7143.\n\n14\n\n7\n\n7\n\n7\n\n14 7",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset02_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

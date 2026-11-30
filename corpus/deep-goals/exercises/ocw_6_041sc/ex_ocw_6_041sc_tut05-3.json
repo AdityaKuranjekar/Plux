@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:tut05-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut05",
+ "doc_type": "exercise",
+ "prompt": "An ambulance travels back and forth, at a constant specific speed v, along a road of length l. We may model the location of the ambulance at any moment in time to be uniformly distributed over the interval (0, l). Also at any moment in time, an accident (not involving the ambulance itself) occurs at a point uniformly distributed on the road; that is, the accident’s distance from one of the fixed ends of the road is also uniformly distributed over the interval (0, l). Assume the location of the accident and the location of the ambulance are independent. Supposing the ambulance is capable of immediate U-turns, compute the CDF and PDF of the ambulance’s travel time T to the location of the accident.",
+ "answer": "We want to compute the CDF of the ambulance’s travel time T , P(T ≤ t) = P(|X − Y | ≤ vt), where X and Y are the locations of the ambulance and accident (uniform over [0, l]). Since X and Y are independent, we know: fX,Y (x, y) = l12 , if 0 ≤ x, y ≤ l . 0 , otherwise P(T ≤ t) = P(|X − Y | ≤ vt) = P(−vt ≤ Y − X ≤ vt) = P(X − vt ≤ Y ≤ X + vt) We can see that P(X − vt ≤ Y ≤ X + vt) corresponds to the integral of the joint density of X and Y over the shaded region in the figure below: y = x+vt f (x,y) = 1/l2 vt vt y = x-vt Therefore, because the joint density is uniform over the entire region, we have: , if t < 0 FT (t) = (1/l2) × (Shaded area) = 2vtl − (vtl2)2 , if 0 ≤ t < lv .  1 , if t ≥ vl By differentiating the CDF, we find the density of T : fT (t) = l2v − l2 2v2t , if 0 ≤ t ≤ vl . , otherwise",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/a7e727b784b3ca79ccfce91bb898a37f_MIT6_041SCF13_tut05_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

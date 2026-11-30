@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class11_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class11_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Dice I have five dice: 4-sided, 6-sided, 8-sided, 12-sided, 20-sided. I pick one at random, roll it and report that the roll was a 13. Goal: Find the probabilities the die is 4, 6, 8, 12 or 20 sided. (a) Identify the hypotheses. (b) Make a likelihood table with columns for the data `rolled a 13', `rolled a 5' and `rolled a 9'. (c) Make a Bayesian update table and compute the posterior probabilities that the chosen die is each of the five dice. (d) Same question if I had reported a 5. (e) Same question if I had reported a 9.\n1",
+  "answer": "Solution: (a) The hypotheses are: 4, the chosen die was 4-sided; 6, the chosen die was 6-sided; Likewise 8, 12, 20.\n\n(b) The likelihoods for a roll of 5, 9 and 13 are\n\nhypothesis\n4 6 8 12 20\n\n (5|) 0 1/6 1/8\n1/12 1/20\n\n (9|) 0 0\n1/8 1/12 1/20\n\n (13|) 0 0 0 0\n1/20\n\n(c)  = `rolled a 13'. So our likelihood column uses the  (13|) from part (b).\n\nhypothesis\n\n4 6 8 12 20 total\n\nprior  ()\n1/5 1/5 1/5 1/5 1/5 1\n\nlikelihood  (|)\n0 0 0 0 1/20\n\nBayes numerator  (|) ()\n0 0 0 0 1/100 1/100\n\nposterior  (|)\n0 0 0 0 1 1\n\nThe only possibility is the 20-sided die.\n\n(d)  = `rolled a 5'. So our likelihood column uses the  (5|) from part (b).\n\nhypothesis\n\n4 6 8 12 20 total\n\nprior  ()\n1/5 1/5 1/5 1/5 1/5 1\n\nlikelihood  (|)\n0 1/6 1/8 1/12 1/20\n\nBayes numerator  (|) ()\n0 1/30 1/40 1/60 1/100 0.085\n\nposterior  (|)\n0 0.392 0.294 0.196 0.118\n1\n\n4 is impossible. The most probable hypothesis is 6.\n\n(e)  = `rolled a 9'. So our likelihood column uses the  (9|) from part (b).\n\nhypothesis\n\n4 6 8 12 20 total\n\nprior  ()\n1/5 1/5 1/5 1/5 1/5 1\n\nlikelihood  (|)\n0 0 0 1/12 1/20\n\nBayes numerator  (|) ()\n0 0 0 1/60 1/100 0.0267\n\nposterior  (|)\n0 0 0 0.625 0.375 1\n\nThe most probable hypothesis is 12.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class11_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

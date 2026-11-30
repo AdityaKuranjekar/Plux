@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:tut09-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut09",
+ "doc_type": "exercise",
+ "prompt": "Problem 7.13, page 385 in textbook. The times between succesive customer arrivals at a facility are independent and identically distributed ranom variables with the following PMF: ⎪⎨ p(k) = 0.3, k = 3 ⎪⎩ 0, otherwise Construct a four-state Markov chain model that describes the arrival process. In this model, one of the states should correspond to the times when an arrival occurs.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "tutorials/solutions/3a4e461240e7fd3b97d8270dd2b1e6b9_MIT6_041SCF13_tut09_sol.pdf",
+ "skills": [
+  "probability",
+  "markov-chains",
+  "arrival-processes",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

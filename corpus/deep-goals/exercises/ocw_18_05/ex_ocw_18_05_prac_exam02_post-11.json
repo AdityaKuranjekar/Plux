@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02_post-11",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02_post",
+  "doc_type": "exercise",
+  "prompt": "Problem 11. You have bivariate data (, ). You have reason to suspect the data is related by  = / +  where  is a random variable with mean 0 and variance 2 (the same for all ). Find the least squares estimate of .",
+  "answer": ".\nSolution: The total squared error is\n\n2 () =  ( -  ) . Taking the derivative and setting it to 0 gives\n\nThis implies\n\n() =  - 2 (   -  ) = 0\n\n  2 1 =     = 2  / .\n\n 1/",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02_post_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

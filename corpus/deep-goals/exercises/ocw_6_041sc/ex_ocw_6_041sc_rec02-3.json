@@ -1,0 +1,20 @@
+{
+ "id": "ex:ocw_6_041sc:rec02-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec02",
+ "doc_type": "exercise",
+ "prompt": "Example 1.13, page 29, and Example 1.17, page 33, in the text. You enter a chess tournament where your probability of winning a game is 0.3 against half of the players (call them type 1), 0.4 against a quarter of the players (call them type 2), and 0.5 against the remaining quarter of the players (call them type 3). You play a game against a randomly chosen opponent. (a) What is the probability of winning? (b) Suppose that you win. What is the probability that you had an opponent of type 1?",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/6ecc63e204eaced7d61dd14c89d36f44_MIT6_041SCF13_rec02_sol.pdf",
+ "skills": [
+  "probability"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

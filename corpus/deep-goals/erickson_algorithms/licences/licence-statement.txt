@@ -1,0 +1,8 @@
+Source: official page of the self-published textbook "Algorithms" (1st edition, June 2019), hosted at https://<institute-host>/teaching/algorithms/ (retrieved 2026-11-30).
+
+Licence statement quoted from the page's "Permissions" section:
+"Anyone is welcome to download, print, use, copy, and/or distribute anything on this page, either electronically or on paper. You do not need to ask my permission ... If you redistribute any of this material, please include a link back to this web page, either directly or through the mnemomic shortcut http://algorithms.wtf. Specifically:
+The textbook Algorithms (in both paper and electronic forms) is licensed under a Creative Commons Attribution 4.0 International license (http://creativecommons.org/licenses/by/4.0/).
+All other lecture notes are licensed under a more restrictive Attribution-NonCommercial-ShareAlike 4.0 International license (http://creativecommons.org/licenses/by-nc-sa/4.0/)."
+
+Solutions statement from the same site: "Please do not ask me for solutions to the exercises." No official solutions are published on the site.

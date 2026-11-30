@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam2_rev_pset-7",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam2_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 7. In the population IQ is normally distributed:   N(100, 152). An IQ test finds a person's `true' IQ + random error   (0, 102). Someone takes the test and scores 120.\nFind the posterior pdf for this person's IQ.",
+  "answer": ".\n\nSolution: Prior,  ()  N(100, 152),   N(, 102).\n\nSo we have, prior = 100,\n\n2\nprior\n\n=\n\n152 ,\n\n2 = 102,\n\n = 1,\n\n =  = 120.\n\nApplying the normal-normal update formulas:  = 1512 ,  = 1012 . This gives\n\n100/152+120/102\n\n2\n\n1\n\npost = 1/152+1/102 = 113.8, post = 1/152+1/102 = 69.2\n\n\f18.05 Exam 2 in-class review solutions\n\nSpring 2022\n\n4",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam2_rev_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

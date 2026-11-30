@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:tut08-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut08",
+ "doc_type": "exercise",
+ "prompt": "Problem 6.24, page 335 in text. Consider a Poisson process with parameter λ, and an independent random variable T , which is exponential with parameter ν. Find the PMF of the number of Poisson arrivals during the time interval [0, T ]. Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "tutorials/solutions/d6e60c6a3cdec1b34e6a8fb7af40b12a_MIT6_041SCF13_tut08_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

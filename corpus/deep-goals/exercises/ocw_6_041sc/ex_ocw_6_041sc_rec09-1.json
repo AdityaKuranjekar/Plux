@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:rec09-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec09",
+ "doc_type": "exercise",
+ "prompt": "Let X be an exponential random variable with parameter λ > 0. Calculate the probability that X belongs to one of the intervals [n, n + 1] with n odd.",
+ "answer": "We first compute the probability that X is in interval [n, n + 1] for an arbitrary nonnegative n. Then, we will add the probabilities for all odd positive integer values of n. We could integrate the PDF of X over the given interval but we will use the CDF here. Using the CDF for the exponential random variable, P(n ≤ X ≤ n + 1) = FX (n + 1) − FX (n) = 1 − e−λ(n+1) − 1 − e−λn = e−λn 1 − e−λ . Since the intervals are disjoint, we can sum this probability for all odd integers n to find the probability of interest: P({X ∈ [n, n + 1] for some odd n}) n odd = 1 − e−λ e−λ = 1 − e− � λ e− � λ 1 1 − e−2λ = 1 − e− � λ e− � λ 1 (1 − e−λ)(1 + e−λ) e−λ = 1 + e−λ .",
+ "tests": [],
+ "solution_ref": "recitations/solutions/ae20ad329744ae8e8f0ff9cc4d8944f0_MIT6_041SCF13_rec09_sol.pdf",
+ "skills": [
+  "probability",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class22_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class22_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Computing confidence intervals The data 4, 1, 2, 3 is drawn from N(, 2) with  unknown. (a) Find a 90%  confidence interval for , given that  = 2. For the remaining parts, suppose  is unknown. (b) Find a 90%  confidence interval for . (c) Find a 90% 2 confidence interval for 2. (d) Find a 90% 2 confidence interval for . (e) Given a normal sample with  = 100,  = 12, and  = 5, find the rule-of-thumb 95% confidence interval for .",
+  "answer": ". Solution:  = 2.5, 2 = 1.667,  = 1.29, / = 1, / = 0.645.\n(a) 0.05  1.645: 90%  confidence interval for  is\n\n[ - 0.05   ,  + 0.05   ]  [0.856, 4.144] = 2.5 � 1.645.\n\n(b) 0.05  2.353 (3 degrees of freedom): 90%  confidence interval for  is\n\n[ - 0.05   ,  + 0.05   ]  [0.981, 4.019] = 2.5 � 1.519\n\n1\n\n(c) 0.05  7.815, 0.95  0.352 (3 degrees of freedom): 90% 2 confidence interval for 2 is\n\n[ ( - 1)2 , ( - 1)2 ]  [0.640, 14.211].\n\n0.05\n\n0.95\n\n(d) Take the square root of the interval in 3. [0.780, 3.770].\n(e) The rule of thumb is written for , but with  = 100 the (99) and standard normal distributions are very close, so we can assume that 0.025  2. Thus the 95% confidence interval is 12 � 2  5/10 = [11, 13].",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class22_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

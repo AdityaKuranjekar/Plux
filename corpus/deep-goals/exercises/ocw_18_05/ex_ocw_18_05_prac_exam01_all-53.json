@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-53",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 53. In  +  independent Bernoulli() trials, let  be the number of successes in the first  trials and  the number of successes in the last  trials. (a) What is the distribution of ? Why? (b) What is the distribution of ? Why? (c) What is the distribution of  + ? Why? (d) Are  and  independent? Why?",
+  "answer": "Solution:   Binomial(, ), since it is the number of successes in  independent Bernoulli trials.\n(b) What is the distribution of ? Why?\nSolution:   Binomial(, ), since it is the number of successes in  independent Bernoulli trials.\n(c) What is the distribution of  + ? Why?\nSolution:  +   Binomial( + , ), since it is the number of successes in  +  independent Bernoulli trials.\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n25\n\n(d) Are  and  independent? Why? Solution: Yes,  and  are independent. We haven't given a formal definition of independent random variables yet. But, we know it means that knowing  gives no information about . This is clear since the first  trials are independent of the last .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

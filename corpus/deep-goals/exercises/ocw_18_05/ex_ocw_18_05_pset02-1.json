@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:pset02-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset02",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. (20: 10,10 pts.) (`Binary' paradox) For this problem assume that puppies are equally probable to be male or female. Likewise for kittens. Be sure to carefully justify your answers. (a) Our dog Layla had two puppies. The older puppy is female. What is the probability that both puppies are female? (b) Our cat Ariel had two kittens. At least one of them is male. What is the probability that both kittens are males?",
+  "answer": "Solution: Listing the sex of older puppy first, our sample space is {  ,   ,   ,   } . The event \"the older puppy is female\" is {  ,   } and the event \"both puppies are female\" is {  } . Thus the probability that both puppies are females given the older is female is\n (  |{  ,   }) =  (  ) = 1/4 = 1 .  ({  ,   }) 1/2 2\n\n(b) Our cat Ariel had two kittens. At least one of them is male. What is the probability that both kittens are males?\n\nSolution: The event \"at least one kitten is male\" is {  ,   ,   } so the probability that both kittens are male is\n\n (  |{  ,   ,   }) =\n\n (  )\n\n= 1/4 = 1 .\n\n ({  ,   ,   }) 3/4 3",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset02_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

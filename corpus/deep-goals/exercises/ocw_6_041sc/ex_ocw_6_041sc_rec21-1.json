@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec21-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec21",
+ "doc_type": "exercise",
+ "prompt": "Let X1, . . . , X10 be independent random variables, uniformly distributed over the unit interval [0,1]. (a) Estimate P(X1 + · · · + X10 ≥ 7) using the Markov inequality. (b) Repeat part (a) using the Chebyshev inequality. (c) Repeat part (a) using the central limit theorem.",
+ "answer": "(a) To use the Markov inequality, let X = i=1 �10 Xi. Then, E[X] = 10E[Xi] = 5, and the Markov inequality yields P(X ≥ 7) ≤ 5 = 0.7142. 7 (b) Using the Chebyshev inequality, we find that 2P(X − 5 ≥ 2) = P(|X − 5| ≥ 2) ≤ var(X) = 10/12 P(X − 5 ≥ 2) ≤ 5 = 0.1042. 48 (c) Finally, using the Central Limit Theorem, we find that Xi ≥ 7 = 1 − P ≈ 1 − Φ(2.19)",
+ "tests": [],
+ "solution_ref": "recitations/solutions/6c1087e5cbd6ec403e5949fc9d1dcbe2_MIT6_041SCF13_rec21_sol.pdf",
+ "skills": [
+  "probability",
+  "clt",
+  "limit-theorems",
+  "inference"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

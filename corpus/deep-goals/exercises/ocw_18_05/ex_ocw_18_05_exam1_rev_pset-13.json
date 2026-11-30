@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:exam1_rev_pset-13",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam1_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 13. (Arithmetic Puzzle) The joint and marginal pmf's of  and  are partly given in the following table.\n\n\\ 1 2 3\n\n1 1/6 0 ... 1/3\n\n2\n\n... 1/4 ... 1/3\n\n3\n\n... ... 1/4 ...\n\n1/6 1/3 ... 1\n\n(a) Complete the table. (b) Are  and  independent?",
+  "answer": "?\nSolution: (a) The marginal probabilities have to add up to 1, so the two missing marginal probabilities can be computed:  ( = 3) = 1/3,  ( = 3) = 1/2. Now each row and column has to add up to its respective margin. For example, 1/6 + 0 +  ( = 1,  = 3) = 1/3, so  ( = 1,  = 3) = 1/6. Here is the completed table.\n\n\\ 1 2\n\n3\n\n1 1/6 0 1/6 1/3\n\n2\n\n0 1/4 1/12 1/3\n\n3\n\n0 1/12 1/4 1/3\n\n1/6 1/3 1/2 1\n\n\fExam 1 review, Spring 2022\n\n10\n\n(b) No,  and  are not independent. For example,  ( = 2,  = 1) = 0   ( = 2)   ( = 1).",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam1_rev_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

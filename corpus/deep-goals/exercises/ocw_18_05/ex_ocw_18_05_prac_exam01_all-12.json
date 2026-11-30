@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-12",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 12. More cards! Suppose you want to divide a 52 card deck into four hands with 13 cards each. What is the probability that each hand has a king?",
+  "answer": "?\nSolution: Let  be the event that the  hand has one king. We have the conditional probabilities\n\n(4)(48)  (1) = 1 12 52 ;\n(13)\n\n(3)(36)  (2|1) = 1 12 39 ;\n(13)\n\n(2)(24)  (3|1  2) = 1 12 26\n(13)\n\n (4|1  2  3) = 1\n\n (1  2  3  4) =  (4|1  2  3)  (3|1  2)  (2|1)  (1) (2)(24)(3)(36)(4)(48)\n= 1 12 1 12 1 12 . (26)(39)(52) 13 13 13",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

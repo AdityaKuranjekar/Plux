@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-10",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 10. Twins (a) Suppose 1/4 of twins are identical and 3/4 of twins are fraternal. If you are pregnant with twins of the same sex, what is the probability that they are identical? (b) Find the posterior odds the twins are identical. Do this by multiplying the prior odds by the Bayes factor (likelihood ratio). Check this by computing the odds directly from your answer to part (a).",
+  "answer": "Solution: This is a Bayes' theorem problem. The likelihoods are\n\nP(same sex | identical) = 1 P(same sex | fraternal) = 1/2\n\nP(different sex | identical) = 0 P(different sex | fraternal) = 1/2\n\nThe data is `the twins are the same sex'. We find the answer with an update table\n\nhyp. identical fraternal\nTot.\n\nprior 1/4 3/4 1\n\nlikelihood 1\n1/2\n\nBayes numer. 1/4 3/8 5/8\n\nposterior 2/5 3/5 1\n\nSo P(identical | same sex) = 2/5 = 0.4 .\n\n\fExam 2 Practice 2, Spring 2022\n\n6\n\n(b) Find the posterior odds the twins are identical. Do this by multiplying the prior odds by the Bayes factor (likelihood ratio). Check this by computing the odds directly from your answer to part (a).\nSolution: The prior odds (identical) =  (identical) = 1/4 = 1/3.  (fraternal) 3/4\nThe Bayes factor  =  (same sex | identical) = 1 = 2.  (same sex|fraternal) 1/2\n\nSo, posterior odds (identical | same sex) = (identical)   = 1  2 = 2 .\n\n3\n\n3\n\nIn part (a) we found the posterior odds (identical | same sex) = 2/5 = 2 . This is the same 3/5 3\nas above.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:edit-2-no34-rec21-p1-probbounds-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:edit-2-no34-rec21-p1-probbounds",
+ "doc_type": "exercise",
+ "prompt": "So each i is uniform between 0 and 1, and all 10 variables are independent. And we'd like to develop a bound on the probability that some of the 10 variables, 1 to 10, being greater than 7 using different methods. So in part A we'll be using the Markov's inequality written here. That is, if we have a random variable, positive random variable x, the probability x is greater than a, where a is again some positive number, is bounded above by the expected value of x divided by a. And let's see how that works out in our situation. In our situation, we will call x the summation of i equal to 1 to 10xi, and therefore, E of x is simply 10 times E of x1, the individual ones, and this gives us 5. Here we use used the linearity of expectation such that the expectation of the sum of the random variable is simply the sum of the expectations. Now, we can invoke Markov's Inequality. It says x greater or equal to 7. This is less than E of x over 7, and this gives us 5 over 7. For part B, let's see if we can improve the bound we got in part A using the Chebyshev inequality, which takes into account the variance of random variable x. Again, to refresh you on this, the Chebyshev Inequality says the probability that x deviates from its mean E of x, by more than a is bound above by the variance of x divided by a squared. So we have to actually do some work to transform the probability we're interested in, which is x greater or equal to 7, into the form that's convenient to use using the Chebyshev Inequality. To do so, we'll rewrite this probability as the probability of x minus 5 greater or equal to 2 simply by moving 5 from the right to the left. The reason we chose 5 is because 5 is equal to the expected value of x from part A as we know before. And in fact, this quantity is also equal to the probability that x minus 5 less or equal to negative",
+ "answer": null,
+ "tests": [],
+ "solution_ref": null,
+ "skills": [
+  "probability",
+  "limit-theorems",
+  "expectation",
+  "variance"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

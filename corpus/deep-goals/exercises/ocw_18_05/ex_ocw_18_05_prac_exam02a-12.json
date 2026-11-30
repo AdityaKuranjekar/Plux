@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-12",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 12. Sameer has two coins: one fair coin and one biased coin which lands heads with probability 3/4. He picks one coin at random (50-50) and flips it repeatedly until he gets a tails. Assume that he observes 3 heads before the first tails. (a) What are the prior and posterior odds for the fair coin? (b) What are the prior and posterior predictive probabilities of heads on the next flip? Here prior predictive means prior to considering the data of the first four flips.\n\n6 Bayesian Updating: continuous prior, discrete likelihood",
+  "answer": "Solution: The prior predictive probability of heads is\n\n (fair) (heads | fair) +  (3/4 coin) (heads | 3/4 coin) = 0.5  0.5 + 0.5  0.75 = 0.625\n\nThe posterior predictive probability of heads is\n\n (fair | data) (heads | fair) +  (3/4 coin | data) (heads | 3/4 coin)\n\nFrom part (a), we have the posterior odds the coin is fair are 16/27. This tells us the posterior probabilities are\n\n (fair | data) = 16 , 43\n\n (unfair | data) = 27 43\n\nIn this problem, the coin is unfair is the same as the coin has a 0.75 probability of heads.\n\nSo, the posterior predictive probability of heads is 16  0.5 + 27  0.75  0.657\n\n43\n\n43\n\nMethod 2: We can also find the posterior probabilities needed to make the prediction\n\nusing a Bayesian update table.\n\nLet  be the probability of the selected coin landing on heads. We have two hypothese:  = 1/2 and  = 3/4\n\n\fExam 2 Practice 2, Spring 2022\n\n8\n\nHyp.  = 1/2  = 3/4\nTotal\n\nPrior 1/2 1/2\n1\n\nLikelihood (1/2)3(1/2) (3/4)3(1/4)\n-\n\nBayes numer. 1/25\n33/(2  44)\n43/512\n\nPosterior 16/43 27/43 1\n\nThese are the same probabilities we got using odds. So, they will give the same posterior prediction for heads on the next toss.\n\n6 Bayesian Updating: continuous prior, discrete likelihood",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

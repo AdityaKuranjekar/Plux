@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class23_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class23_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Confidence intervals for a binomial\n\nFor a poll to find the proportion  of people supporting X we know that a (1 - ) confidence\n\ninterval for  is given by\n\n/2\n\n/2\n\n[  -  ,  +  ] .\n\n2\n\n2\n\n(a) How many people would you have to poll to have a margin of error of 0.01 with 95% confidence? (You can do this in your head.)\n(b) How many people would you have to poll to have a margin of error of 0.01 with 80% confidence. (You'll want R or other calculator here.)\n(c) If  = 900, compute the 95% and 80% confidence intervals for .",
+  "answer": ". Solution: (a) Need 1/ = 0.01 So  = 10000.\n\n(b)  = 0.2, so /2 =  = 4106.\n\nqnorm(0.9) = 1.2816.\n\n/2 So we need  = 0.01.\n2\n\n1\n\n1\n\n(c) Rule-of-thumb 95% interval:  �  =  � =  � 0.0333.\n\n30\n\n1\n\n1\n\n80% interval:  � 0.1  =  � 1.2816  =  � 0.021.\n\n2\n\n60\n\nThis gives",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class23_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

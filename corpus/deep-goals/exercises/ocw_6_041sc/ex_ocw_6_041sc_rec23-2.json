@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec23-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec23",
+ "doc_type": "exercise",
+ "prompt": "Example 9.4, page 464 in textbook Estimate the mean μ and variance v of a normal distribution using n independent observations X1, . . . , Xn.",
+ "answer": "Example 9.4 in the textbook (page 464)",
+ "tests": [],
+ "solution_ref": "recitations/solutions/54f48ff663da739d232f965ff7a83d2d_MIT6_041SCF13_rec23_sol.pdf",
+ "skills": [
+  "probability",
+  "inference",
+  "expectation",
+  "variance"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

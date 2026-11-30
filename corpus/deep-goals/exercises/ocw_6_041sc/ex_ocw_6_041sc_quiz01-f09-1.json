@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:quiz01-f09-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:quiz01-f09",
+ "doc_type": "exercise",
+ "prompt": "(10 points) Suppose that Bob picks an apple at random (uniformly) and eats it. Find the probability that it was a ripe gala apple. Note: Parts 2 and 3 below can be done independently.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": null,
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

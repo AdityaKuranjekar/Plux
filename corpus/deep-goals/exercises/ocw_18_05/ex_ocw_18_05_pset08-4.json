@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset08-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset08",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. (10: 5,5 pts.) One generates a number  from a uniform distribution on the interval [0, ]. One decides to test 0   = 2 against     2 by rejecting 0 if   0.1 or   1.9. (a) Compute the probability of a type I error. (b) Compute the probability of a type II error if the true value of  is 2.5.",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset08_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

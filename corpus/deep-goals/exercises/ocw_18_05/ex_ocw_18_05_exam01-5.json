@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:exam01-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam01",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. (25 pts: 5,5,5,5,5) Two students, Xeno and Yolanda are meeting up for lunch. They plan on a time to meet at noon. Both have class before so neither will be early. Both have class that starts at 1pm, so they will both arrive between 0 and 1 hour late. Let  be the time in hours that Xeno arrives late and let  be the time in hours that Yolanda arrives late.\nAssume that the joint pdf of these random variables is (, ) = 5/4 - .\n(a) Find the two marginal pdfs.\n\n(b) Are  and  independent? (c) Find [], Var(). (For these, you need to simplify the fractions.)\n\n(Problem 5 continued on next page)\n\n\f18.05 Exam 1\n\n7\n\n(Problem 5 continued) (d) Compute the covariance Cov(,  ) and correlation Cor(,  ). Hint: By symmetry you know the mean and variance of  are the same as those for . For this part, there is no need to simplify fractions.\n\n(e) Set up, but do not compute an expression computing the probability that Xeno and Yolanda arrive within 6 minutes (0.1 hours) of each other and that Yolanda arrives after Xeno.\nYour integral will be over a region  in the unit square. You can leave your integral in the\nform  (, )   and show  in a figure elsewhere on the page. The function (, )\n\nmust be specified completely.\n\n\f18.05 Exam 1\n\n8",
+  "answer": "Solution: To find the marginals we `integrate out' the other variable.\n\n1\n\n1\n\n() =  (, )  =  5/4 -   =\n\n0\n\n0\n\n1\n\n1\n\n () =  (, )  =  5/4 -   =\n\n0\n\n0\n\n5/4 - /2. 5/4 - /2.\n\nWe could have used symmetry to deduce  () without any integration. (b) Are  and  independent?\n\nSolution: Since the joint pdf is not the product of the marginals, i.e. (, )  () (),  and  are not independent.\n\n(c) Find [], Var(). (For these, you need to simplify the fractions.)\n\n\f18.05 Exam 1 Solutions\n\n4\n\nSolution: We compute both [] and Var() = [2] - []2 using the marginal pdf () found in part (a).\n\n[] =  ()  =  5/4 - 2 1 1 /2  = 5 - 1 = 11 .\n\n0\n\n0\n\n8 6 24\n\n[2] =  2()  =  52/4 - 3 1 1 /2  = 5 - 1 = 7 .\n\n0\n\n0\n\n12 8 24\n\n2\n\n2 7 112 47\n\nVar() = [ ] - [] = - 2 = 2 .\n\n24 24 24\n\n(d) Compute the covariance Cov(,  ) and correlation Cor(,  ).\n\nHint: By symmetry you know the mean and variance of  are the same as those for .\n\nFor this part, there is no need to simplify fractions.\n\nSolution: By symmetry, we know [ ] = [] = 11/24 and Var( ) = Var() = 47/242.\n\nWe use the formula Cov(,  ) = [ ] - [][ ].\n\n[ ] =   (, )   =   5/4 - 22 1 1 1 1  = 5 - 1 = 29 .\n\n00\n\n00\n\n16 9 144\n\n29 112 29 121\n\n5\n\nCov(,  ) = [ ] - [][ ] =\n\n- 2= -\n\n=-\n\n144 24 144 144  4 144  4\n\nCov(,  ) Cov(,  ) -5/242 -5\n\nCor(,  ) =\n\n=\n\n2 =\n\n2 =\n\n47/24\n\n47/24 47\n\n(e) Set up, but do not compute an expression computing the probability that Xeno and Yolanda arrive within 6 minutes (0.1 hours) of each other and that Yolanda arrives after Xeno.\nYour integral will be over a region  in the unit square. You can leave your integral in the\nform  (, )   and show  in a figure elsewhere on the page. The function (, )\n\nmust be specified completely.\n\nSolution: The integral is  (, )   =  5/4 -   .\n\nThe region  is the part of the unit square where  <  and  -  < 0.1. This is the\n\nstrip of the triangle shown in the picture\n\n  ( <  <  + 0.1) 1\n\n 1\n\n\f18.05 Exam 1 Solutions\n\n5\n\nThis was not asked for, but using 18.02 we get\n\n0.9 +0.1\n\n1 1\n\n ( <  <  + 0.1) =   5/4 -    +   5/4 -\n\n0\n\n0.9",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam01_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

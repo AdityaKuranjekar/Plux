@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-65",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 65. Continuous Joint Distributions Suppose  and  are continuous random variables with joint density function (, ) = + on the unit square [0, 1] � [0, 1]. (a) Let  (, ) be the joint CDF. Compute  (1, 1). Compute  (, ). (b) Compute the marginal densities for  and  . (c) Are  and  independent? (d) Compute [], [ ], [2 +  2], Cov(,  ).",
+  "answer": "Solution:  (, ) =  (  ,   ) =   ( + )  .\n\n00\n\nInner integral:\n\n2  2  +  =  + .\n20 2\n\nOuter integral:\n\n2 2  2 + 2\n\n +  =\n\n.\n\n2 20\n\n2\n\nSo  (, ) = 2 + 2 and  (1, 1) = 1. 2\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n32\n\n(b) Compute the marginal densities for  and  .\n\n1\n\n1\n\n2 1 1\n\n0 0 Solution: () =  (, )  =  ( + )  =  + 2 0 =  + 2 .\n\nBy symmetry,  () =  + 1/2.\n\n(c) Are  and  independent?\n\nSolution: To see if they are independent we check if the joint density is the product of the marginal densities.\n\n(, ) =  + , ()   () = ( + 1/2)( + 1/2).\n\nSince these are not equal,  and  are not independent.\n\n(d) Compute [], [ ], [2 +  2], Cov(,  ).\n\nSolution: [] =   ( + )   =  [ 2 1 1 1  +  2  ]  =  2 1 1 +   = 7 .\n\n00\n\n0\n\n20\n\n0\n\n2\n\n12\n\n1\n\n1\n\n(Or, using (b), [] =  ()  =  ( + 1/2)  = 7/12.)\n\n0\n\n0\n\nBy symmetry [ ] = 7/12.\n\n[2 +  2] =   (2 + 2)( + )   = 1 1 5 .\n\n00\n\n6\n\n1 1 [ ] =   ( + )   = 1 .\n\n00\n\n3\n\nCov(,  ) = [ ] - [][ ] = 1 - 49 = - 1 .\n\n3 144\n\n144",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:exam_final-6",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 6. (15: 5,10) A certain medical condition exists in 1% of the population. A screening test for the condition has a 4% false positive rate and a 0% false negative rate.\n(a) What are the odds that a random person has the condition?\n(b) Suppose a random person tests positive for the condition. What are the odds they have the condition?",
+  "answer": "Solution: Let's let + = having the condition; - = not having it;  + = testing positive.\nThe odds of having the condition are  (+) = 1/100 = 1 .  (-) 99/100 99\n(b) Suppose a random person tests positive for the condition. What are the odds they have the condition?\nSolution: The odds after the evidence are the prior odds multiplied by the likelihood ratio. The likelihoods are\n ( + |+) = 1.00,  ( + |-) = 0.04.\nSo, the likelihood ratio is  ( + |+) = 1 = 25. Thus, the posterior odds are  ( + |-) 0.04\n\nprior odds  likelihood ratio = 1  25 = 25  1/4.\n\n99\n\n99\n\nAfter a positive test, the odds are about 1 to 4 that the person has the condition (or about a 20% chance).",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02b-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02b",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. Your friend grabs a die at random from a drawer containing two 4-sided dice, one 8-sided die, and one 12-sided die. They roll the die once and report that the result is 5.\n\n1\n\n\f18.05 Practice Exam 2b\n\n2\n\n(a) Make a discrete Bayes table showing the prior, likelihood, and posterior for the type of die rolled given the data.\n(b) What is the prior predictive probability of rolling a 5?\n(c) What are your posterior odds that the die has 12 sides?\n(d) Given the data of the first roll, what is your probability that the next roll will be a 7?",
+  "answer": "Solution: hypoth.  4-sided 8-sided 12-sided\n\n(We include the last column\n\nprior likelihood\n\n (1 = 5 | )\n\n1/2\n\n0\n\n1/4\n\n1/8\n\n1/4\n\n1/12\n\n =\n\nfor part (d).) Bayes numer.\n0 1/32 1/48 321 + 481 = 965\n\nposterior\n0\n3 5 2 5\n\nlikelihood  (2 = 7 | )\n0 1/8 1/12\n\nNote, the posterior probabilites have to have the same ratio as the Bayes numerators, i.e.\n\n0  1  1 = 0  3  2 = 0  3  2.\n\n32 48\n\n5 5\n\n(b) What is the prior predictive probability of rolling a 5?\n\nSolution:\n\n (1\n\n=\n\n5)\n\n=\n\n=\n\n321 + 481\n\n=\n\n5 96\n\n0.0521.\n\n(Any\n\nof\n\nthese\n\nexpressions\n\nis\n\na\n\nfine\n\nanswer.)\n\n(c) What are your posterior odds that the die has 12 sides? Solution: Odds( = 12 | 1 = 5) =  ( = 12 | 1 = 5)  (  12 |  = 2/5 = 2/3. 1 = 5) 3/5 (d) Given the data of the first roll, what is your probability that the next roll will be a 7?\n\nSolution: Here we use the posterior probabilities of the for each of the dice to compute the predictive probability\n\n (2 = 7 | 1 = 5) = 0  0 + 35  18 + 25  112 = 13 120  0.108\n\n(Any of these answers is okay.)",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02b_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset03-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset03",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. (25: 5,5,10,5 pts.) What does the data say? Suppose there is an experimental medical treatment for a cancer that, if untreated, is nearly always fatal within 12-15 months. The doctors enroll 5000 patients in a study in which each patient is given the treatment and followed for 5 years. Let  be the length of time a random patient given the treatment survives. (If a patient is still alive at the end of the study, then  = 5 for this patient.) As the statistician it is your job to analyze the data. To load the data into R you should do the following: 1. Download the data mit18_05_s22_ps3prob2-data.r. You can find this on our course website on the page with R code. 2. Put this file in your 18.05 R directory. 3. In R studio make sure the working directory is set to your 18.05 R directory. 4. Run the commands: > source('mit18_05_s22_ps3prob2-data.r')\n1\n\n> x = get_prob2_data()\nThe variable x should now hold an array of the 5000 data points. (a) Use R to compute the mean, variance and standard deviation of the data. (b) Use the hist command to get R to plot a frequency histogram of the data. Set the histogram so each bin has width 0.1 years. Print the histogram and turn it in with the pset. The hist() command was introduced in Studio 3. There is also a short tutorial on using R to plot histograms on our class R page. (c) Using your answers in (a) and (b), write a short paragraph summarizing the data in a useful way. (d) Based on the (c), what are your conclusions about the effectiveness of the treatment? What recommendations would you make for avenues of further research?",
+  "answer": "?\nSolution: Here is the R code for both (a) and (b).\n# 2a: Compute statistics source('mit18_05_s22_ps3prob2-data.r') years = get_prob2_data() m2a = mean(years) v2a = var(years) sd2a = sqrt(var(years))\ncat('2(a) mean =', m2a, ', var = ', v2a, ', std. dev =', sd2a, '\\n' )\n# 2(b): Make histogram. (Export image from R Studio to save) hist(years, freq=T, breaks=seq(0, 5, 0.1), main= \"Years of Survival\", col=\"yellow\")\n\n(a) The results are: Mean  2.554528, variance  4.3018, std. dev  2.074.\nNote: we used the R function var() to compute the variance. This uses the following formula for the variance of  points of data:\n=1 5000( - )2 4999 .\nWe will learn the reason for dividing by 4999 = 5000 - 1 instead of 5000 when we do the\n\nstatistics portion of the class. In this case, there is very little difference between dividing by 5000 or 4999. (b) Here is the histogram produced by the abouve code\nYears of Survival\n\n1000\n\n600\n\nFrequency\n\n0 200\n\n012345 years\n\n(c) Looking at the distribution we see it is bimodal with a spike at 5 years. About half the patients die in the first year but about half live more than 2.5 years with over 20% still alive after 5 years. The spike is because everyone who survives to 5 years is lumped into that category. The average of 2.5 years is not that meaningful because there seem to be two categories of patients. This is reflected in the large standard deviation.\n(d) The fact that the disease is almost always fatal in 12-15 months gives us an implicit control group. So, the treatment appears to be effective for about half the patients. More research would be needed to understand what characteristics of the disease or patients predict the treatment will be effective.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset03_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

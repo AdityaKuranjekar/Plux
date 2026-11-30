@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class20_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class20_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Stop! For each of the following experiments (all done with  = 0.05)\n1\n\n(a) Comment on the validity of the claims. (b) Find the true probability of a type I error in each experimental setup.\n1. Experiment 1. By design Alessandre did 50 trials and computed  = 0.04. They report  = 0.04 with  = 50 and declare it significant.\n2. Experiment 2. Sara did 50 trials and computed  = 0.06. Since this was not significant, she then did 50 more trials and computed  = 0.04 based on all 100 trials. She reports  = 0.04 with  = 100 and declares it significant.\n3. Experiment 3. Gabriel did 50 trials and computed  = 0.06. Since this was not significant, he started over and computed  = 0.04 based on the next 50 trials. He reports  = 0.04 with  = 50 and declares it statistically significant.",
+  "answer": ".\n\nSolution: Experiment 1. (a) This is a reasonable NHST experiment.\n(b) The probability of a type I error is 0.05.\nExperiment 2. (a) The actual experiment run: (i) Do 50 trials. (ii) If  < 0.05 then stop. (iii) If not run another 50 trials. (iv) Compute  again, pretending that all 100 trials were run without any possibility of stopping.\nThis is not a reasonable NHST experimental setup because the second -values are computed using the wrong null distribution.\n(b) If 0 is true then the probability of rejecting is already 0.05 by step (ii). It can only increase by allowing steps (iii) and (iv). So the probability of rejecting given 0 is more than 0.05. We can't say how much more without doing a more complicated computation.\nExperiment 3. (a) See answer to (2a).\n(b) The total probability of a type I error is more than 0.05. We can compute it using a probability tree. Since we are looking at type I errors all probabilities are computed assuming 0 is true.\n\nFirst 50 trials\n\n.05\n\n.95\n\nSecond 50 trials\n\nReject\n\nContinue 0.05 Reject Don't reject\n\nThe total probability of falsely rejecting 0 is 0.05 + 0.05 � 0.95 = 0.0975.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class20_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

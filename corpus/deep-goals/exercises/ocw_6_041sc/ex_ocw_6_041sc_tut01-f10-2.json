@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:tut01-f10-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut01-f10",
+ "doc_type": "exercise",
+ "prompt": "An electrical system consists of identical components that are operational with probability p independently of other components. The components are connected in three subsystems, as shown in the figure. The system is operational if there is a path that starts at point A, ends at point B, and consists of operational components. This is the same as requiring that all three subsystems are operational. What are the probabilities that the three subsystems, as well as the entire system, are operational? Figure 1: A system of identical components that consists of the three subsystems 1, 2, and",
+ "answer": null,
+ "tests": [],
+ "solution_ref": null,
+ "skills": [
+  "probability",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

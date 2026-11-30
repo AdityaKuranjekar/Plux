@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec08-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec08",
+ "doc_type": "exercise",
+ "prompt": "Let λ be a positive number. The continuous random variable X is called exponential with parameter λ when its probability density function is � λe−λx, if x ≥ 0, fX (x) = otherwise. (a) Find the cumulative distribution function (CDF) of X. (b) Find the mean of X. (c) Find the variance of X. (d) Suppose X1, X2, and X3 are independent exponential random variables, each with param­ eter λ. Find the PDF of Z = max{X1, X2, X3}. (e) Find the PDF of W = min{X1, X2}. Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": "(a) For x ≥ 0, fX (t) dt = λe−λt dt = −e−λt = 1 − e−λx. For x < 0, we have FX (x) = −∞ fX (t) dt = 0. Thus we conclude if x < 0, 1 − e−λx, if x ≥ 0. (b) The key step in the following computation uses integration by parts, whereby u dv = uv − v du is applied with u = x and v = −e−λx: xfX (x) dx = xλe−λx dx = ∞ ∞ −xe−λx + e−λx dx = 1 . (c) Integrating by parts with u = x2 and v = −e−λx in the second line below gives x2fX (x) dx = x2λe−λx dx 2 ∞ ∞ −λx −λx 2 2 + 2 xe dx = E[X] = 2 . Combining with the previous computation, we obtain var(X) = E[X2] − (E[X])2 = 22 − λ 12 1 λ = λ2 . (d) The maximum of a set is upper bounded by z when each element of the set is upper bounded by z. Thus for any positive z, P(Z ≤ z) = P(max{X1, X2, X3} ≤ z) = P(X1 ≤ z, X2 ≤ z, X3 ≤ z) = P(X1 ≤ z) P(X2 ≤ z) P(X3 ≤ z) = (1 − e−λz)3, where the third equality uses the independence of X1, X2, and X3. Thus, if z < 0, (1 − e−λz)3, if z ≥ 0. Differentiating the CDF gives the desired PDF: if z < 0, 3λe−λz(1 − e−λz)2, if z ≥ 0. (e) The minimum of a set is lower bounded by w when each element of the set is lower bounded by w. Thus for any positive w, P(W ≥ w) = P(min{X1, X2} ≥ w) = P(X1 ≥ w, X2 ≥ w) = P(X1 ≤ w) P(X2 ≤ w) = (e−λw)2 = e−2λw where the third equality uses the independence of X1 and X2. Thus, if w < 0, 1 − e−2λw, if w ≥ 0. We can recognize this as the CDF of an exponential random variable with parameter 2λ. The PDF is if w < 0, 2λe−2λw , if w ≥ 0.",
+ "tests": [],
+ "solution_ref": "recitations/solutions/a035a29b10e96524f8194fc570b46281_MIT6_041SCF13_rec08_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "variance",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

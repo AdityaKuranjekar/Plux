@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-57",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 57. Data is taken on the height and shoe size of a sample of MIT students. Height is coded by 3 values: 1 (short), 2 (average), 3 (tall) and shoe size is coded by 3 values 1 (small), 2 (average), 3 (large). The joint counts are given in the following table.\n\nShoe \\ Height 1 2 3\n\n1\n\n234 225 84\n\n2\n\n180 453 161\n\n3\n\n39 192 157\n\nLet  be the coded shoe size and  the height of a random person in the sample. (a) Find the joint and marginal pmf of  and  . (b) Are  and  independent?",
+  "answer": "?\n\nSolution: (a) The joint distribution is found by dividing each entry in the data table by the total number of people in the sample. Adding up all the entries we get 1725. So the joint probability table with marginals is\n\n \\ 1 2 3\n\n1 1725 1725 1725 1725 234 225 84 543\n\n2 1725 1725 1725 1725 180 453 161 794\n\n3 1725 1725 1725 1725 39 192 157 388\n\n1725 1725 1725 453 839 433 1 The marginal distribution of  is at the right and of  is at the bottom.\n\n(b)  and  are dependent because, for example,\n\nis not equal to\n\n ( = 1 and  = 1) = 234  0.136 1725\n ( = 1) ( = 1) = 453  543  0.083. 1725 1725\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n27",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

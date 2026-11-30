@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-16",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 16. Suppose that you have a cable whose exact length is . You have a ruler with known error normally distributed with mean 0 and variance 10-4. Using this ruler, you measure your cable, and the resulting measurement  is distributed as  (, 10-4).\n(a) Suppose your prior on the length of the cable is    (9, 1). If you then measure  = 10, what is your posterior pdf for ?\n(b) With the same prior as in part (a), compute the total number of measurements needed so that the posterior variance of  is less than 10-6.\n\n8 NHST",
+  "answer": "Solution:\n\nWe have prior\n\n=\n\n9,\n\n2\nprior\n\n= 1 and 2\n\n= 10-4. The normal-normal updating\n\nformulas are\n\n1 = 2\nprior\n\n  = 2,\n\npost = prior +   +  ,\n\n2\npost\n\n=\n\n1.\n\n+\n\nSo\n\nwe\n\ncompute\n\n=\n\n1/1,\n\n=\n\n10000,\n\n2\n\n=\n\n1/(\n\n+\n\n)\n\n=\n\n1/10001\n\n9.999\n\n�\n\n10-5\n\nand\n\npost = prior +   +  = 100009 10001  9.9999\n\nSo we have posterior distribution (| = 10)   (9.9999, 9.999 � 10-5).\n\n(b) With the same prior as in part (a), compute the total number of measurements needed so that the posterior variance of  is less than 10-6.\n\nSolution:\n\nWe\n\nhave\n\n2\nprior\n\n=\n\n1\n\nand\n\n2\n\n=\n\n10-4.\n\nThe\n\nposterior\n\nvariance\n\nof\n\ngiven\n\nobservations\n\n1, ... ,  is given by\n\n1\n\n1\n\n1\n\n =\n\n4\n\n2 + 2 1 +   10\n\nprior\n\nWe wish to find  such that the above quantity is less than 10-6. It is not hard to see that  = 100 is the smallest value such that this is true.\n\n\fExam 2 Practice 2, Spring 2022\n\n12\n\n8 NHST",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

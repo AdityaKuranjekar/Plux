@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:quiz01-f09-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:quiz01-f09",
+ "doc_type": "exercise",
+ "prompt": "Next, Bob tries a different strategy. He starts with a tree of the gala variety and picks apples at random from that tree. Once Bob picks an apple off the tree, he carefully examines it to make sure it is ripe. Once he comes across an apple that is not ripe, he moves to another gala tree. He does this until he encounters an unripe apple on that second tree. Assume that each tree has a very large, essentially infinite, number of apples. (a) (10 points) Let Xi be the number of apples Bob picks off the ith tree, (i = 1, 2). Write down the PMF, expectation, and variance of Xi. (b) (12 points) For i = 1, 2, let Yi be the total number of ripe apples Bob picked from the first i trees. Find the expectation and the variance of Y2. (Note that Y1 = X1 − 1 and Y2 = (X1 − 1) + (X2 − 1).) (c) (12 points) Find the joint PMF of Y1 and Y2. (d) In the following, answer just “yes” or “no.” (Explanations will not be taken into account in grading.) (i) (5 points) Are X1 and Y2 independent? (ii) (5 points) Are X2 and Y1 independent? Each question is repeated in the following pages. Please write your answer on the appropriate page. 1. (10 points) Suppose that Bob picks an apple at random (uniformly) and eats it. Find the probability that it was a ripe gala apple. Note: Parts 2 and 3 can be done independently. 2. Suppose that Bob picks n apples at random (independently and uniformly). (a) (10 points) Find the probability that exactly k of those are gala apples. (b) Suppose that there are exactly k gala apples among the n apples Bob picked. Caleb comes by and gives Bob a ripe gala apple to add to his bounty. Bob then picks an apple at random from the n + 1 apples and eats it. (i) (12 points) What is the probability that it was a ripe apple? (ii) (12 points) What is the probability that it was a gala apple if it was ripe? (c) (10 points) Let n = 20, and suppose that Bob picked exactly 10 gala apples. What is the probability that the first 10 apples that Bob picked were all gala? 3. Next, Bob tries a different strategy. He starts with a tree of the gala variety and picks apples at random from that tree. Once Bob picks an apple off the tree, he carefully examines it to make sure it is ripe. Once he comes across an apple that is not ripe, he moves to another gala tree. He does this until he encounters an unripe apple on that second tree. Assume that each tree has a very large, essentially infinite, number of apples. (a) (10 points) Let Xi be the number of apples Bob picks off the ith tree, (i = 1, 2). Write down the PMF, expectation, and variance of Xi. (b) (12 points) For i = 1, 2, let Yi be the total number of ripe apples Bob picked from the first i trees. Find the expectation and the variance of Y2. (Note that Y1 = X1 − 1 and Y2 = (X1 − 1) + (X2 − 1).) (c) (12 points) Find the joint PMF of Y1 and Y2. (d) In the following, answer just “yes” or “no.” (Explanations will not be taken into account in grading.) (i) (5 points) Are X1 and Y2 independent? (ii) (5 points) Are X2 and Y1 independent?",
+ "answer": null,
+ "tests": [],
+ "solution_ref": null,
+ "skills": [
+  "probability",
+  "expectation",
+  "variance",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

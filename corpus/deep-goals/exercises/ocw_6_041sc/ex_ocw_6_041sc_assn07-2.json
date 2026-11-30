@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn07-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn07",
+ "doc_type": "exercise",
+ "prompt": "Fred is giving out samples of dog food. He makes calls door to door, but he leaves a sample (one can) only on those calls for which the door is answered and a dog is in residence. On any call the probability of the door being answered is 3/4, and the probability that any household has a dog is 2/3. Assume that the events “Door answered” and “A dog lives here” are independent and also that the outcomes of all calls are independent. (a) Determine the probability that Fred gives away his first sample on his third call. (b) Given that he has given away exactly four samples on his first eight calls, determine the conditional probability that Fred will give away his fifth sample on his eleventh call. (c) Determine the probability that he gives away his second sample on his fifth call. (d) Given that he did not give away his second sample on his second call, determine the conditional probability that he will leave his second sample on his fifth call. (e) We will say that Fred “needs a new supply” immediately after the call on which he gives away his last can. If he starts out with two cans, determine the probability that he completes at least five calls before he needs a new supply. (f) If he starts out with exactly m cans, determine the expected value and variance of Dm, the number of homes with dogs which he passes up (because of no answer) before he needs a new supply.",
+ "answer": "P(L2 = 5|L2 > 2) = pL2(5) = pL2 (5) P (L2 > 2) 1 − pL2(2) � � 5−2 4 · 1 5 2−1 p (1 − p) 1 − 2−1 p (1 − p) 1 − 1 6 2 (e) The probability that Fred will complete at least five calls before he needs a new supply is equal to the probability that the experimental value of L2 is greater than or equal to 5. P(L �4 �l − 1 2 ≥ 5) = 1 − P (L2 ≤ 4) = 1 − p2(1 − p)l−2 � 12 2 13 3 14 5 = 1 − ( 2 ) − 1 ( 2 ) − 1 ( 2 ) = 16 (f) Let discrete random variable F represent the number of failures before Fred runs out of samples on his mth successful call. Since Lm is the number of trials up to and including the mth success, we have F = Lm − m. Given that Fred makes Lm calls before he needs a new supply, we can regard each of the F unsuccessful calls as trials in another Bernoulli process with parameter r, where r is the probability of a success (a disappointed dog) obtained by r = P(dog lives there | Fred did not leave a sample) P(dog lives there AND door not answered) 41 · 32 1 1 − P(giving away a sample) We define X to be a Bernoulli random variable with parameter r. Then, the number of dogs passed up before Fred runs out, Dm, is equal to the sum of F Bernoulli random variables each with parameter r = 13 , where F is a random variable. In other words, Dm = X1 + X2 + X3 + · · · + XF . Note that Dm is a sum of a random number of independent random variables. Further, F is independent of the Xi’s since the Xi’s are defined in the conditional universe where the door is not answered, in which case, whether there is a dog or not does not affect the probability of that trial being a failed trial or not. From our results in class, we can calculate its expectation and variance by E[Dm] = E[F ]E[X] var(Dm) = E[F ]var(X) + (E[X])2var(F ), where we make the following substitutions. E[F ] = E[Lm − m] = m − m = m. p m(1 − p) var(F ) = var(Lm − m) = var(Lm) = 2 = 2m. p E[X] = r = 1 . 3 var(X) = r(1 − r) = 2 . Finally, substituting these values, we have E[Dm] = m · 1 = m var(Dm) = m · +",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/fa4ee4818a109c8221f19e95840819dd_MIT6_041SCF13_assn07_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "expectation",
+  "variance"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "partial"
+}

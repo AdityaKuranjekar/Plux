@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class03_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class03_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Monty Hall\n\n� One door hides a car, two hide goats. � The contestant chooses any door. � Monty always opens a different door with a goat. (He can do this because he knows\nwhere the car is.) � The contestant is then allowed to switch doors if they want.\nWhat is the best strategy for winning a car? (a) Switch (b) Don't switch (c) It doesn't matter\n\nThis image is in the public domain.\nOrganize the Monty Hall problem into a tree and compute the probability of winning if you always switch. Hint first break the game into a sequence of actions.",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class03_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

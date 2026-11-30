@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class13_pset-2b",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class13_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Bent coin 2 Same scenario: bent coin  Bernoulli().\nFlat prior:  () = 1 on [0, 1]\nData: toss 27 times and get 15 heads and 12 tails.\nUse this data to find the posterior pdf.\nWrite an integral formula for the normalizing factor (total probability of the data), but do not compute it. Call its value  and give the posterior pdf in terms of  .\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: Here's the update table.\n\nhypoth. range prior likelihood\n\nBayes numerator\n\nposterior\n\n [0, 1] 1   (27 15)15(1 - )12 (27 15)15(1 - )12  15(1 - )12\n\nTotal [0, 1] 1\n\n = 1 (27)15(1 - )12\n\n1\n\n0 15\n\nSo, (|) = 15(1 - )12, where  =  = 28!\n15! 12!\n\n(15 27) .\n\nA computation (or Wikipedia) would show\n\nBoth prior and posterior are Beta distributions. Here are plots.\n\n4\n\nPrior and posterior\n\nPosterior\n\n3\n\n2\n\n1\n\nPrior\n\n0.0\n\n0.2\n\n0.4\n\n0.6\n\n0.8\n\n1.0\n\n0\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class13_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

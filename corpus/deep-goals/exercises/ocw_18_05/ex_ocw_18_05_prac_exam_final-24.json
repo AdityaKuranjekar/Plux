@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-24",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 24. Data was taken on height and weight from the entire population of 700 mountain gorillas living in the Democratic Republic of Congo:\n\nht\\wt light average heavy\n\nshort 170 70\n\n30\n\ntall 85 190 155\n\nLet  encode the weight, taking the values of a randomly chosen gorilla: 0, 1, 2 for light, average, and heavy respectively.\n\nLikewise, let  encode the height, taking values 0 and 1 for short and tall respectively.\n\n(a) Determine the joint pmf of  and  and the marginal pmf's of  and of  .\n\n(b) Are  and  independent?\n\n(c) Find the covariance of  and  .\nFor this part, you need a numerical (no variables) expression, but you can leave it unevaluated.\n\n(d) Find the correlation of  and  .\nFor this part, you need a numerical (no variables) expression, but you can leave it unevaluated.",
+  "answer": ".\n\n(d) Find the correlation of  and  .\nFor this part, you need a numerical (no variables) expression, but you can leave it unevaluated.\n\n(a) Solution: Probability table:\n\n \\\n0\n1\nmarginal for\n\n0 170/700 85/700 255/700\n\n1 70/700 190/700 260/700\n\n2 30/700 155/700 185/700\n\nmarginal for  270/700 430/700 1\n\n(b) Solution: We check if  ( = 0,  = 0) =  ( = 0) ( = 0).\n\n170 ? 255 270\n\n=\n\n.\n\n700 700 700\n\nCross-multiply and do a little algebra\n\n?\n\n?\n\n?\n\n170  700 = 255  270  11900 =  11900 = 68850\n\nSince they are not equal  and  are not independent. (c) Solution:\n\n[] = 260 + 2  185 = 630 = 9\n\n700\n\n700 700 10\n\n[ ] = 430 = 43 700 70\n\n[ ] = 190 + 2  155 = 500 = 5\n\n700\n\n700 700 7\n\nCov(,  ) - [ ] - [][ ] = 5 - 9  43 = 113 7 10 70 700\n\n\fPractice Final, Spring 2022\n\n10\n\n(d) The definition of correlation is Cor(,  ) = Cov(,  ) . So we first need to compute\nthe variances of  and  .\n\n[2] = 260 + 4  185 = 1000 = 10\n\n700\n\n700 700 7\n\nThus,\n\nVar() = [2] - []2 = 10 - 81 = 433 7 100 700\n\n[ 2] = 43 70\n\n2 2 43 43 2 43  27 Var( ) = [ ] - [ ] = - ( ) = 2\n\n70 70\n\n70\n\ntherefore\n\nCor(,  ) =\n\n113/700\n\n433/700 43  27/702\n\nNote: We would accecpt -even encourage solutions- that left the fractions uncomputed, e.g.  = 43/70 - (43/70)2.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

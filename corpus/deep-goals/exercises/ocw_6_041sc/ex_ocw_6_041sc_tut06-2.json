@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:tut06-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut06",
+ "doc_type": "exercise",
+ "prompt": "The random variables X and Y are described by a joint PDF which is constant within the unit area quadrilateral with vertices (0, 0), (0, 1), (1, 2), and (1, 1). Use the law of total variance to find the variance of X + Y .",
+ "answer": "We will condition on X and use the law of total variance var(X + Y ) = E [var(X + Y |X)] + var (E[X + Y |X]) . Given a value x of X, the random variable Y is uniformly distributed in the interval [x, x + 1], and the random variable X + Y is uniformly distributed in the interval [2x, 2x + 1]. Therefore, E[X + Y |X] = 0.5 + 2X and var(X + Y |X) = 1/12. Thus, 5 var(X + Y ) = var(0.5 + 2X) + E[1/12] = 4var(X) + E[1/12] = .",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/a4948997f708adcb70f68ec9c3c7cdd4_MIT6_041SCF13_tut06_sol.pdf",
+ "skills": [
+  "probability",
+  "variance",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

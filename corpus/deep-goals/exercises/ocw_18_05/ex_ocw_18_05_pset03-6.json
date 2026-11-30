@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset03-6",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset03",
+  "doc_type": "exercise",
+  "prompt": "Problem 6. (20: 5,5,5,5 pts.) Birth day The length of human gestation is well-approximated by a normal distribution with mean  = 280 days and standard deviation  = 8.5 days.\n(a) Graph the corresponding pdf and cdf. You should do this using the dnorm, pnorm and plot commands in R. Print the results and turn them in with the pset.\n(b) Suppose your final exam is scheduled for May 18 and your pregnant professor has a due date of May 25. Find the probability she will give birth on or before the day of the final.\n(c) Find the probability she will give birth in May sometime after the exam. (Assume this means from the start of May 19 to the end of May 31.)\n(d) The professor decides to move up the exam date so there will be a 95% probability that she will give birth afterward. What date should she pick?\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: Suppose    (280, 8.5). The pdf, () and cdf  () are plotted below.\n\nPDF: f(x) vs. x\n\nCDF: F(x) vs x\n\nF 0.0 0.2 0.4 0.6 0.8 1.0\n\n0.04\n\nf\n\n0.02\n\n0.00\n\n250 260 270 280 290 300 x\n\n250 260 270 280 290 300 x\n\n(b) Suppose your final exam is scheduled for May 18 and your pregnant professor has a due date of May 25. Find the probability she will give birth on or before the day of the final.\n\nSolution: There is some ambiguity here depending on the exact time of day of the due date. In order to get whole numbers, we'll assume the due date is at the same hour on the 25th as the final is on the 18th. So the final is exactly 7 days before the due date. (We'll accept any number between 6 and 8.)\nLet  be the number of days before or after May 25 that the baby is born. We want the probability   -7 We know    (0, 8.5).\n\n (  -7) = pnorm(-7, 0, 8.5) = 0.205\n(Or we could have computed  (  -7) =  (  - 7 8.5 ) = pnorm(-7/8.5, 0, 1)  0.205., where  is standard normal.)\n(c) Find the probability she will give birth in May sometime after the exam. (Assume this means from the start of May 19 to the end of May 31.)\nSolution: We want the probability that the baby is born between May 19 ( = -6) and May 31 ( = 6). We compute\n\n (-6    6) =  (- 6    6 )  0.520\n\n8.5\n\n8.5\n\nAgain there is some ambiguity about the range. We'll accept any reasonable choice. (d) The professor decides to move up the exam date so there will be a 95% probability that she will give birth afterward. What date should she pick? Solution: We want to find  such that  (  ) = 0.95. That is, we want\n (   ) = 0.95. 8.5\n\nThis says that /8.5 must be the 0.05 quantile for . Using R: x = 8.5*qnorm(0.05), we find   -14 (May 11). Note: we could have skipped standardizing and computed this with qnorm(0.05, 0, 8.5)\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset03_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

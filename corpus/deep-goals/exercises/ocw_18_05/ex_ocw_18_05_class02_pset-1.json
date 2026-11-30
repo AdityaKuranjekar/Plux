@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class02_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class02_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Poker hands Deck of 52 cards\n� 13 ranks: 2, 3, ... , 9, 10, J, Q, K, A\n� 4 suits: , , , ,\n1\n\nA poker hand consists of 5 cards A one-pair hand consists of two cards having one rank and the remaining three cards having three other ranks Example: {2, 2, 5, 8, K} (a) How many different 5 card hands have exactly one pair? Hint: practice with how many 2 card hands have exactly one pair. Hint for hint: use the rule of product. (b) What is the probability of getting a one pair poker hand?",
+  "answer": "? (a) Solution: We need a systematic algorithm that produces every possible hand exactly once. We can do this two ways: as combinations or as permutations. The keys are: 1. Be consistent. 2. Break the problem into a sequence of actions and use the rule of product. Note, there are many ways to organize this. We will break it into very small steps in order to make the process clear. Combinations approach Consider a hand as a set of 5 cards, i.e. order doesn't matter. Count the number of one-pair hands, by describing a procedure to make each one exactly once.\nAction 1. Choose the rank of the pair: 13 different ranks, choosing 1, so ( 113) ways to do this.\nAction 2. Choose 2 cards from this rank: 4 cards in a rank, choosing 2, so (24) ways to do this.\nAction 3. Choose the 3 cards of different ranks: 12 remaining ranks, so ( 312) ways to do this. Action 4. Choose 1 card from each of these ranks: 4 cards in each rank so 43 ways to do\nthis.\n\nAnswer (Using the rule of product.) (13)  (4)  (12)  43 = 1098240 123\n\n(b) To compute the probability we have to count all possible 5 card hands. We must stay consistent and count combinations. To make a 5 card hand we choose 5 cards out of 52, so there are\n(52) = 2598960 5\npossible hands. Since each hand is equally probable, the probability of a one-pair hand is\n1098240/2598960 = 0.42257.\n\nWe redo the problem using a permutation approach.\nThis approach is a little trickier. We include it to show that there is usually more than one way to count something.\n(a) Count the number of one-pair hands, where we keep track of the order they are dealt.\n\nAction 1. (This one is tricky.) Choose the positions in the hand that will hold the pair: 5 different positions, so (25) ways to do this.\nAction 2. Put a card in the first position of the pair: 52 cards, so 52 ways to do this.\nAction 3. Put a card in the second position of the pair: since this has to match the first card, there are only 3 ways to do this.\nAction 4. Put a card in the first open slot: this can't match the pair so there are 48 ways to do this.\nAction 5. Put a card in the next open slot: this can't match the pair or the previous card, so there 44 ways to do this.\nAction 6. Put a card in the last open slot: there are 40 ways to do this.\n\nAnswer: (Using the rule of product.)\n\n(5)  52  3  48  44  40 = 131788800 2\n\nways to deal a one-pair hand where we keep track of order.\n\n(b) There are\n\n525 = 52  51  50  49  48 = 311875200\n\nfive card hands where order is important. Thus, the probability of a one-pair hand is\n\n131788800/311875200 = 0.42257.\n\n(Both approaches give the same answer.)",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class02_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

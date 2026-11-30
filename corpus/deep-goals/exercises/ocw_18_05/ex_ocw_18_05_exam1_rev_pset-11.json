@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam1_rev_pset-11",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam1_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 11. Suppose 1, ... , 100 are i.i.d. with mean 1/5 and variance 1/9. Use the central limit theorem to estimate  (  < 30).",
+  "answer": ").\n\n\fExam 1 review, Spring 2022\n\n9\n\nSolution: Standardize:\n\n  -  30 -\n\n (  < 30) =  (\n\n< )\n\n  ( < 30 - 20 ) (by the central limit theorem) 10/3\n\n=  ( < 3)\n\n= 0.9987 (from the table of normal probabilities)",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam1_rev_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

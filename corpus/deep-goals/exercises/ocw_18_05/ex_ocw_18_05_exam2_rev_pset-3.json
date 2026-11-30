@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam2_rev_pset-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam2_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. MLE examples For each of the following, there is an unknown parameter and some data. Give the likelhood function and find the MLE.\n(a) In this problem there are two unknown parameters  and . Independent samples 1, ... ,  are drawn from a N(, 2) distribution. (b) One sample  = 6 drawn from a uniform(0, ) distribution.\n(c) One sample  drawn from a uniform(0, ) distribution.",
+  "answer": ".\n\nSolution: The likelihood is\n\n0 () = { 1\n\nif  < 6 if   6\n\nBecause of the term 1/ in the likelihood, the likelihood is at a maximum when  is as small as possible. Solution: :  = 6.\n\n(c) One sample  drawn from a uniform(0, ) distribution.\n\nSolution: This is identical to part (b), except the exact value of  is not given. Answer:  = .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam2_rev_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "ex:ocw_6_041sc:rec02-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec02",
+ "doc_type": "exercise",
+ "prompt": "Example 1.12, page 27 in the text. The Monty Hall Problem. This is a much discussed puzzle, based on an old American game show. You are told that a prize is equally likely to be found behind any one of three closed doors in front of you. You point to one of the doors. A friend opens for you one of the remaining two doors, after making sure that the prize is not behind it. At this point, you can stick to your initial choice, or switch to the other unopened door. You win the prize if it lies behind your final choice of a door. Consider the following strategies: (a) Stick to your initial choice. (b) Switch to the other unopened door. (c) You first point to door 1. If door 2 is opened, you do not switch. If door 3 is opened, you switch. Which is the best strategy? Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": "See the textbook, Example 1.12 (The Monty Hall Problem), page 27. An alternative solution is given below: Let Pi denote the event where the prize is behind door i, Ci denote the event where you initially choose door i, and Oi denote the event where your friend opens door i. The corresponding probability tree is: ∩ C O2 1) | P1 (O 2 C1 P P1 P (C2 | P1) 1 O3 3 |P 1 ) C3 1 O2 P2 P (C2 | P2) P C2P (O 3 |P 2 ∩ C O3 2) P (C | P3 ∩ C3 O2 C3 P (O 2 |P 3 ∩ C O1 3) (a) The probability of winning when not switching from your initial choice is the probability that the prize is behind the door you initially chose: P(Win when not switching) = P(P1 ∩ C1) + P(P2 ∩ C2) + P(P3 ∩ C3) = P(P1)P(C1|P1) + P(P2)P(C2|P2) + P(P3)P(C3|P3) = P(P1)P(C1) + P(P2)P(C2) + P(P3)P(C3) = 1/3 · (P(C1) + P(C2) + P(C3)) = 1/3 (b) The probability of winning when switching from your initial choice is the probability that the prize is behind the remaining (unopened) door: P(Win when switching) = P(P1 ∩ C2 ∩ O3) + P(P1 ∩ C3 ∩ O2) + P(P2 ∩ C1 ∩ O3) +P(P2 ∩ C3 ∩ O1) + P(P3 ∩ C1 ∩ O2) + P(P3 ∩ C2 ∩ O1) = P(P1 ∩ C2) + P(P1 ∩ C3) + P(P2 ∩ C1) + P(P2 ∩ C3) +P(P3 ∩ C1) + P(P3 ∩ C2) = P(P1)P(C2) + P(P1)P(C3) + P(P2)P(C1) + P(P2)P(C3) +P(P3)P(C1) + P(P3)P(C2) = 2/3 · (P(C1) + P(C2) + P(C3)) = 2/3 (c) Given C1, that you first choose door 1, with the new strategy of switching only if door 3 is opened, you win if the prize behind door 1 and door 2 is opened or if the prize is behind door 2 and door 3 is opened. P(Win with new strategy|C1) = P(P1 ∩ O2|C1) + P(P2 ∩ O3|C1) = P(P1|C1)P(O2|P1 ∩ C1) + P(P2|C1)P(O3|P2 ∩ C1) = P(P1)P(O2|P1 ∩ C1) + P(P2)P(O3|P2 ∩ C1) = 1/3 · P(O2|P1 ∩ C1) + 1/3 · 1 = 1/3 · (P(O2|P1 ∩ C1) + 1) Given that your initial choice is door 1, the probability of winning under this new strategy is dependent on how your friend decides which of doors 2 or 3 to open if the prize also lies behind door 1. If he always picks door 2, then P(O2|P1∩C1) = 1 and P(Win with new strategy|C1) = 2/3. If he picks between doors 2 and 3 with equal probability then P(O2|P1 ∩ C1) = 1/2 and P(Win with new strategy|C1) = 1/2.",
+ "tests": [],
+ "solution_ref": "recitations/solutions/6ecc63e204eaced7d61dd14c89d36f44_MIT6_041SCF13_rec02_sol.pdf",
+ "skills": [
+  "probability"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

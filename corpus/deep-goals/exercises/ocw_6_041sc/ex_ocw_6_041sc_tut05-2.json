@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:tut05-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut05",
+ "doc_type": "exercise",
+ "prompt": "Let X be a random variable with PDF fX. Find the PDF of the random variable Y = |X| � (a) when fX(x) = 1/3, if −2 < x ≤ 1, 0, otherwise; � (b) when fX (x) = 2e−2x, if x > 0, 0, otherwise; (c) for general fX (x).",
+ "answer": "Since Y = |X| you can visualize the PDF for any given y as fX (y) + fX (−y), if y ≥ 0, if y < 0. Also note that since Y = |X|, Y ≥ 0. (a) fX (x) = 13 , if −2 < x ≤ 1, 0, otherwise. So, fX(x) for −1 ≤ x ≤ 0 gets added to fX(x) for 0 ≤ x ≤ 1:   2/3, if 0 ≤ y ≤ 1, fY (y) = 1/3, if 1 < y ≤ 2,  0, otherwise. (b) Here we are told X > 0. So there are no negative values of X that need to be considered. Thus, fY (y) = fX(y) = 2e−2y , if y ≥ 0, otherwise. (c) As explained in the beginning, fY (y) = fX (y) + fX (−y).",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/a7e727b784b3ca79ccfce91bb898a37f_MIT6_041SCF13_tut05_sol.pdf",
+ "skills": [
+  "probability",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

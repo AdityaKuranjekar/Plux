@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn03-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn03",
+ "doc_type": "exercise",
+ "prompt": "(a) Let X be a random variable that takes nonnegative integer values. Show that � E[X] = P(X ≥ k). Hint: Express the right-hand side of the above formula as a double summation then interchange the order of the summations. (b) Use the formula in the previous part to find the expectation of a random variable Y whose PMF is defined as follows: pY (y) = 1 , b−a+1 y = a, a + 1, . . . , b where a and b are nonnegative integers with b > a. Note that for y = a, a + 1, . . . , b, pY (y) does not depend explicitly on y since it is a uniform PMF.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/b590b59f4660654ab2d7ae104a1ac274_MIT6_041SCF13_assn03_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "continuous-random-variables",
+  "discrete-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

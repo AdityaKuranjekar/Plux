@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-21",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 21. Suppose  is a random variable with cdf\n\n0 {{  () = (2 - ) {{ 1\n\nfor  < 0 for 0    1 for  > 1\n\n(a) Find []. (b) Find  ( < 0.4).\n\n\fPractice Final, Spring 2022\n\n5",
+  "answer": "(b) Solution:  (  0.4) =  (0.4) = 0.4(2 - 0.4) = 0.4(1.6) = 0.64 .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

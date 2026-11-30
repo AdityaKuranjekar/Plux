@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:exam1_rev_pset-8",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam1_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 8. Suppose you roll a fair 6-sided die 100 times (independently), and you get $3 every time you roll a 6.\nLet 1 be the number of dollars you win on rolls 1 through 25. Let 2 be the number of dollars you win on rolls 26 through 50. Let 3 be the number of dollars you win on rolls 51 through 75. Let 4 be the number of dollars you win on rolls 76 throught 100. Let  = 1 + 2 + 3 + 4 be the total number of dollars you win over all 100 rolls. (a) What is the probability mass function of ?\n(b) What is the expectation and variance of ?\n(c) Let  = 41. (So instead of rolling 100 times, you just roll 25 times and multiply your winnings by 4.)\n(i) What are the expectation and variance of  ?\n\n\fExam 1 review, Spring 2022\n\n3\n\n(ii) How do the expectation and variance of  compare to those of ? (That is, are they bigger, smaller, or equal?) Explain (briefly) why this makes sense.\n\n7 Joint Probability, Covariance, Correlation Problems",
+  "answer": "Solution: (a) There are a number of ways to present this.\nLet  be the total number of times you roll a 6 in the 100 rolls. We know   Binomial(100, 1/6). Since you win $3 every time you roll a 6, we have  = 3 . So, we can write\n\n ( = 3) = (100) ( 1  ) ( 5 100- ) , 66\n\nfor  = 0, 1, 2, ... , 100.\n\nAlternatively we could write\n\n ( = ) = (100) ( 1 /3 ) ( 5 100-/3 ) ,\n\n/3 6\n\n6\n\nfor  = 0, 3, 6, ... , 300.\n\n(b)\n\n[]\n\n=\n\n[3 ]\n\n=\n\n3[ ]\n\n=\n\n3\n\n100\n\n1 6\n\n=\n\n50,\n\nVar()\n\n=\n\nVar(3 )\n\n=\n\n9Var( )\n\n=\n\n9\n\n100\n\n1 6\n\n5 6\n\n=\n\n125.\n\n(c) (i) Let 1 be the total number of times you roll a 6 in the first 25 rolls. So, 1 = 31 and  = 121.\n\nNow, 1  Binomial(25, 1/6), so\n\n[ ] = 12[1] = 12  25  16 = 50.\n\nand Var( ) = 144Var(1) = 144  25  16  56 = 500.\n(ii) The expectations are the same by linearity because  and  are the both 3 � 100 � a Bernoulli(1/6) random variable.\n\n\fExam 1 review, Spring 2022\n\n6\n\nFor the variance, Var() = 4Var(1) because  is the sum of 4 independent variables all identical to 1. However Var( ) = Var(41) = 16Var(1). So, the variance of  is 4 times that of . This should make some intuitive sense because  is built out of more\nindependent trials than 1.\nAnother way of thinking about it is that the difference between  and its expectation is\nfour times the difference between 1 and its expectation. However, the difference between  and its expectation is the sum of such a difference for 1, 2, 3, and 4. It's probably the case that some of these deviations are positive and some are negative, so the absolute\nvalue of this difference for the sum is probably less than four times the absolute value of this\ndifference for one of the variables, i.e. the deviations are likely to cancel to some extent.\n\n7 Joint Probability, Covariance, Correlation Problems",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam1_rev_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn07-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn07",
+ "doc_type": "exercise",
+ "prompt": "Consider a sequence of mutually independent, identically distributed, probabilistic trials. Any particular trial results in either a success (with probability p) or a failure. (a) Obtain a simple expression for the probability that the ith success occurs before the jth failure. You may leave your answer in the form of a summation. (b) Determine the expected value and variance of the number of successes which occur before the jth failure. (c) Let L17 be described by a Pascal PMF of order 17. Find the numerical values of a and b in the following equation. Explain your work. � pL17 (l) = ∞ �a � b px(1 − p)(b−x) �",
+ "answer": "(a) The event of the ith success occuring before the jth failure is equivalent to the ith success occurring within the first (i + j − 1) trials (since the ith success must occur no later than the trial right before the jth failure). This is equivalent to event that i or more successes occur in the first (i + j − 1) trials (where we can have, at most, (i + j − 1) successes). Let Si be the time of the ith success, Fj be the time of the jth failure, and Nk be the number of successes in the first k trials (so Nk is a binomial random variable over k trials). So we have: i+�j−1 � P(S i + j − 1 i < Fj ) = P(Ni+j−1 ≥ i) = pk(1 − p)i+j−1−k � k=i k (b) Let K be the number of successes which occur before the jth failure, and L be the number of trials to get to the jth failure. L is simply a jth order Pascal, with probability of 1 − p (since we are now interested in the failures, not the successes.) Plugging into the formula for jth order Pascal random variable, Since K = L − j, (c) This expression is the same as saying we need at least 42 trials to get the 17th success. Therefore, it can be rephrased as having a maximum of 16 successes in the first 41 trials. Hence b = 41, a = 16. successful call occurs with probability (a) Fred will give away his first sample on the third call if the first two calls are failures and the third is a success. Since the trials are independent, the probability of this sequence of events is simply (1 − p)(1 − p)p = 1 · 1 · 1 = 1 222 8 (b) The event of interest requires failures on the ninth and tenth trials and a success on the eleventh trial. For a Bernoulli process, the outcomes of these three trials are independent of the results of any other trials and again our answer is (1 − p)(1 − p)p = 1 · 1 · 1 = 1 222 8 (c) We desire the probability that L2, the time to the second arrival is equal to five trials. We know that pL2(l) is a Pascal PMF of order 2, and we have p (1 − p) = 4 · (d) Here we require the conditional probability that the experimental value of L2 is equal to 5, given that it is greater than",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/fa4ee4818a109c8221f19e95840819dd_MIT6_041SCF13_assn07_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "variance",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

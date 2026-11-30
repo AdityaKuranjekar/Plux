@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-6",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 6. Suppose that there are ten students in a classroom. What is the probability that no two of them have a birthday in the same month?",
+  "answer": "?\n\nSolution: We assume each month is equally likely to be a student's birthday month. Number of ways ten students can have birthdays in 10 different months:\n\n12  11  10 ...  3 = 12! 2!\n\nNumber of ways 10 students can have birthday months: 1210.\n\n12!\n\nProbability no two share a birthday month:\n\n10 = 0.00387.\n\n2! 12",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

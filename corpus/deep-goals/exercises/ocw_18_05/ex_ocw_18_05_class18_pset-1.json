@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class18_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class18_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Significance level and power Our data  follows a binomial(, 10) distribution with  unknown.\nThe rejection region is boxed in orange. The corresponding probabilities for different hypotheses are shaded below it.\n\n0 1 2 3 4 5 6 7 8 9 10\n\n0  (| = 0.5) 0.001 0.010 0.044 0.117 0.205 0.246 0.205 0.117 0.044 0.010 .001   (| = 0.6) 0.000 0.002 0.011 0.042 0.111 0.201 0.251 0.215 0.121 0.040 0.006   (| = 0.7) 0.000 0.000 0.001 0.009 0.037 0.103 0.200 0.267 0.233 0.121 0.028\n\n(a) Find the significance level of the test. (b) Find the power of the test for each of the two alternative hypotheses. (c) What is the probability of a type I error? type II?",
+  "answer": "? Solution: (a) Significance level =  ( in rejection region | 0) = 0.11 (b)  = 0.6: power =  ( in rejection region | ) = 0.18  = 0.7: power =  ( in rejection region | ) = 0.383 (c) The probability of a type I error is the significance: 0.11. The probability of a type II error depends on , it is 1 - power computed in problem 2.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class18_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

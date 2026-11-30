@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-74",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 74. Hospitals (binomial, CLT, etc)\n\n� A certain town is served by two hospitals.\n� Larger hospital: about 45 babies born each day.\n� Smaller hospital about 15 babies born each day.\n� For a period of 1 year, each hospital recorded the days on which more than 60% of the babies born were boys.\n(a) Which hospital do you think recorded more such days? (i) The larger hospital. (ii) The smaller hospital. (iii) About the same (that is, within 5% of each other). (b) Let  (resp., ) be the Bernoulli random variable which takes the value 1 if more than 60% of the babies born in the larger (resp., smaller) hospital on the th day were boys. Determine the distribution of  and of . (c) Let  (resp., ) be the number of days on which more than 60% of the babies born in the larger (resp., smaller) hospital were boys. What type of distribution do  and  have? Compute the expected value and variance in each case. (d) Via the CLT, approximate the 0.84 quantile of  (resp., ). Would you like to revise your answer to part (a)? (e) What is the correlation of  and ? What is the joint pmf of  and ? Visualize the region corresponding to the event  > . Express  ( > ) as a double sum.\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n14\n\n9 R Problems\nR will not be on the exam. However, these problems will help you understand the concepts we've been studying.",
+  "answer": "(a) Solution: When this question was asked in a study, the number of undergraduates who chose each option was 21, 21, and 55, respectively. This shows a lack of intuition for the relevance of sample size on deviation from the true mean (i.e., variance).\n\n(b) Solution: The random variable , giving the number of boys born in the larger\n\nhospital on day , is governed by a Bin(45, 0.5) distribution. So  has a Ber() distribution\n\nwith\n\n45  45  =  ( > 27) =  ( ) 0.545  0.068 =28\n\nSimilarly, the random variable , giving the number of boys born in the smaller hospital on day , is governed by a Bin(15, 0.5) distribution. So  has a Ber() distribution with\n\n15  15  =  ( > 9) =  ( ) 0.515  0.151 =10\n\nWe see that  is indeed greater than , consistent with ().\n\n(c) Solution: Note that  = =1 365  and  = =1 365 . So  has a Bin(365, ) distribution and  has a Bin(365, ) distribution. Thus\n[] = 365  25 [] = 365  55 Var() = 365(1 - )  23 Var() = 365(1 - )  47\n\n(d) Solution: mean + sd in each case:\nFor , 0.84  25 + 23. For , 0.84  55 + 47.\n(e) Since  and  are independent, their joint distribution is determined by multiplying their individual distributions. Both  and  are binomial with  = 365 and  and  computed above. Thus\n\n365\n\n365- 365\n\n365-\n\n, ( =  and  = ) = (, ) = ( )(1 - ) ( )(1 - )\n\nThus\n\n364 365\n ( > ) =   (, )  0.0000916\n=0 =+1\n\n(We used R to do the computations.)\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n37\n\n9 R Problems\n\nR will not be on the exam. However, these problems will help you understand the concepts we've been studying.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

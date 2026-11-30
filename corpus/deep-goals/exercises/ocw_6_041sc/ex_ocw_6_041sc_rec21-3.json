@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec21-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec21",
+ "doc_type": "exercise",
+ "prompt": "Let X1, X2, . . . , be independent Poisson random variables with mean and variance equal to 1. For any n > 0, let Sn = i=1 �n Xi. (a) Show that Sn is Poisson with mean and variance equal to n. Hint: Relate X1, X2, . . . , Xn to a Poisson process with rate 1. (b) Show how the central limit theorem suggests the approximation √ � n �n for large values of the positive integer n. Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": "(a) If we interpret Xi as the number of arrivals in an interval of length 1 in a Poisson process of rate 1, then, Sn = X1 + · · · + Xn can be seen as the number of arrivals in an interval of length n in the Poisson process of rate 1. Therefore, Sn is a Poisson random variable with mean and variance equal to n. (b) We use the random variables X1, . . . , Xn and the random variable Sn = X1 + · · · + Xn. Denoting by Z the standard normal, and applying the central limit theorem, we have for large n P(Sn = n) = P(n − 1/2 < Sn < n + 1/2) −1 Sn − n 1 =P √ < √ ≤√ √ e dz � 1 1 −z2/2�� ≈ √ √e � 2π n �z=0 = √1 2πn where the first equation follows from the fact that Sn takes integer values, the first approximation is suggested by the central limit theorem, and the second approximation uses the fundamental theorem of calculus (the value of a definite integral over a small interval is equal to the length of the interval times the integrand evaluated at some point within the interval). Since Sn is Poisson with mean n, we have P(Sn = n) = e−n nn , n! and by combining the preceding relations, we see that n! ≈ nne−n√2πn = √2πn e � n �n. One may show that lim n→∞ nne−n 2πn so the relative error of the approximation tends to 0 as n → ∞. A more precise estimate is that n! = nne−n 2πn · eλn , where However, one cannot derive these relations from the central limit theorem. Note that the form of the approximation was first discovered by de Moivre in the form n! ≈ nn+1/2e−n·(constant), and gave a complicated expression for the consta√nt. De Moivre’s friend Stirling subsequently showed that the constant has the simple form 2π.",
+ "tests": [],
+ "solution_ref": "recitations/solutions/6c1087e5cbd6ec403e5949fc9d1dcbe2_MIT6_041SCF13_rec21_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes",
+  "clt",
+  "expectation"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

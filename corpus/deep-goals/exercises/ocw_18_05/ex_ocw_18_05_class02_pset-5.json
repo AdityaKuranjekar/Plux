@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class02_pset-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class02_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. Lucky Lucy This is doable, but challenging problem. You should be able to compute  () and  (). It takes a bit of algebraic cleverness to decide if one is always bigger than the other. Lucky Lucy has a coin that you're quite sure is not fair.\n� They will flip the coin twice\n� Let  be the event the tosses are the same, i.e. {,   }\n� Let  be the event the tosses are the different, i.e. { ,  }\nLet  be the probability of heads. Compute and compare  () and  (). (If you don't see the symbolic algebra try p = 0.2, p=0.5)\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: We're given  () = . It's probably easiest to introduce a new letter: let  ( ) = . Of course,  = 1 - , or  +  = 1. We have the following table for two tosses\nOutcomes HH TT HT TH Probability 2 2   So,  () = 2 + 2 and  () = 2. Here's the trick: Since the coin is unfair,   . Thus ( - )2 > 0. Now expand this out:\n( - )2 > 0  2 - 2 + 2 > 0  2 + 2 > 2.\nThe last inequality shows, as long as   ,  () >  (). That is, Lucy is more likely to have both tosses the same.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class02_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

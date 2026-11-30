@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class23_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class23_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Pivoting: confidence intervals and non-rejection regions This question gets at the relationship between confidence intervals and non-rejection regions.\nMain point: For a sample with sample mean , the confidence interval consists of all values  for which a NHST with null hypothesis mean =  would not reject on seeing .\nAssume we have independent data 1, ... ,    (, 2), where  is unknown and  is known.\n(a) For null hypothesis  = 0 give the two-sided non-rejection region for significance level .\n(b) Call the data average . Give the 1 -  confidence interval for .\n(c) Use the , -plane below. Note the conveniently included guides.\n(i) Plot the horizontal line segment at height 0 showing the non-rejection region for 0   = 0 (significance level = ). (ii) Plot the horizontal line segment at other heights showing the non-rejection region for the corresponding .\n\n1\n\n(iii) Plot the vertical line segments showing the 1 -  confidence intervals around 1 and 2\n\n(iv) Plot the vertical line segment at other values of  showing the corresponding confidence\n\ninterval.\n\n/2\n\n=+\n\n/2 =-\n\n0\n\n2\n\n1\n\nUnderstand how the main point connects with your graph.",
+  "answer": ".\n\n/2\n\n/2\n\nSolution: (a) [0 -  , 0 +  ].\n\n/2\n\n/2\n\n(b) [ -  ,  +  ].\n\n(c)\n\n/2 =+\n\n0\n\n/2 =-\n\n2\n\n1\n\nBoth horizontal and vertical segments run between the same guides. So, every  in the confidence interval for  has  in its non-rejection region. That is, the confidence interval consists of all  that would not reject on seeing data .\nSaid differently, if the horizontal non-rejection region based on  intersects the vertical confidence interaval based on . Then both of the following statements are true.\n1.  is in the non-rejection region (based on ). 2.  is in the confidence interval (based on ).\nFor example, 1 is in the non-rejection region for 0 and 0 is in the confidence interval for 1. Likewise 0 and 2 are not in each other's intervals.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class23_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class15_pset-2b",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class15_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Normal/normal\nQuestion. On a basketball team the average career free throw percentage over all players follows a N(75, 62) distribution. In a given year individual players free throw percentage is N(, 42) where  is their career average.\n\nThis season Sophie Lie made 85 percent of her free throws. What is the posterior expected value of her career percentage ?\n\nIn class examples and discussion\n1. Likelihood principle Suppose the prior has been set. Let 1 and 2 be two sets of data. Which of the following are true?\n(a) If the likelihoods (1|) and (2|) are the same then they result in the same posterior. (b) If the likelihoods (1|) and (2|) are proportional (as functions of ) then they result in the same posterior.\n(c) If two likelihood functions are proportional then they are equal.\n\nExtra problems\nExtra 1. Conjugate priors Which of the following likelihood/prior pairs are conjugate?\n\nhypothesis data\n\nprior\n\nlikelihood\n\n(a) Exponential/Normal   [0, )\n\nN(prior\n\n,\n\n2\nprior\n\n)\n\n  1 exp (- 22 (-prior)2 ) prior\n\n(b) Exponential/Gamma   [0, )\n\nGamma(, )\n\nexp() e- exp()\n\n(c) Binomial/Normal (fixed  )\n\n   [0, 1]\n\n 1-1e-\n\ne-\n\nN(prior\n\n,\n\n2\nprior\n\n)\n\nbinomial( , )\n\n 1 exp (- 22 (-prior)2 ) 2 (1 - )- prior\n\n1. none 5. a,b\n\n2. a 6. a,c\n\n3. b 7. b,c\n\n4. c 8. a,b,c\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: This is a normal/normal conjugate prior pair, so we use the update formulas.\nParameter of interest:  = career average.\nData:  = 85 = this year's percentage.\nPrior:   N(75, 36) Likelihood   N(, 16). So (|) = 1e-(-)2/216. The updating weights are\n\n = 1/36,  = 1/16,  +  = 52/576 = 13/144.\n\nTherefore\n\npost = (75/36 + 85/16)/(13/144)  81.9,\n\n2\npost\n\n=\n\n144/13\n\n11.1.\n\nThe posterior pdf is  (| = 85)  N(81.9, 11.1).\n\nIn class examples and discussion\n1. Likelihood principle Suppose the prior has been set. Let 1 and 2 be two sets of data. Which of the following are true? (a) If the likelihoods (1|) and (2|) are the same then they result in the same posterior. (b) If the likelihoods (1|) and (2|) are proportional (as functions of ) then they result in the same posterior. (c) If two likelihood functions are proportional then they are equal. Solution: a: true; b: true, scale factors don't matter c: false\n\nExtra problems\nExtra 1. Conjugate priors Which of the following likelihood/prior pairs are conjugate?\n\nhypothesis data\n\nprior\n\nlikelihood\n\n(a) Exponential/Normal   [0, )\n\nN(prior\n\n,\n\n2\nprior\n\n)\n\n  1 exp (- 22 (-prior)2 ) prior\n\n(b) Exponential/Gamma   [0, )\n\nGamma(, )\n\nexp() e- exp()\n\n(c) Binomial/Normal (fixed  )\n\n   [0, 1]\n\n 1-1e-\n\ne-\n\nN(prior\n\n,\n\n2\nprior\n\n)\n\nbinomial( , )\n\n 1 exp (- 22 (-prior)2 ) 2 (1 - )- prior\n\n1. none 5. a,b\n\n2. a 6. a,c\n\n3. b 7. b,c\n\n4. c 8. a,b,c\n\nSolution: (b) is the only conjugate pair. We have a conjugate prior if the posterior as a function of  has the same form as the prior. (a) Exponential/Normal posterior:\n\n(-prior )2\n\n- 22\n\n-\n\n (|) = 1e prior\n\nThe factor of  before the exponential means this is not the pdf of a normal distribution. Therefore it is not a conjugate prior.\n(b) Exponential/Gamma posterior: Note, we have never learned about Gamma distributions, but it doesn't matter. We only have to check if the posterior has the same form:\n\n (|) = 1e-(+)\n\nThe posterior has the form Gamma( + 1,  + ). This is a conjugate prior.\n(c) Binomial/Normal: It is clear that the posterior does not have the form of a normal distribution.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class15_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "mcq",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

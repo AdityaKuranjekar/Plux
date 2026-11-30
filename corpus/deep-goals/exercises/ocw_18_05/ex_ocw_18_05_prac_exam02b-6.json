@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02b-6",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02b",
+  "doc_type": "exercise",
+  "prompt": "Problem 6. You have data drawn from a normal distribution with a known variance of 16. You set up the following NHST:\n� 0: data follows a  (2, 42) � : data follows a  (, 42) where   2. � Test statistic: standardized sample mean . � Significance level set to  = 0.05.\n\n\f18.05 Practice Exam 2b\n\n3\n\nYou then collected  = 16 data points with sample mean 1.5. (a) Find the rejection region. Draw a graph indicating the null distribution and the rejection region. (b) Find the -value and add it to your picture in part (a). (c) Find the -value for this data and decide whether or not to reject 0 in favor of .",
+  "answer": ". Answers. (a) The test statistic is , so we need a -graph\n(|0)\n\n.025  (part (b)) .025\n\n.975 = -1.96\n\n.025 = 1.96\n\nreject 0\n\ndon't reject 0\n\nreject 0\n\nThe rejection region is  < -1.96 or  > 1.96.\n\n - 2 1.5 - 2\n\n(b) We standardize  to get :  =\n\n=  = -0.5\n\n4/ 16\n\n(c)  = 2 (  -0.5) = 2  (0.3085) = 0.6170. Since  > 0.05 we do not reject 0.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02b_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

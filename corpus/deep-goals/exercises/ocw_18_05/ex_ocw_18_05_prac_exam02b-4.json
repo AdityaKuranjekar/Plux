@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02b-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02b",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. Everyone knows that giraffes are tall, but how much do they weigh? Let's suppose that the weight of male giraffes is normally distributed with mean 1200 kg and standard deviation 200 kg.\n\nI volunteered at the zoo and was given the task of weighing their male giraffe Beau. Now weighing a giraffe is not easy and the process produces random errors following a N(0, 1002) distribution. To compensate for the inaccuracy of the scale I weighed Beau three times and got the following measurements:\n\n1250 kg, 1300 kg, 1350 kg\n\n.\n\nWhat is the posterior expected value of Beau's weight?",
+  "answer": "?\n\nSolution: This is a normal/normal conjugate prior pair, so we use the normal-normal update formulas.\n\n = Beau's weight.\n\n = 3,  = 1300\n\nPrior  N(1200, 2002), so prior = 1200, Likelihood  N( | 1002), so 2 = 1002.\n\n2\nprior\n\n=\n\n2002 .\n\n = 12 = 2001 2 ,\n\n3\n\n = 2 = 1002 .\n\n  prior +\n\n1 2002\n\n1200\n\n+\n\n3 1002\n\n1300\n\nposterior =\n\n=\n\n2\n\n2\n\n +\n\n1/200 + 3/100",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02b_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

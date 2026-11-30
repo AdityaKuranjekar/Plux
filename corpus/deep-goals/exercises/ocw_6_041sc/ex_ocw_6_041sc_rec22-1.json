@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec22-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec22",
+ "doc_type": "exercise",
+ "prompt": "Recitation 22 November 30, 2010 Examples 8.2, 8.7, 8.12, and 8.15 in the textbook Romeo and Juliet start dating, but Juliet will be late on any date by a random amount X, uniformly distributed over the interval [0, θ]. The parameter θ is unknown and is modeled as the value of a random variable Θ, uniformly distributed between zero and one hour. (a) Assuming that Juliet was late by an amount x on their first date, how should Romeo use this information to update the distribution of Θ? (b) How should Romeo update the distribution of Θ if he observes that Juliet is late by x1, . . . , xn on the first n dates? Assume that Juliet is late by a random amount X1, . . . , Xn on the first n dates where, given θ, X1, . . . , Xn are uniformly distributed between zero and θ and are conditionally independent. (c) Find the MAP estimate of Θ based on the observation X = x. (d) Find the LMS estimate of Θ based on the observation X = x. (e) Calculate the conditional mean squared error for the MAP and the LMS estimates. Compare your results. (f) Derive the linear LMS estimator of Θ based on X. (g) Calculate the conditional mean squared error for the linear LMS estimate. Compare your answer to the results of part (e). Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/04a244912604ce17ce76052b6a4d47b5_MIT6_041SCF13_rec22_sol.pdf",
+ "skills": [
+  "probability",
+  "inference",
+  "conditioning",
+  "expectation"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

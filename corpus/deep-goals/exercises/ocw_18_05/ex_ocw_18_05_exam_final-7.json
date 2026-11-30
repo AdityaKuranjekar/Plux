@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam_final-7",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 7. (30: 5,10,5,10 ) This question is about a robot, Bayz-E, who tries to figure out where it is located using Bayesian updating. Bayz-E is randomly placed in front of one of four doors, A, B, C, or D. At every time step, Bayz-E scans the color of the door in front of it. The outcome will be either orange of blue. However, its color scanner is not entirely accurate. Bayz-E scans the door's color correctly with a probability 0.7, and scans the color incorrectly with a probability 0.3.\n\nNote. To avoid confusion for you, the color of the door is written above its letter. (Bayz-E has not yet learned to read, though its machine learning algorithm is working on it.)\n\norange orange blue\n\nblue\n\nA\n\nB\n\nC\n\nD\n\n(a) Bayz-E is placed in front of door A, B, C, or D at random (i.e. the probability of each door is the same). What is the prior probability it is in front of door B?\n(b) Bayz-E scans the door color and detects \"orange.\" What is the posterior probability it is in front of door B?\n(c) After computing the posterior probabilities, Bayz-E moves to the next door to the right. (if it was at door D, it moves to door A). What is the (new) prior probability it is now in front of door C? (That is, after detecting orange in part (b) and after moving one to door to the right.)\n(d) What is the predictive probability that the color scan of this door (after the move in part (c)) will detect \"blue\"?",
+  "answer": "Solution: There are four hypotheses, labeled A, B, C, D according to the door in front of which Bayz-E starts. Each of the four is equally likely, so the prior for  (or for any other door) is 1/4 .\n\n(b) Bayz-E scans the door color and detects \"orange.\" What is the posterior probability it is in front of door B?\n\nSolution: Time to start making tables: We'll abbreviate Bayes numerator as BN.\n\nlikelihood\n\nhypothesis prior P(orange | hypoth.) BN posterior\n\nA (orange) 1/4\n\n7/10\n\n7/40 7/20\n\nB (orange) 1/4\n\n7/10\n\n7/40 7/20\n\nC (blue) 1/4\n\n3/10\n\n3/40 3/20\n\nD (blue) 1/4\n\n3/10\n\n3/40 3/20\n\nsum\n\n1\n\n1/2\n\n1\n\nSo the posterior probability of B is  ( | orange) = 7/20 .\n\n(c) After computing the posterior probabilities, Bayz-E moves to the next door to the right. (if it was at door D, it moves to door A). What is the (new) prior probability it is now in front of door C? (That is, after detecting orange in part (b) and after moving one to door to the right.)\n\nSolution: To keep things straight, we start a new table for the door Bayz-E is currently in\n\nfront of, i.e. after moving. The priors are found by rotating the posteriors from the table\n\nin part (b), e.g. the part (b) posterior probability for  becomes the prior probability for\n\n etc.\n\nhypothesis\n\nprior\n\nlikelihood BN 2 posterior 2\n\nA (orange) 3/20 -part (b) posterior for D\n\nB (orange) 7/20 -part (b) posterior for A\n\nC (blue) 7/20 -part (b) posterior for B\n\nD (blue) 3/20 -part (b) posterior for C\n\nsum\n\n1\n\n (now in front of  | orange on first scan) = 7/20 .\n\n(d) What is the predictive probability that the color scan of this door (after the move in part (c)) will detect \"blue\"?\nSolution: We continue the table started in part (c).\n\nhypothesis A (orange) B (orange) C (blue) D (blue)\nsum\n\nprior 3/20 7/20 7/20 3/20\n1\n\nlikelihood P(2nd is blue | hypoth.)\n3/10 3/10 7/10 7/10\n\nBN 2 9/200 21/200 49/200 21/200\n100/200\n\nposterior 2\n\nThe predictive probability is the total probability of blue, i.e. the sum of the Bayes numerator column:\n (blue on second door | orange on first door) = 1/2 .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-14",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 14. Coins We have a `bent' coin with an unknown probability  of heads. Assume the following:\n� Prior for the value of :  () = 2(1 - ) on [0, 1].\n� Data: toss once and get tails.\n(a) Find the posterior pdf to this data. (b) Suppose you toss again and get tails. Update your posterior from part (a) using this data. (c) On one set of axes graph the prior and the posteriors from parts (a) and (b).",
+  "answer": "Solution: Here's the update table.\n\nhypoth. prior likelihood\n\nBayes numerator\n\nposterior\n\n2(1 - )  1 -\n\n2(1 - )2\n\n3(1 - )2\n\nTotal\n\n1\n\n = 01 2(1 - )2  = 2/3 1\n\nPosterior pdf: (|) = 3(1 - )2. (Graph below.)\n\nNote: We don't really need to compute  . Once we know the posterior density is of the form 2 we only have to find the value of  which makes it have total probability 1.\n\n(b) Suppose you toss again and get tails. Update your posterior from part (a) using this data.\n\nSolution: We use the posterior from part (a) as the prior for this part. Here's the table.\n\nhypoth.\nTotal\n\nprior 3(1 - )2\n1\n\nlikelihood 1 -\n\nBayes\nnumerator 3(1 - )3,  01 3(1 - )3  = 3/4\n\nposterior 4(1 - )3\n1\n\n\fExam 2 Practice 2, Spring 2022\n\n10\n\nPosterior pdf: (|) = (1 - )3. (c) On one set of axes graph the prior and the posteriors from parts (a) and (b). (c) Solution: Here is the plot of the prior and the two posteriors.\nPrior, posterior a, posterior b\n\n4\n\n3\n\nPosterior b\n\n2\n\n1\n\nPosterior a\n\nPrior\n\n0\n\n0.0\n\n0.2\n\n0.4\n\n0.6\n\n0.8\n\n1.0",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

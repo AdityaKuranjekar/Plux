@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class05a_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class05a_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. (a) Let   Bernoulli(). Compute Var(). (b) Let   Bin(, ). Show Var( ) =  (1 - ). (c) Suppose 1, 2, ... ,  are independent and all have the same standard deviation  = 2. Let  be the average of 1, ... , . What is the standard deviation of ?",
+  "answer": "? (a) Solution: For   Bernoulli() we use a table. (We know [] = .)\n\n() ( - )2\n\n0\n1 -  2\n\n1\n (1 - )2\n\nVar() = [( - )2] = (1 - )2 + (1 - )2 = (1 - )\n\n(b)   bin(, ) means  is the sum of  independent Bernoulli() random variables 1, 2, ..., . For independent variables, the variances add. Since Var() = (1 - ) we have\nVar( ) = Var(1) + Var(2) + ... + Var() = ( - 1).\n(c) Since the variables are independent, we have\nVar(1 + ... + ) = 4.  is the sum scaled by 1/ and the rule for scaling is Var() = 2Var(), so\nVar() = Var( 1 +  +   ) = 2 1 Var(1 + ... + ) = 4 . 2\nThis implies  =  .\nNote: this says that the average of  independent measurements varies less than the individual measurements.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class05a_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

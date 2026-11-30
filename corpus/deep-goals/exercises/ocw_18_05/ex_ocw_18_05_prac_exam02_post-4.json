@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02_post-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02_post",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. Polling confidence intervals You do a poll to see what fraction  of the population supports candidate A over candidate B. (a) How many people do you need to poll to know  to within 1% with 95% confidence.\n1\n\n\fPost Exam 2 Practice, Spring 2022\n\n2\n\n(b) Let  be the fraction of the population who prefer candidate A. If you poll 400 people, how many have to prefer candidate A so that the 90% confidence interval is entirely above  = 0.5.",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02_post_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

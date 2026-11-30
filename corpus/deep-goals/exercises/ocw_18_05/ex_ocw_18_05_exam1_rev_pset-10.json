@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:exam1_rev_pset-10",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam1_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 10. Continuous Joint Distributions Suppose  and  are continuous random variables with joint density function (, ) = ( + 2) on the rectangle [0, 1] � [0, 2].\nWhen doing this problem in class: Only compute the integrals in parts (a) and (b). For the\n1 2\nothers, just give the integrals in a form like   (, )  , but don't compute them.\n00\n(a) Find the value of .\n(b) Let  (, ) be the joint CDF. Compute  (, ). Compute  (1, 2).\n(c) Compute the marginal densities for  and  .\n(d) Are  and  independent? (e) Compute [], [ ], [2 +  2], Cov(,  ), Cor(,  ).\n\n8 Law of Large Numbers, Central Limit Theorem Problems",
+  "answer": "Solution: We need the total probability to be 1. So\n1 2\n  ( + 2)   = 1.\n00\nInner integral: ( + 2)2 = (2 + 4).\n0\nOuter integral: [2 + 4]01 = 5.\n\nSo  = 1/5.\n\n(b) Let  (, ) be the joint CDF. Compute  (, ). Compute  (1, 2).\n\n  Solution:  (, ) =  (  ,   ) =   (, )   = 1     ( + 2)  .\n\n00\n\n50 0\n\nInner integral: 15 [ + 2]0 = 15 ( + 2).\n\nOuter integral:\n\n1 [ 2 + 2  ] = 1 ( 2 + 2) .\n\n5 2\n\n0 5 2\n\nSo, changing back to , :  (, ) = 1 ( 2 + 2) and  (1, 2) = 1. 5 2\n\n(c) Compute the marginal densities for  and  .\n\n2 12\n\n1\n\n22\n\nSolution: () =  (, )  =  ( + 2)  = [ +  ]0 =\n\n0\n\n50\n\n5\n\n1 11 Similarly,  () =  (, )  = ( + 2) .\n\n0\n\n52\n\n1 (2 + 4). 5\n\n\fExam 1 review, Spring 2022\n\n8\n\n(d) Are  and  independent?\nSolution: To see if they are independent we check if the joint density is the product of the marginal densities.\n\n(, ) =  + , ()   () = 125 (2 + 4)(1/2 + 2).\n\nSince these are not equal,  and  are not independent.\n\n(e) Compute [], [ ], [2 +  2], Cov(,  ), Cor(,  ).\n\nSolution:\n\n1 2 [] =   (, )   = 1 1 2   ( + 2)  .\n\n00\n\n50 0\n\nThe integration is similar to all the others in this problem: [] = 8  0.533. 15\n\n1 11 (Or, using (b), [] =  ()  =  (2 + 4)  = 8/15.)\n\n0\n\n50\n\n1 2 Similarly, [ ] =   (, )   = 19  1.267. .\n\n00\n\n15\n\nFor the remaining integrals, we won't show any computation. They all look similar.\n\n[2+ 2] =   (2+2)(, )   = 1 2 1   (2+2)(+2)   = 1 2 67  2.333.\n\n00\n\n50 0\n\n30\n\nFor Cov(,  ) we use the formula Cov(,  ) = [ ] - [][ ].\n\n1 2 [ ] =   (, )   = 1 1 2   ( + 2)   = 2  0.667.\n\n00\n\n50 0\n\n3\n\nCov(,  ) = [ ] - [][ ] = 2 - 8  19  -0.00889. 3 15 15\nTo find the covariance, we need the variances of  and  . For this, we first compute [2], [ 2].\n\n12\n\n12\n\n[2] =   2(, )   = 11/30 and [ 2] =   2(, ),   = 28/15.\n\n00\n\n00\n\nSo, Var() = 11/30 - (8/15)2  0.0822 and Var( ) = 28/15 - (19/15)2  0.262. Thus,   0.0822,   0.262 and Cor(,  ) = Cov(,  )  -0.0606. .\n\n8 Law of Large Numbers, Central Limit Theorem Problems",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam1_rev_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

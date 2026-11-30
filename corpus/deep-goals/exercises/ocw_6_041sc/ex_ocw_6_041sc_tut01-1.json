@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:tut01-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut01",
+ "doc_type": "exercise",
+ "prompt": "Let A and B be events such that A ⊂ B. Can A and B be independent?",
+ "answer": "If A ⊂ B, then P(B ∩ A) = P(A) But we know that in order for A and B to be independent, P(B∩A) = P(A)P(B). Therefore, A and B are independent if and only if P(B) = 1 or P(A) = 0. This could happen, for example, if B is the universe or if A is empty.",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/508762d3eeef4cf1dd59c566404e675a_MIT6_041SCF13_tut01_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

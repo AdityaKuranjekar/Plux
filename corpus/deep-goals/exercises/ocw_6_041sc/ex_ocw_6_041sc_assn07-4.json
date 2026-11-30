@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn07-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn07",
+ "doc_type": "exercise",
+ "prompt": "A single dot is placed on a very long length of yarn at the textile mill. The yarn is then cut into lengths requested by different customers. The lengths are independent of each other, but all distributed according to the PDF fL(l). Let R be be the length of yarn purchased by that customer whose purchase included the dot. Determine the expected value of R in the following cases: (a) fL(l) = λe−λl, l ≥ 0 (b) fL(l) = 2 λ3l2e−λl , l ≥ 0 (c) fL(l) = lel, 0 ≤ l ≤ 1",
+ "answer": "The dot location of the yarn, as related to the size of the pieces of the yarn cut for any particular customer, can be viewed in light of the random incident paradox. (a) Here, the length of each piece of yarn is exponentially distributed. As explained on page 298 of the text, due to the memorylessness of the exponential, the distribution of the length of the piece of yarn containing the red dot is a second order Erlang. Thus, the E[R] = 2E[L] = 2λ . (b) Think of exponentially-spaced marks being made on the yarn, so the length requested by the customers each involve three such sections of exponentially distributed lengths (since the PDF of L is third-order Erlang). The piece of yarn with the dot will have the dot in any one of these three sections, and the expected length of that section, by (a), will be 2/λ, while the expected lengths of the other two sections will be 1/λ. Thus, the total expected length containing the dot is 4/λ. In general, for processes, in which the interarrival intervals with distribution FX(x) are IID, the expected length of an arbitrarily chosen interval is E[X] . We see that for the above parts, this formula is certainly valid. (c) Using the formula stated above, l2el dl el(l2 l3el dl el(l3 Hence, E[R] = 6 − 2e . e−2",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/fa4ee4818a109c8221f19e95840819dd_MIT6_041SCF13_assn07_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "partial"
+}

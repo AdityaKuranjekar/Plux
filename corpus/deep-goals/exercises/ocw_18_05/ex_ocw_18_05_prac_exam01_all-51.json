@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-51",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 51. (Sums of normal random variables) Let ,  be independent random variables where    (2, 5) and    (5, 9) (we use the notation  (, 2)). Let  = 3 - 2 + 1.\n(a) Compute [ ] and Var( ).\n(b) It is known that the sum of independent normal distributions is normal. Compute  (  6).",
+  "answer": "Solution: [ ] = 3[] - 2[ ] + 1 = 6 - 10 + 1 = -3\n\nVar( ) = 9Var() + 4Var( ) = 45 + 36 = 81\n\n(b) It is known that the sum of independent normal distributions is normal. Compute  (  6).\n\nSolution: Since the sum of independent normal is normal part (a) shows:    (-3, 81).\n\nLet    (0, 1). We standardize  :  (  6) =  (  + 3  9 ) =  (  1)  0.84.\n\n9\n\n9",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

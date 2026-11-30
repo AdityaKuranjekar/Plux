@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final_probability-13",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final_probability",
+  "doc_type": "exercise",
+  "prompt": "Problem 13. Suppose  and  are events with 0 <  () < 1 and 0 <  () < 1. (a) If  and  are disjoint can they be independent? (b) If  and  are independent can they be disjoint? (c) If    can they be independent?\nRandom variables, expectation and variance\n� Discrete random variables: events, pmf, cdf\n2\n\n\f� Bernoulli(), binomial(, ), geometric(), uniform() � [], meaning, algebraic properties, [()] � Var(), meaning, algebraic properties � Continuous random variables: pdf, cdf � uniform(,), exponential(), normal(,) � Transforming random variables � Quantiles",
+  "answer": "Solution: The answer to all three parts is `No'. Each of these answers relies on the fact that the probabilities of  and  are strictly between 0 and 1. To show  and  are not independent we need to show either  (  )   ()   () or  (|)   (). (a) No, they cannot be independent:    =    (  ) = 0   ()   (). (b) No, they cannot be disjoint: same reason as in part (a). (c) No, they cannot be independent:        =    (  ) =  () >  ()   (). The last inequality follows because  () < 1.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_probability_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

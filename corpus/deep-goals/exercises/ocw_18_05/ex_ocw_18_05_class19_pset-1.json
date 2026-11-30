@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class19_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class19_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Khan's restaurant Sal is thinking of buying a restaurant and asks about the distribution of lunch customers. The owner provides row one below. Sal records the data in row two himself one week.\nMT W R F S Owner's distribution 0.1 0.1 0.15 0.2 0.3 0.15 Observed # of cust. 30 14 34 45 57 20 Set the significance level ahead of time. 0: the owner's distribution is correct. : the owner's distribution is not correct. Compute both  and 2. Run a chi-square goodness-of-fit test on the null hypotheses:",
+  "answer": ":\n\nSolution: The total number of observed customers is 200. The table of expected (under 0) and observed counts is\nMT W R F S Owner's distribution 0.1 0.1 0.15 0.2 0.3 0.15 Observed # of cust. 30 14 34 45 57 20 Expected # of cust. 20 20 30 40 60 30\nSo,\n = 2   log(/) = 11.39 2 =  ( - )2| = 11.44\n  = 6 - 1 = 5 (6 cells, compute 1 value -the total count- from the data)\n = 1-pchisq(11.39,5) = 0.044.\nSo, at a significance level of 0.05 we reject the null hypothesis in favor of the alternative that the owner's distribution is wrong.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class19_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

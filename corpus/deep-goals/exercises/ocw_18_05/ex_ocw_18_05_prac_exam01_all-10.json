@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-10",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 10. You roll a four-sided die 3 times. For this problem we'll use the sample space with 64 equally likely outcomes. (a) Write down this sample space in set notation. (b) List all the outcomes in each of the following events. (i) A = `Exactly 2 of the 3 rolls are fours' (ii) B = `At least 2 of the 3 rolls are fours' (iii) C = 'Exactly 1 of the second and third rolls is a 4' (iv)",
+  "answer": ")\nSolution: (a) Writing all 64 possibilities is too tedius. Here's a more compact representation\n{(, , ) | , ,  are integers from 1 to 4}\n(b) (i) Here we'll just list all 9 possibilities {(4,4,1), (4,4,2), (4,4,3), (4,1,4), (4,2,4), (4,3,4), (1,4,4), (2,4,4), (3,4,4)}\n(ii) This is the same as (i) with the addition of (4,4,4). { (4,4,1), (4,4,2), (4,4,3), (4,1,4), (4,2,4), (4,3,4), (1,4,4), (2,4,4), (3,4,4), (4,4,4)}\n(iii) This is list is a little longer. If we're systematic about it we can still just write it out. {(1,4,1), (2,4,1), (3,4,1), (4,4,1), (1,4,2), (2,4,2), (3,4,2), (4,4,2), (1,4,3), (2,4,3), (3,4,3), (4,4,3), (1,1,4), (2,1,4), (3,1,4), (4,1,4), (1,2,4), (2,2,4), (3,2,4), (4,2,4), (1,3,4), (2,3,4), (3,3,4), (4,3,4)}\n(iv) {(4,4,1), (4,4,2), (4,4,3), (4,1,4), (4,2,4), (4,3,4)}",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

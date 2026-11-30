@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:assn01-6",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn01",
+ "doc_type": "exercise",
+ "prompt": "Prove that for any three events A, B and C, we have P(A ∩ B ∩ C) ≥ P(A) + P(B) + P(C) − 2. G1†. Consider an experiment whose sample space is the real line. (a) Let {an} be an increasing sequence of numbers that converges to a and {bn} a decreasing sequence that converges to b. Show that lim P([an, bn]) = P([a, b]). Here, the notation [a, b] stands for the closed interval {x | a ≤ x ≤ b}. Note: This result seems intuitively obvious. The issue is to derive it using the axioms of probability theory. (b) Let {an} be a decreasing sequence that converges to a and {bn} an increasing sequence that converges to b. Is it true that lim P([an, bn]) = P([a, b])? Note: You may use freely the results from the problems in the text in your proofs.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/eb6d1a9cfd04480f9cb05c0e351c651d_MIT6_041SCF13_assn01_sol.pdf",
+ "skills": [
+  "probability",
+  "limit-theorems",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

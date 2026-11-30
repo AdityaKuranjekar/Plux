@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. In a ballroom dancing class the students are divided into group  and group . There are six people in group  and seven in group . If four s and four s are chosen and paired off, how many pairings are possible?",
+  "answer": "?\nSolution: Build the pairings in stages and count the ways to build each stage: Stage 1: Choose the 4 from group : (6).\n4 Stage 2: Choose the 4 from group : (7)\n4 We need to be careful because we don't want to build the same 4 couples in multiple ways. Line up the 4 's 1, 2, 3, 4 Stage 3: Choose a partner from the 4 s for 1: 4. Stage 4: Choose a partner from the remaining 3 s for 2: 3 Stage 5: Choose a partner from the remaining 2 s for 3: 2 Stage 6: Pair the last  with 4: 1\nNumber of possible pairings: (6)(7)4!. 44\nNote: we could have done stages 3-6 in one go as: Stages 3-6: Arrange the 4 s opposite the 4 s: 4! ways.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

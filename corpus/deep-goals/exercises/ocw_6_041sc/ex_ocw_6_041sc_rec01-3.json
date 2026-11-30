@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:rec01-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec01",
+ "doc_type": "exercise",
+ "prompt": "A six-sided die is loaded in a way that each even face is twice as likely as each odd face. Construct a probabilistic model for a single roll of this die, and find the probability that a 1, 2, or 3 will come up.",
+ "answer": "Let c denote the probability of a single odd face. Then the probability of a single even face is 2c, and by adding the probabilities of the 3 odd faces and the 3 even faces, we get 9c = 1. Thus, c = 1/9. The desired probability is P({1, 2, 3}) = P({1}) + P({2}) + P({3}) = c + 2c + c = 4c = 4/9.",
+ "tests": [],
+ "solution_ref": "recitations/solutions/8b80a2ddf39c22aa865498a7c11b16ba_MIT6_041SCF13_rec01_sol.pdf",
+ "skills": [
+  "probability",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec20-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec20",
+ "doc_type": "exercise",
+ "prompt": "In your summer internship, you are working for the world’s largest producer of lightbulbs. Your manager asks you to estimate the quality of production, that is, to estimate the probability p that a bulb produced by the factory is defectless. You are told to assume that all lightbulbs have the same probability of having a defect, and that defects in different lightbulbs are independent. (a) Suppose that you test n randomly picked bulbs, what is a good estimate Zn for p, such that Zn converges to p in probability? (b) If you test 50 light bulbs, what is the probability that your estimate is in the range p ± 0.1? (c) The management asks that your estimate falls in the range p ± 0.1 with probability 0.95. How many light bulbs do you need to test to meet this specification? Let Xn and Yn have the distributions shown above. (a) Find the expected value and variance of Xn and Yn. (b) What does the Chebyshev inequality tell us about the convergence of Xn? Yn? (c) Is Yn convergent in probability? If so, to what value? (d) If a sequence of random variables converges in probability to a, does the corresponding sequence of expected values converge to a? Prove or give a counter example. A sequence of random variables is said to converge to a number c in the mean square, if lim E (Xn − c)2 = 0. (e) Use Markov’s inequality to show that convergence in the mean square implies convergence in probability. (f) Give an example that shows that convergence in probability does not imply convergence in the mean square. 3. Random variable X is uniformly distributed between −1.0 and 1.0. Let X1, X2, . . ., be independent identically distributed random variables with the same distribution as X. Determine which, if any, of the following sequences (all with i = 1, 2, . . .) are convergent in probability. Give reasons for your answers. Include the limits if they exist. (a) Xi Xi (b) Yi = i (c) Zi = (Xi)i",
+ "answer": "(a) Let Xi be a random variable indicating the quality of the ith bulb (“1” for good bulbs, “0” for bad ones). Xi’s are independent Bernoulli random variables. Let Zn be Zn = X1 + X2 + ... + Xn . n nvar(Xi) σ2 var(Zn) = where σ2 is the variance of Xi. Applying Chebyshev’s inequality yields, σ2 P (|Zn − p| ≥ ǫ) ≤ 2 , As n → ∞, nǫ2 σ2 → 0 and P (|Zn − p| ≥ ǫ) → 0. Hence, Zn converges to p in probability. (b) By Chebychev’s inequality, P (|Z50 − p| ≥ 0.1) ≤ Since Xi is a Bernoulli random variable, its variance σ2 is p(1 − p), which is less than or equal to 14 . Thus, P (|Z50 − p| ≥ 0.1) ≤ 2 1/4 = 0.5 50(0.1) (c) By Chebychev’s inequality, P (|Zn − p| ≥ 0.1) ≤ 2 ≤ To guarantee a probability 0.95 of falling in the desired range, 2 1/4 < 0.05, n(0.1) which yields n ≥ 500. Note that n ≥ 500 guarantees the accuracy specification even for the highest variance, namely 1/4. For smaller variances, we need smaller values of n to guarantee the desired accuracy. For example, if σ2 = 1/16, n ≥ 125 would suffice.",
+ "tests": [],
+ "solution_ref": "recitations/solutions/63948cd4f2d28a68774dc4ecd3b7fbaf_MIT6_041SCF13_rec20_sol.pdf",
+ "skills": [
+  "probability",
+  "limit-theorems",
+  "inference",
+  "expectation"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "partial"
+}

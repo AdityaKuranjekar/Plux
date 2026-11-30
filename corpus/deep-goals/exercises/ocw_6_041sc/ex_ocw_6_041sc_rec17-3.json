@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec17-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec17",
+ "doc_type": "exercise",
+ "prompt": "Problem 6.27, page 337 in the textbook. Random incidence in an Erlang arrival process. Consider an arrival process in which the interarrival times are independent Erlang random variables or order 2, with mean 2/λ. Assume that the arrival process has been ongoing for a very long time. An external observer arrives at a given time t. Find the PDF of the length of the interarrival interval that contains t. Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/c27265321c689f77d3b140fc128cc423_MIT6_041SCF13_rec17_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes",
+  "expectation",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class05a_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class05a_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Suppose  has range [0, 2] and pdf  () =  2. (a) What is the value of ? (b) Compute the cdf  (). (c) Compute  (1    2). (d) Plot the pdf and use it to illustrate part (c).",
+  "answer": "). (a) Solution: Total probability must be 1. So\n\n ()  =  2 2 2  =  8 = 1   = 3 .\n\n0\n\n0\n\n3\n\n8\n\n(b) The pdf  () is 0 outside of [0, 2] so for 0    2 we have\n\n  () =  2  =  3 = 3 .\n\n0\n\n3\n\n8\n\n () is 0 fo  < 0 and 1 for  > 2.\n2\n(c) We could compute the probability as  () , but rather than redo the integral let's\n1\nuse the cdf:  (1    2) =  (2) -  (1) = 1 - 1 = 7 . 8 8",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class05a_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

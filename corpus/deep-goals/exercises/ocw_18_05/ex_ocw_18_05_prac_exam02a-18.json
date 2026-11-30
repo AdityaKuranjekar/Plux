@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-18",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 18. -test Suppose we have 49 data points with sample mean 6.25 and sample variance 36. We want to test the following hypotheses: (a) 0: the data is drawn from  (4, 2), where  is unknown. : the data is drawn from  (, 2) where   4. Test for significance at the  = 0.05 level. Use the -table to find the  value. (b) Draw a picture showing the null pdf, the rejection region and the area used to compute the -value for part (a).",
+  "answer": "Solution: Our -statistic is\n\n -  6.25 - 4\n\n=\n\n= 2.625\n\n/\n\n6/7\n\n\fExam 2 Practice 2, Spring 2022\n\n13\n\nUnder the null hypothesis   48. Using the -table we find the two-sided -value is\n = 2 �  ( > 2.625) < 2 � 0.005 = 0.01\nBecause  <  we reject 0. (b) Draw a picture showing the null pdf, the rejection region and the area used to compute the -value for part (a). Solution: The null pdf is a -distribution as shown. The rejection region is shown. The area used to compute significance is shown in orange. The area used to compute the -value is shown with blue stripes. Note, the -statistic is inside the rejection region corresponds. This corresponds to the orange completely covering the blue. The critical values for 48 we're looked up in the table.\n(|0)  48\n\n-2.011 reject 0\n\ndo not reject 0\n\n2.011\n\n  = 2.625\n\nreject 0",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn11-5",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn11",
+ "doc_type": "exercise",
+ "prompt": "The RandomView window factory produces window panes. After manufacturing, 1000 panes were loaded onto a truck. The weight Wi of the i-th pane (in pounds) on the truck is modeled as a random variable, with the assumption that the Wi’s are independent and identically distributed. Textbook problems are courtesy of Athena Scientific, and are used with permission. (a) Assume that the measured weight of the load on the truck was 2340 pounds, and that var(Wi) ≤ 4. Find an approximate 95 percent confidence interval for μ = E[Wi], using the Central Limit Theorem. (b) Now assume instead that the random variables Wi are i.i.d., with an exponential distribution with parameter θ > 0, i.e., a distribution with PDF fW (w; θ) = θe−θw. What is the maximum likelihood estimate of θ, given that the truckload has weight 2340 pounds?",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/7fcc2325155ea6be487a0b2e556e9848_MIT6_041SCF13_assn11_sol.pdf",
+ "skills": [
+  "probability",
+  "clt",
+  "inference",
+  "conditioning"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class15_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class15_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Normal-normal updating\n\nFor\n\ndata\n\n1, ... ,\n\nwith\n\ndata\n\nmean\n\n=\n\n1 +...+\n\n1 = 2 ,\nprior\n\n  = 2,\n\npost = prior +   +  ,\n\n2\npost\n\n=\n\n1.\n\n+\n\nSuppose we have one data point  = 2 drawn from N(, 32) Suppose  is our parameter of interest with prior   N(4, 22). (a) Identify prior, prior, , , and . (b) Make a Bayesian update table, but leave the posterior as an unsimplified product. (c) Use the updating formulas to find the posterior.",
+  "answer": ".\n\nSolution: (a) prior = 4, prior = 2,  = 3,  = 1,  = 2. (b)\n\nhypoth.\n\nprior  ()  N(4, 22) 1 exp ( 8 -(-4)2 )\n\nlikelihood (|)  N(, 32) 2 exp ( 18 -(2-)2 )\n\nposterior  (|)  N(post, p2ost) 3 exp ( 8 -(-4)2 ) exp ( 18 -(2-)2 )\n\n(c) We have  = 1/4,  = 1/9,  +  = 13/36. Therefore\n\npost = (1 + 2/9)/(13/36) = 44/13 = 3.3846\n\n2\npost\n\n=\n\n36/13\n\n=\n\n2.7692\n\nThe posterior pdf is  (| = 2)  N(3.3846, 2.7692).",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class15_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

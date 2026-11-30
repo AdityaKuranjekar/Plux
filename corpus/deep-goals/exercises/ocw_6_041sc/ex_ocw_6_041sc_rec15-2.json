@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec15-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec15",
+ "doc_type": "exercise",
+ "prompt": "Problem 6.15 (a)-(c), p. 331 in text. A service station handles jobs of two types, A and B. (Multiple jobs can be processed simultaneously.) Arrivals of the two job types are independent Poisson processes with parameters λA = 3 and λB = 4 per minute, respectively. Type A jobs stay in the service station for exactly one minute. Each type B job stays in the service station for a random but integer amount of time which is geometrically distributed, with mean equal to 2, and independent of everything else. The service station started operating at some time in the remote past. (a) What is the mean, variance, and PMF of the total number of jobs that arrive within a given three-minute interval? (b) We are told that during a 10-minute interval, exactly 10 new jobs arrived. What is the probability that exactly 3 of them are of type A? (c) At time 0, no job is present in the service station. What is the PMF of the number of type B jobs that arrive in the future, but before the first type A arrival?",
+ "answer": "(a) The total arrival process corresponds to the merging of two independent Poisson processes, and is therefore Poisson with rate λ = λA + λB = 7. Thus, the number N of jobs that arrive in a given three-minute interval is a Poisson random variable, with E[N ] = 3λ = 21, var(N ) = 21, and PMF n = 0, 1, 2, . . . . (b) Each of these 10 jobs has probability λA/(λA + λB) = 3/7 of being type A, independently of the others. Thus, the binomial PMF applies and the desired probability is equal to �10�� 3 �3� 4 �7 37 7 (c) Each future arrival is of type A with probability λA/(λA + λB) = 3/7 of being type A, independently of the others. Thus, the number K of arrivals until the first type A arrival is geometric with parameter 3/7. The number of type B arrivals before the first type A arrival is equal to K − 1, and its PMF is similar to a geometric, except that it is shifted by one unit to the left. In particular, � 3 � � 4 �k pK(k) = 7 7 , k = 0, 1, 2, . . . .",
+ "tests": [],
+ "solution_ref": "recitations/solutions/a3aa400468e7b54b54ca2ad6a03772fe_MIT6_041SCF13_rec15_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes",
+  "expectation",
+  "variance"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

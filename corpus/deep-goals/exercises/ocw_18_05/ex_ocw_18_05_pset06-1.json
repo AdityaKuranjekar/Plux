@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset06-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset06",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. (10 pts.) Continuous MLE Suppose we have a distribution with the following pdf (called a gamma distribution)\n(|) =   5 4e-. (4)!\nSuppose we have independent data 1, 2, ... ,  drawn from this distribution. Find the maximum likelihood estimate (MLE) for . Suggestion: The likelihood can be compactly written in terms of the sum S and the product P of the data.",
+  "answer": ".\nSolution: The likelihood for  is (|) = 4!  5 4 e-. So, the likelihood of the data is\n\n 5 (data|) =  (|) =   4e-,\n\n=1\n\n(4!)\n\nwhere  =   (product of data) and  =   (sum of data). So, the log likelihood is\n\n() = 5 ln() + 4 ln( ) -  -  ln(4!).\n\nTaking the derivative and setting it to 0, we get\n\n() = 5 -  = 0  The MLE  = 5 .\n\nNote: It turns out, the distribution mean is 5/ and  = 5/(/) = 5/, where  is the data mean.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset06_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

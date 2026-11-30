@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-13",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 13. Peter and Jerry disagree over whether 18.05 students prefer Bayesian or frequentist statistics. They decide to pick a random sample of 10 students from the class and get Shelby to ask each student which they prefer. They agree to start with a prior  ()  Beta(2, 2), where  is the percent that prefer Bayesian.\n(a) Let 1 be the number of people in the sample who prefer Bayesian statistics. What is the pmf of 1? (b) Compute the posterior distribution of  given 1 = 6. (c) Use R to compute 50% and 90% probability intervals for . Center the intervals so that the leftover probability in both tails is the same.\n(d) The maximum a posteriori (MAP) estimate of  (the peak of the posterior) is given by  = 7/12, leading Jerry to concede that a majority of students are Bayesians. In light of your answer to part (c) does Jerry have a strong case?\n(e) They decide to get another sample of 10 students and ask Neil to poll them. Write down in detail the expression for the posterior predictive probability that the majority of\n\n\fExam 2 Practice 2, Spring 2022\n\n4\n\nthe second sample prefer Bayesian statistics. The result will be an integral with several terms. Don't bother computing the integral.",
+  "answer": "Solution: 1  Bin(10, ).\n\n(b) Compute the posterior distribution of  given 1 = 6.\n\nSolution: We have prior:\n\n() = 1(1 - )\n\nand likelihood:\n\n(1 = 6 | ) = 26(1 - )4, where 2 = (106 ).\n\nThe Bayes numerator is ()(1|) = 127(1 - )5. So the normalized posterior is\n\n(|1) = 37(1 - )5\n\nSince the posterior has the form of a Beta(8, 6) distribution it must be a Beta(8, 6) distribution. We can look up the normalizing coefficient 3 = 7! 5! 13! . (c) Use R to compute 50% and 90% probability intervals for . Center the intervals so that the leftover probability in both tails is the same.\nSolution: The 50% interval is [qbeta(0.25,8,6), qbeta(0.75,8,6)] = [0.48330, 0.66319]\nThe 90% interval is [qbeta(0.05,8,6), qbeta(0.95,8,6)] = [0.35480, 0.77604]\n(d) The maximum a posteriori (MAP) estimate of  (the peak of the posterior) is given by  = 7/12, leading Jerry to concede that a majority of students are Bayesians. In light of your answer to part (c) does Jerry have a strong case?\nSolution: If the majority prefer Bayes then  > 0.5. Since the 50% interval includes  < 0.5 and the 90% interval covers a lot of  < 0.5 we don't have a strong case that  > 0.5.\nAs a further test we compute  ( < 0.5|1) = pbeta(0.5,8,6) = 0.29053. So there is still a 29% posterior probability that the majority prefers frequentist statistics.\n\n\fExam 2 Practice 2, Spring 2022\n\n9\n\n(e) They decide to get another sample of 10 students and ask Neil to poll them. Write down in detail the expression for the posterior predictive probability that the majority of the second sample prefer Bayesian statistics. The result will be an integral with several terms. Don't bother computing the integral.\nSolution: Let 2 be the result of the second poll. We want (2 > 5|1). We can compute this using the law of total probability:\n\n1\n(2 > 5|1) =  (2 > 5|)(|1) .\n0\nThe two factors in the integral are:\n\n(2 > 5|) = (106 )6(1 - )4 + (107 )7(1 - )3 + (108 )8(1 - )2\n\n+ (10)9(1 - )1 + (10)10(1 - )0\n\n9\n\n10\n\n(|1) = 13! 7!5! 7(1 - )5\n\nThis can be computed exactly or numerically in R using the integrate() function. The answer is  (2 > 5 |1 = 6) = 0.5521.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

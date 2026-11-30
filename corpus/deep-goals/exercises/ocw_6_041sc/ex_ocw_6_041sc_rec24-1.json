@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec24-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec24",
+ "doc_type": "exercise",
+ "prompt": "A blackbody at temperature θ radiates photons of all wavelengths, described by its characteristic spectrum. This problem will have you estimate θ, which is fixed but unknown. The PMF for the number of photons K in a given wavelength range and a fixed very short time interval is given by, pK (k; θ) = 1 e−k/θ, k = 0, 1, 2, ... Z (θ) Z(θ) is a normalization factor for the probability distribution (the physicists call it the partition function). You are given the task of determining the temperature of the body to two significant digits by photon counting in non-overlapping time intervals of duration one second. The photon emissions in non-overlapping time intervals are statistically independent from each other. (a) Determine the normalization factor Z(θ). (b) Compute the expected value of the photon number measured in any 1 second time interval, μK = Eθ[K], and its variance, varθ(K) = σK2 . (c) You count the number ki of photons detected in n non-overlapping 1 second time intervals. Find the maximum likelihood estimator, θˆn, fo�r temperature θ. Note, it might be useful to introduce the average photon number sn i=1 n ki. In order to keep the analysis simple we assume that the body is hot, i.e. θ ≫ 1. You may use the approximation: for θ ≫ 1. In the following questions we wish to estimate the mean of the photon count in a one second time interval using the estimator Kˆ , which is given by, (d) Find the number of samples n for which the noise to signal ratio for Kˆ , (i.e., μσKˆKˆ ), is 0.01. (e) Find a 95% confidence interval for the mean photon count estimate for the situation in part (d). (You may use the central limit theorem.)",
+ "answer": "(a) Normalization of the distribution requires: 1 = pK (k; θ) = k=0 k=0 Z(θ) Z(θ) k=0 Z(θ) · (1 − e−1/θ) so Z(θ) = 1−e−1/θ 1 . (b) Rewriting pK(k; θ) as: pK (k; θ) = e−1/θ 1 − e−1/θ , k = 0, 1, . . . the probability distribution for the photon number is a geometric probability distribution with probability of success p = 1 − e−1/θ, and it is shifted with 1 to the left since it starts with k = 0. Therefore the photon number expectation value is and its variance is σK2 = 2 1 − p = e−1/θ 2 −1/θ 2 = μK + μK . (c) The joint probability distribution for the ki is pK (k1, ..., kn; θ) = n −ki/θ 1 e− θ i=1 1 Pn ki . The log likelihood is −n · log Z(θ) − 1/θ i=1 �n ki. We find the maxima of the log likelihood by setting the derivative with respect to the parameter θ to zero: dθ log pK (k1, ..., kn; θ) = −n · θ2(1 − e−1/θ) + θ2 ki = 0 or e1/θ − 1 = n ki = sn. For hot body, and we obtain θ ≈ n ki = sn. Thus the maximum likelihood estimator Θˆ n for the temperature is given in this limit by the sample mean of the photon number (d) According to the central limit theorem, the sample mean for large enough n (in the limit) approaches a Gaussian distribution with standard deviation our root mean square error σK σΘˆ n = √ . allow only for relative root mean square error in the temperature, we need 0.01μK . With σ2K = μ2K + μK it follows that √n > σK = 100 0.01μK In general, for large temperatures, i.e. large mean photon numbers μK ≫ 1, we need about 10,000 samples. (e) The 95% confidence interval for the temperature estimate for the situation in part (d), i.e. σK σΘˆ n = √ = 0.01μK , n is [Kˆ − 1.96σKˆ , Kˆ + 1.96σKˆ ] = [Kˆ − 0.0196μK , Kˆ + 0.0196μK ].",
+ "tests": [],
+ "solution_ref": "recitations/solutions/08a141959f5d1effbb5fdcd6d3fd53be_MIT6_041SCF13_rec24_sol.pdf",
+ "skills": [
+  "probability",
+  "clt",
+  "inference",
+  "conditioning"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

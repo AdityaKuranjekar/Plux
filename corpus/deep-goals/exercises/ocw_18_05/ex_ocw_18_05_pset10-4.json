@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset10-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset10",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. (10 pts.) (Candy) A candy manufacturer produces packs of candy targeted to weigh 52 grams. A quality control manager was concerned that the variation in the actual weights was larger than acceptable. That is, They were concerned that some packs weighed significantly less than 52-grams and some weighed significantly more than 52 grams. In order to estimate , the standard deviation of the weights of the nominal 52-gram packs, they took a random sample of n = 10 packs off of the factory line. The random sample yielded a sample variance of 4.2 grams2. (a) Use the random sample to derive a 95% confidence interval for . Note: the interval is for  not 2. (b) What assumptions did you make about the sample in order to make your estimate.\n1",
+  "answer": "Solution: We have  = 10 and 2 = 4.2. Assuming that the weights are normally dis-\n\n2\n\n(-1)2\n\n2\n\ntributed with variance  , we know that 2  9. We have\n\n0.025 = qchisq(0.975, 9) = 19.023 0.975 = qchisq(0.025, 9) = 2.7004\n\nThe 95% confidence interval for  is given by\n\n[  , 2( - 1)   ]  [1.4096, 3.7414] 2( - 1)\n\n0.975\n\n0.025\n\n(b) What assumptions did you make about the sample in order to make your estimate.\nSolution: In order to use a 2 confidence interval we assumed that the weights of the packs of candy are independent and normally distributed with variance 2.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset10_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

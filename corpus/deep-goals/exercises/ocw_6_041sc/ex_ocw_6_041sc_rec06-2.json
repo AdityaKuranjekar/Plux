@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:rec06-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec06",
+ "doc_type": "exercise",
+ "prompt": "Consider an outcome space comprising eight equally likely event points, as shown below: (1/8) (1/8) (1/8) (1/8) (a) Which value(s) of x maximize(s) E[Y | X = x]? (b) Which value(s) of y maximize(s) var(X | Y = y)? (c) Let R = min(X, Y ). Prepare a neat, fully labeled sketch of pR(r), (d) Let A denote the event X2 ≥ Y . Determine numerical values for the quantities E[XY ] and",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/f88c8cdefe2ab4e818dc29b231aec685_MIT6_041SCF13_rec06_sol.pdf",
+ "skills": [
+  "probability",
+  "variance",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

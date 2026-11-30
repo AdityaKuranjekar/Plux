@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class06b_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class06b_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Standardization Suppose  is a random variable with mean  and standard deviation . Let  be the standardization of . (a) Give the formula for  in terms of ,  and . (b) Use the algebraic properties of mean and variance to show  has mean 0 and standard deviation 1.",
+  "answer": ". Solution: (a)  =  -  .\n (b) The problem asks us to verify that [] = 0 and Var() = 1.\n\nWe use the properties\n\n[ + ] = [] +  =  +  Var( + ) = 2Var() = 22.\n\n1\n\nIn the following, don't forget that [] =  and Var() = 2.\n\n[] =  [  -  ] = 1 [ - ] = 1 ([] - ) = 0.\n\nVar() = Var (  -   ) = 2 1 Var( - ) = 2 1 Var() = 2 1  2 = 1.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class06b_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

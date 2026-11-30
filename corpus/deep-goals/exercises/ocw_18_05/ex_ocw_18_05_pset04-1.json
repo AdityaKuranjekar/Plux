@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset04-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset04",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. (25: 5,5,10,5 pts.) Time to failure Recall that an exponential random variable   exp() has pdf given by () = - on   0. (a) Compute  (  ). (b) Compute the mean and standard deviation of . You need to set up the necessary integrals, but you can use Wolfram Alpha or another application to do the computation. (Of course, it will be good for you if you compute the integrals by hand!) (c) Suppose that 1 and 2 are independent exp() random variables. Let  = min(1, 2). Find the cdf and pdf of  . (Hint: first find a formula for  (  )?) Note: for independent continuous random variables 1, 2, you can assume the following formula:\n (1  1, 2  2) =  (1  1) (2  2).\n(d) Suppose we are testing 3 different brands of light bulbs 1, 2, and 3 whose lifetimes are exponential random variables with mean 1/2, 1/3, and 1/5 years, respectively. Assuming that all of the bulbs are independent, what is the expected time before one of the bulb fails. (Hint: part (c) was a warmup for this problem.)",
+  "answer": "Solution:\n\n (  ) = 1 -  ( < ) = 1 -  e- = 1 - (1 - e-) = e-.\n0\n\n(b) Compute the mean and standard deviation of . You need to set up the necessary integrals, but you can use Wolfram Alpha or another application to do the computation. (Of course, it will be good for you if you compute the integrals by hand!)\nSolution: First we compute the mean\n\n[] =  ()  =  e-  = -e- -   e  = -  1 .\n\n0\n\n0\n\n0\n\nFor the variance, we use the formula Var() = [2] - []2.\n\n  [2] =  2()  =  2e-  = -2e- - 2e- - 2e-   = 2\n\n0\n\n0\n\n 2 0 2\n\n21 1\n\n1\n\nSo, Var() = 2 - 2 = 2 . So, standard deviation  = .\n\n(c) Suppose that 1 and 2 are independent exp() random variables. Let  = min(1, 2). Find the cdf and pdf of  . (Hint: first find a formula for  (  )?)\n\nNote: for independent continuous random variables 1, 2, you can assume the following formula:\n (1  1, 2  2) =  (1  1) (2  2).\n\nSolution: For   0, we know that    if and only if both 1   and 2  . So  (  ) =  (1  , 2  ). Since 1 and 2 are independent, using part (a) we get,\n\n (1  , 2  ) =  (1  ) (2  ) = -2.\n\nThus,  () =  (  ) = 1 - -2. Differentiating with respect to  to get the pdf, we\n\nfind\n\n()\n\n=\n\n()\n\n=\n\n2-2.\n\nThat is,  is an exponential random variable with mean 21 .\n\n(d) Suppose we are testing 3 different brands of light bulbs 1, 2, and 3 whose lifetimes are exponential random variables with mean 1/2, 1/3, and 1/5 years, respectively. Assuming\n\n1\n\nthat all of the bulbs are independent, what is the expected time before one of the bulb fails. (Hint: part (c) was a warmup for this problem.)\nSolution: Let 1, 2, and 3 be the lifetimes of bulbs 1, 2 and 3, respectively. Then we know 1  exp(2), 2  exp(3), 3  exp(5). Let  = min(1, 2, 3). Then  is the time to the first failure of a bulb. Following the same argument as in (c), we have\n\n (  ) =  (1  ) (2  ) (3  ) = e-10.\n\nThus, the cdf of  is  () = 1 - -10 and the pdf,  () is given by\n\n()\n\n=\n\n()\n\n=\n\n10-10.\n\nWe found that   exp(10). Therefore, [ ] = 101 .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset04_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

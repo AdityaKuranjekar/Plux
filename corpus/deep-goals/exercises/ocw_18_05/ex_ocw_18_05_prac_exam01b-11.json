@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01b-11",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01b",
+  "doc_type": "exercise",
+  "prompt": "Problem 11. (More Central Limit Theorem) The average IQ in a population is 100 with standard deviation 15 (by definition, IQ is normalized so this is the case). What is the probability that a randomly selected group of 100 people has an average IQ above 115?\n\n\fExam 1 Practice II, Spring 2022\n\n3\n\nMore problems",
+  "answer": "Solution: Let  be the IQ of a randomly selected person. We are given [] = 100 and  = 15. Let  be the average of the IQ's of 100 randomly selected people. Then we know\n [] = 100 and  = 15/ 100 = 1.5.\nThe problem asks for  ( > 115). Standardizing we get  ( > 115)   ( > 10). This is effectively 0.\n\nMore problems",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01b_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

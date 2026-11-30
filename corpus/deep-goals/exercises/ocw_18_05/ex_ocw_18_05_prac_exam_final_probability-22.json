@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final_probability-22",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final_probability",
+  "doc_type": "exercise",
+  "prompt": "Problem 22. Suppose that  is a random variable that takes on values 0, 2 and 3 with probabilities 0.3, 0.1, 0.6 respectively. Let  = 3( - 1)2. (a) What is the expectation of ? (b) What is the variance of ? (c) What is the expection of  ? (d) Let  () be the cumulative density function of  . What is  (7)?",
+  "answer": ")? (a) Solution: We first make the probability tables\n 023 prob. 0.3 0.1 0.6\n 3 3 12 So, [] = 0  0.3 + 2  0.1 + 3  0.6 = 2 (b) Solution: [2] = 0  0.3 + 4  0.1 + 9  0.6 = 5.8  Var() = [2] - []2 = 5.8 - 4 = 1.8. (c) Solution: [ ] = 3  0.3 + 3  0.1 + 12  6 = 8.4. (d) Solution: From the table we see that  (7) =  (  7) = 0.4.\n8\n\n\fProblem 23. Suppose you roll a fair 6-sided die 25 times (independently), and you get $3 every time you roll a 6. Let  be the total number of dollars you win.\n\n(a) What is the pmf of .\n\n(b) Find [] and Var().\n\n(c) Let  be the total won on another 25 independent rolls. Compute and compare [+ ], [2], Var( +  ), Var(2).\n\nExplain briefly why this makes sense.\n\n(a) Solution: There are a number of ways to present this. Here's one:\n\n  3 binomial(25, 1/6), so\n\n ( = 3) = (25) ( 1  ) ( 5 25- ) , 6 6\n\nfor  = 0, 1, 2, ... , 25.\n\n(b) Solution:   3 binomial(25, 1/6). Recall that the mean and variance of binomial(, ) are  and (1 - ). So,\n[] = 3 = 3  25  1 = 75/6, and Var() = 9(1 - ) = 9  25(1/6)(5/6) = 125/4. 6\n(c) Solution: [ +  ] = [] + [ ] = 150/6 = 25., [2] = 2[] = 150/6 = 25. Var( +  ) = Var() + Var( ) = 250/4. Var(2) = 4Var() = 500/4. The means of  +  and 2 are the same, but Var(2) > Var( +  ). This makes sense because in  +  sometimes  and  will be on opposite sides from the mean so distances to the mean will tend to cancel, However in 2 the distance to the mean is always doubled.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_probability_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

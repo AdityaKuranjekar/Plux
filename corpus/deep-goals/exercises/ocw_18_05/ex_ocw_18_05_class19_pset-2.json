@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class19_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class19_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Genetic linkage In 1905, William Bateson, Edith Saunders, and Reginald Punnett were examining flower color and pollen shape in sweet pea plants by performing crosses similar to those carried out by Gregor Mendel. The genes for color and shape are given by: Purple flowers (P) is dominant over red flowers (p). Long seeds (L) is dominant over round seeds (l).\n1\n\nIn the first generation there were only two genetic types PPLL and ppll. There initial cross was always PPLL with ppll. So this always resulted in PpLl in the second generation. The second generation plants were then crossed randomly with each other to make the third generation.\n\nF0: PPLL x ppll (initial cross) F1: PpLl x PpLl (all second generation plants were PpLl) F2: 2132 plants (third generation)\n\n0 = independent assortment: color and shape are inherited independently.\n\nHere is the data from their experiment.\n\npurple, long purple, round\n\nExpected\n\n?\n\n?\n\nObserved\n\n1528\n\n106\n\nred, long ?\n117\n\nred, round ?\n381\n\nDetermine the expected counts for 2 under 0 and find the -value for a Pearson chi-square test. Explain your findings biologically.",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class19_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

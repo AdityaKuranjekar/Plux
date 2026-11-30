@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset04-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset04",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. (10 pts.) A penny for your thoughts To save a mint, in 2012 Canada decided to do away with its pennies. The Chubby Chef in Equality, Illinois wants to be ready should the United States decide to pass a similar law. The Chubby Chef processes  = 1000 orders of assorted baked goods each day, and will round the price of each order to the nearest nickel (e.g., $3.57 rounds to $3.55 while $3.58 rounds to $3.60). Let  be the probability that the total rounding error over the course of a day is either greater than 100 or less than -100 cents, i.e. exceeds 100 in absolute value. Estimate  using the central limit theorem. Extra credit 5 points Simulate this in R with 10000 trials. (Each trial involves 1000 orders.) Print out or hand copy your code and include it. Give the result of running your code 3 times,",
+  "answer": ",\nSolution: Here's my code. ntrials = 10000 n_orders = 1000 threshold = 100 cnt_above_threshold = 0 for (j in 1:ntrials) {\n# The rounding error is 0, -1, -2, 2, 1 depending on if the price modulo 5 is 0, 1, 2, 3, 4\n# Generate 1000 random orders, just keep the rounding error x = sample(c(0,-1,-2,2,1), n_orders, replace=TRUE) total_error = sum(x) if (abs(total_error) > threshold) {\ncnt_above_threshold = cnt_above_threshold + 1 } }\n\nprob_above_thresh = cnt_above_threshold/ntrials\n\nprint(prob_above_thresh) In three runs it gave 0.0245, 0.0263, 0.0216. This agrees nicely with the CLT estimate.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset04_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

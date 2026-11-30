@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class06b_pset-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class06b_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. Sampling from the standard normal distribution How would you approximate a single random sample from a standard normal distribution using 9 rolls of a ten-sided die? Note:  = 5.5 and 2 = 8.25 for a single roll of a 10-sided die. Hint: CLT is about averages.\n1\n\nExtra problems\nBonus problem An accountant rounds to the nearest dollar. We'll assume the error in rounding is uniform on [-0.5, 0.5]. Estimate the probability that the total error in 300 entries is more than $5.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: The average of 9 rolls is a sample from the average of 9 independent random variables. The CLT says this average is approximately normal with  = 5.5 and  = 8.25/9 = 0.957 If  is the average of 9 rolls then standardizing we get\n =  - 5.5 0.957\nis (approximately) one sample from N(0, 1). So, to approximate a standard normal, we would roll 9 times and compute .\nHistogram of standardized 9 roll simulation\n\n0.4\n\n0.3\n\n0.2\n\nDensity\n\n0.1\n\n0.0\n\n-6 -4 -2\n\n0\n\n2\n\n4\n\n6\n\nStandard normal is shown in orange.  = average of nine rolls:  = 5.5,  = 8.25/9. Standarized statistic:  =  -    (0, 1).\n\nExtra problems\nBonus problem An accountant rounds to the nearest dollar. We'll assume the error in rounding is uniform on [-0.5, 0.5]. Estimate the probability that the total error in 300 entries is more than $5. Solution: Let  be the error in the th entry, so,    (-0.5, 0.5). We have [] = 0 and Var() = 1/12. The total error  = 1 + ... + 300 has [] = 0, Var() = 300/12 = 25, and  = 5. Standardizing we get, by the CLT, /5 is approximately standard normal. That is, /5  . So,  ( < -5 or  > 5)   ( < -1 or  > 1)  0.32 .\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class06b_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

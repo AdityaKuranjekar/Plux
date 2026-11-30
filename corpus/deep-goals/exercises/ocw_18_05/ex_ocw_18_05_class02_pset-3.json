@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class02_pset-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class02_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. D20 Consider the following experiment. Roll a 20-sided die (D20) 9 times. What is the probability that all 9 rolls are distinct. (In class we could actually run this experiment many times with a real die and see how well the experimental data matched the theoretical probability. Later, we will learn how to simulate this experiment in R.) For this experiment, how would you define the sample space, probability function, and event? Compute the probability that all rolls (in one trial of 9 rolls) are distinct.",
+  "answer": ".\n\n20  19  13  12\n\nSolution:\n\n9\n\n= 0.119.\n\n20\n\nReasoning\n\nFor the sample space  we take all sequences of 9 numbers between 1 and 20. We find the\n\nsize of  using the rule of product. There are 20 ways to choose the first number in the sequence, followed by 20 ways to choose the second, etc. Thus, || = 209. Of course, each\n\nof these outcomes is equally likely.\n\nIn our case,  is the event `all 9 numbers in the sequence are distinct'.\n\nWe can use the rule of product to compute || as follows. There are 20 ways to choose the first number, then 19 ways to choose the second, etc. down to 12 ways to choose the ninth number. Thus, we have\n\n|| = 20  19  18  17  16  15  14  13  12\n\nThat is || = 209.\n\nPutting this all together\n\n20  19  18  17  16  15  14  13  12\n\n () =\n\n9\n\n 0.119\n\n20",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class02_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

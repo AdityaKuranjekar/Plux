@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02_post-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02_post",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. Confidence intervals 3 Suppose you made 40 confidence intervals with confidence level 95%. About how many of them would you expect to be \"wrong'? That is, how many would not actually contain the parameter being estimated? Should you be surprised if 10 of them are wrong?\n\n2 Chi-square confidence interval",
+  "answer": "Solution: A 95% confidence means about 5% = 1/20 will be wrong. You'd expect about 2 to be wrong.\nWith a probability  = 0.05 of being wrong, the number wrong follows a Binomial(40, ) distribution. This has expected value 2, and standard deviation 40(0.05)(0.95) = 1.38. 10 wrong is (10-2)/1.38 = 5.8 standard deviations from the mean. This would be surprising.\n\n2 Chi-square confidence interval",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02_post_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

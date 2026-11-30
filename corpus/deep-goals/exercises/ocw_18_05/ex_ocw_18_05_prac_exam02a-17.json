@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-17",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 17. -test Suppose we have 49 data points with sample mean 6.25 and sample variance 12. We want to test the following hypotheses 0: the data is drawn from a  (4, 102) distribution. : the data is drawn from  (, 102) where   4. (a) Test for significance at the  = 0.05 level. Use the tables at the end of this file to compute -values.\n\n\fExam 2 Practice 2, Spring 2022\n\n5\n\n(b) Draw a picture showing the null pdf, the rejection region and the area used to compute the -value.",
+  "answer": "Solution: Our -statistic is\n\n -  6.25 - 4\n\n=  =\n\n= 1.575\n\n/  10/7\n\nUnder the null hypothesis   N(0, 1) The two-sided -value is\n\n = 2 �  ( > 1.575) = 2 � 0.0576 = 0.1152\n\nThe probability was computed from the -table. We interpolated between  = 1.57 and  = 1.58 Because  >  we do not reject 0.\n(b) Draw a picture showing the null pdf, the rejection region and the area used to compute the -value.\nSolution: The null pdf is standard normal as shown. The orange shaded area is over the rejection region. The area used to compute significance is shown in orange. The area used to compute the -value is shown with blue stripes. Note, the -statistic outside the rejection region corresponds to the blue completely covering the orange.\n\n(|0)  N(0, 1)\n\n-1.96\n\n = 1.575 1.96\n\nreject 0\n\ndo not reject 0\n\nreject 0",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

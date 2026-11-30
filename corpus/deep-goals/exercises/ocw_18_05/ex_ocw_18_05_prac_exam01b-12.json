@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01b-12",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01b",
+  "doc_type": "exercise",
+  "prompt": "Problem 12. 20 politicians are having a tea party, 6 Democrats and 14 Republicans. To prepare, they need to choose:\n3 people to set the table, 2 people to boil the water, 6 people to make the scones. Each person can only do 1 task. (Note that this doesn't add up to 20. The rest of the people don't help.) (a) In how many different ways can they choose which people perform these tasks? (b) Suppose that the Democrats all hate tea. If they only give tea to 10 of the 20 people, what is the probability that they only give tea to Republicans? (c) If they only give tea to 10 of the 20 people, what is the probability that they give tea to 9 Republicans and 1 Democrat?",
+  "answer": "? Solution: (a) There are ( 320) ways to choose the 3 people to set the table, then ( 217) ways to choose the 2 people to boil water, and ( 615) ways to choose the people to make scones. So the total number of ways to choose people for these tasks is\n\n(20)(17)(15) = 20!  17!  15! = 20! = 775975200.\n\n3 2 6\n\n3! 17! 2! 15! 6! 9! 3! 2! 6! 9!\n\n(b) The number of ways to choose 10 of the 20 people is (10 20) The number of ways to choose\n\n10 people from the 14 Republicans is (10 14). So the probability that you only choose 10\n\nRepublicans is\n\n(14 10) 14! = 10! 4!  0.00542\n\n(10 20)\n\n20! 10! 10!\n\n\fExam 1 Practice II, Spring 2022\n\n7\n\nAlternatively, you could choose the 10 people in sequence and say that there is a 14/20 probability that the first person is a Republican, then a 13/19 probability that the second one is, a 12/18 probability that third one is, etc. This gives a probability of\n\n14  13  12  11  10  9  8  7  6  5 . 20 19 18 17 16 15 14 13 12 11\n\n(You can check that this is the same as the other answer given above.) (c) You can choose 1 Democrat in (16) = 6 ways, and you can choose 9 Republicans in ( 914) ways, so the probability equals\n\n6  ( 914) 6  9! 5! 14! 6  14! 10! 10!\n\n20 = 20! =\n\n.\n\n(10)\n\n10! 10!\n\n9! 5! 20!",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01b_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

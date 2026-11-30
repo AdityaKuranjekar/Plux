@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn11-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn11",
+ "doc_type": "exercise",
+ "prompt": "Consider a Bernoulli process X1, X2, X3, . . . with unknown probability of success q. Define the kth inter-arrival time Tk as T1 = Y1, Tk = Yk − Yk−1, k = 2, 3, . . . where Yk is the time of the kth success. This problem explores estimation of q from observed inter-arrival times {t1, t2, t3, . . .}. In problem set 10, we solved the problem using Bayesian inference. Our focus here will be on classical estimation. Textbook problems are courtesy of Athena Scientific, and are used with permission. We assume that q is an unknown parameter in the interval (0, 1]. Denote the true parameter by q∗. Denote by Q�k the maximum likelihood estimate (MLE) of q given k recordings, T1 = t1, . . . , Tk = tk. (a) Compute Q�k. Is this different from the MAP estimate you found in problem set 10? (b) Show that for all ǫ > 0 lim P (c) Assume q∗ ≥ 0.5. Give a lower bound on k such that",
+ "answer": "(a) The likelihood function is PTi (Ti = ti | Q = q) = qk(1 − q) i ti−k. To maximize the above probability we set its derivative with respect to q to zero kqk−1(1 − q) i ti−k − ( ti − k)qk(1 − q) i ti−k−1 = 0, or equivalently � k k(1 − q) − ( ti − k)q = 0, which yields . This is not different from the MAP estimate found before. Since i=1 ti the MAP estimate is calculated using a uniform prior, the likelihood function is a ‘scaled’ version of posterior probability and they can be maximized at the same value of q. (b) Since 1 = i=1 �k Ti , and that each Ti is independent identically distributed, it follows that 1 is actually a sample mean estimator. The weak law of large numbers says that, when the number of samples increases to infinity, the sample mean estimator converges to the actual mean, which is in this case. we can write the limit of probability as �� � �k � i=1 Ti lim P � − ∗ � > ǫ = lim P � − E[T1]� > ǫ = 0. (c) Chebyshev inequality states that ≤ 2 var(T1) . So we have P � − ∗ � ≤ 0.1 = P � − E[T1]� ≥ 0.1 ≥ 1 − 2 var(T1) To ensure the above probability to be greater than 0.95, we need that 1−q 1 − k ∗ 0.12 var(T1) = 1 − k ∗ 0.12 q2 ≥ 0.95, or 1 − q k ≥ 2000var(T1) = 2000 q2 The number of observations k needed depends on the variance of T1. For q close to 1, the variance is close to 0, and the required number of observations is very small (close to 0). For q = 1/2, the variance is maximum (var(T1) = 2), and we require k = 4000. Thus, to guarantee the required accuracy and confidence for all q, we need that,",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/7fcc2325155ea6be487a0b2e556e9848_MIT6_041SCF13_assn11_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes",
+  "limit-theorems",
+  "inference"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-17",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 17. (a) Let  and  be two events. Suppose that the probability that neither event occurs is 3/8. What is the probability that at least one of the events occurs?\n(b) Let  and  be two events. Suppose  () = 0.5,  () = 0.2 and  (()) = 0.4. What is  ()?",
+  "answer": "()?\n(a) Solution:  ((  )) = 3/8   (  ) = 5/8 ..\n\n0.4\n\n0.3 0.2 0.1\n\nFigure for part (a).\n\nFigure for part (b).\n\n(b) Solution: See the figure:  (( )) = 0.4   (( ) = 0.6).\n\n (  ) =  () +  () -  (  )  0.6 = 0.5 +  () - 0.2   () = 0.3 .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

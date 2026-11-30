@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:tut04-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut04",
+ "doc_type": "exercise",
+ "prompt": "Example 3.15, page 169 in text. Ben throws a dart at a circular target of radius r. We assume that he always hits the target, and that all points of impact (x, y) are equally likely. Compute the joint PDF fX,Y (x, y) of the random variables X and Y and compute the conditional PDF fX|Y (x|y). Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "tutorials/solutions/6cf3ade65d1c7f3d195546e82231aa30_MIT6_041SCF13_tut04_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn04-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn04",
+ "doc_type": "exercise",
+ "prompt": "Random variables X and Y have the joint PMF c(x2 + y2), if x ∈ {1, 2, 4} and y ∈ {1, 3}, pX,Y (x, y) = 0, otherwise. (a) What is the value of the constant c? (b) What is P(Y < X)? (c) What is P(Y > X)? (d) What is P(Y = X)? (e) What is P(Y = 3)? (f) Find the marginal PMFs pX (x) and pY (y). (g) Find the expectations E[X], E[Y ] and E[XY ]. (h) Find the variances var(X), var(Y ) and var(X + Y ). (i) Let A denote the event X ≥ Y . Find E[X | A] and var(X | A). The PMF for the result of any one roll of this die is ⎧ ⎪⎪ 1/2, ⎪⎨ pX (x) = 1/4, ⎪⎪⎪ 1/4, ⎩ 0, if x = 1, if x = 2, if x = 3, otherwise. Consider a sequence of six independent rolls of this die, and let Xi be the random variable corresponding to the ith roll. (a) What is the probability that exactly three of the rolls have result equal to 3? (b) What is the probability that the first roll is 1, given that exactly two of the six rolls have result of 1? (c) We are told that exactly three of the rolls resulted in 1 and exactly three resulted in",
+ "answer": "(a) From the joint PMF, there are six (x, y) coordinate pairs with nonzero probabilities of occurring. These pairs are (1, 1), (1, 3), (2, 1), (2, 3), (4, 1), and (4, 3). The probability of a pair is proportional to the sum of the squares of the coordinates of the pair, x2 + y2. Because the probability of the entire sample space must equal 1, we have: (1 + 1)c + (1 + 9)c + (4 + 1)c + (4 + 9)c + (16 + 1)c + (16 + 9)c = 1. Solving for c, we get c = (b) There are three sample points for which y < x: P(Y < X) = P ({(2, 1)}) + P ({(4, 1)}) + P ({(4, 3)}) = 572 + 1772 + 2572 = 72 47 . (c) There are two sample points for which y > x: P(Y > X) = P ({(1, 3)}) + P ({(2, 3)}) = 1072 + 1372 = 72 23 . (d) There is only one sample point for which y = x: P(Y = X) = P ({(1, 1)}) = Notice that, using the above two parts, P(Y < X) + P(Y > X) + P(Y = X) = 47 + 23 + 2 = 1 72 72 72 as expected. (e) There are three sample points for which y = 3: P(Y = 3) = P ({(1, 3)}) + P ({(2, 3)}) + P ({(4, 3)}) = 1072 + 1372 + 2572 = 72 48 . (f) In general, for two discrete random variable X and Y for which a joint PMF is defined, we have pX,Y (x, y) and pY (y) = In this problem the ranges of X and Y are quite restricted so we can determine the marginal PMFs by enumeration. For example, pX(2) = P ({(2, 1)}) + P ({(2, 3)}) = 18 . 72 Overall, we get:   12/72,  pX (x) = 18/72,  42/72,  0, if x = 1, if x = 2, if x = 4, otherwise   24/72, and pY (y) = 48/72,  0, if y = 1, if y = 3, otherwise. (g) In general, the expected value of any discrete random variable X equals xpX (x). For this problem, and E[X] = 1 · 12 + 2 · 18 + 4 · 42 = 3 E[Y ] = 1 · 2472 + 3 · 4872 = 37 . To compute E[XY ], note that pX,Y (x, y) = pX (x)pY (y). Therefore, X and Y are not independent and we cannot assume E[XY ] = E[X]E[Y ]. Thus, we have xypX,Y (x, y) xy = 1 · 272 + 2 · 572 + 4 · 1772 + 3 · 1072 + 6 · 1372 + 12 · 2572 = 961 . (h) The variance of a random variable X can be computed as E[X2]−E[X]2 or as E[(X −E[X])2]. We use the second approach here because X and Y take on such limited ranges. We have var(X) = (1 − 3)2 1272 + (2 − 3)2 1872 + (4 − 3)2 4272 = 23 and var(Y ) = (1 − 73 )2 2472 + (3 − 73 )2 4872 = 98 . X and Y are not independent, so we cannot assume var(X + Y ) = var(X) + var(Y ). The variance of X +Y will be computed using var(X +Y ) = E[(X +Y )2]−(E[X +Y ])",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/ab683c18c51881c120e4d3d011620e05_MIT6_041SCF13_assn04_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "expectation",
+  "variance"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "partial"
+}

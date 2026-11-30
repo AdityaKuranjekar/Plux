@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn04-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn04",
+ "doc_type": "exercise",
+ "prompt": "Given this information, what is the probability that the sequence of rolls is 121212? (d) Conditioned on the event that at least one roll resulted in 3, find the conditional PMF of the number of 3’s.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/ab683c18c51881c120e4d3d011620e05_MIT6_041SCF13_assn04_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "discrete-random-variables",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

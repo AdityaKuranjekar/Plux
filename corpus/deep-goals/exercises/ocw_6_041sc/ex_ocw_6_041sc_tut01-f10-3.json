@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:tut01-f10-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut01-f10",
+ "doc_type": "exercise",
+ "prompt": "The system is operational if there is a path that starts at point A, ends at point B, and consists of operational components. 3. The Chess Problem. This year’s Belmont chess champion is to be selected by the following procedure. Bo and Ci, the leading challengers, first play a two-game match. If one of them wins both games, he gets to play a two-game second round with Al, the current champion. Al retains his championship unless a second round is required and the challenger beats Al in both games. If Al wins the initial game of the second round, no more games are played. Furthermore, we know the following: • The probability that Bo will beat Ci in any particular game is 0.6. • The probability that Al will beat Bo in any particular game is 0.5. • The probability that Al will beat Ci in any particular game is 0.7. Assume no tie games are possible and all games are independent. (a) Determine the apriori probabilities that i. the second round will be required. ii. Bo will win the first round. iii. Al will retain his championship this year. (b) Given that the second round is required, determine the conditional probabilities that i. Bo is the surviving challenger. ii. Al retains his championship. (c) Given that the second round was required and that it comprised only one game, what is the conditional probability that it was Bo who won the first round?",
+ "answer": null,
+ "tests": [],
+ "solution_ref": null,
+ "skills": [
+  "probability",
+  "conditioning",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class17_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class17_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. z statistic Suppose we know the following about our null hypothesis significance test.\n\n� 0: data follows a  (5, 102) � : data follows a  (, 102) where   5. � Test statistic:  = standardized . � Data: 64 data points with  = 6.25. � Significance level set to  = 0.05.\n\n(a) Find the rejection region; draw a picture. (b) Find the -value; add it to your picture. (c) Decide whether or not to reject 0 in favor of . (d) Find the -value for this data; add to your picture. (e) What's the connection between the answers to (b), (c) and (d)?",
+  "answer": ")? The null distribution ( | 0)   (0, 1) (a) The rejection region is || > 1.96, i.e. 1.96 or more standard deviations from the mean. (b) Standardizing  =  - 5 = 1.25 = 1.\n5/4 1.25 (c) Do not reject since  is not in the rejection region. (d) Use a two-sided -value  =  (|| > 1) = 0.32.\n\n0.025 = 1.96 0.975 = -1.96  = shaded area\n= 0.05\n-1.96 reject 0\n\n(|0)  N(0, 1)\n\n0\n\n=1\n\nnon-reject 0\n\n 1.96\nreject 0\n\n(e) The -value not being in the rejection region tells us exactly the same thing as the -value being greater than the significance, i.e. don't reject the null hypothesis 0.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class17_pset_sol.pdf",
+  "skills": [
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

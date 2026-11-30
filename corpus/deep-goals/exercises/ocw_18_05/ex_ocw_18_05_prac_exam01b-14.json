@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01b-14",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01b",
+  "doc_type": "exercise",
+  "prompt": "Problem 14. There is a screening test for prostate cancer that looks at the level of PSA (prostate-specific antigen) in the blood. There are a number of reasons besides prostate cancer that a man can have elevated PSA levels. In addition, many types of prostate cancer develop so slowly that that they are never a problem. Unfortunately there is currently no test to distinguish the different types and using the test is controversial because it is hard to quantify the accuracy rates and the harm done by false positives. For this problem we'll call a positive test a true positive if it catches a dangerous type of prostate cancer. We'll assume the following numbers: Rate of prostate cancer among men over 50 = 0.0005 True positive rate for the test = 0.9 False positive rate for the test = 0.01 Let  be the event a man has a positive test and let  be the event a man has a dangerous type of the disease. Find  (| ) and  (| ).",
+  "answer": "(| ).\n\n\fExam 1 Practice II, Spring 2022\n\n8\n\nSolution: You should write this out in a tree! (For example, see the solution to the next problem.)\nWe compute all the pieces needed to apply Bayes' rule. We're given  ( |) = 0.9   ( |) = 0.1,  ( |) = 0.01   ( |) = 0.99.  () = 0.0005   () = 1 -  () = 0.9995.\nWe use the law of total probability to compute  ( ):\n\n ( ) =  ( |)  () +  ( |)  () = 0.9  0.0005 + 0.01  0.9995 = 0.010445\n\nNow we can use Bayes' rule to answer the questions:\n\n (| ) =  ( |)  () = 0.9 � 0.0005 = 0.043\n\n ( )\n\n0.010445\n\n  ( |)  () 0.1 � 0.0005\n\n-5\n\n (| ) =\n\n=\n\n= 5.0 � 10\n\n ( )\n\n0.989555",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01b_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

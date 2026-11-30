@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset08-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset08",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. (15: 10,5 pts.) Polygraph analogy. In an experiment on the accuracy of polygraph tests, 140 people were instructed to tell the truth and 140 people were instructed to lie. Testers used a polygraph to guess whether or not each person was lying. By analogy, let's say 0 corresponds to the testee telling the truth and  corresponds to the testee lying.\n(a) Describe the meaning of type I and type II errors in this context, and estimate their probabilities based on the table.\n\nTester thinks testee is truthful Tester thinks testee is lying\n\nTestee is truthful 131 9\n\nTestee is lying 15 125\n\n(b) In NHST, what relationships exist between the terms significance level, power, type I\n\n1\n\nerror, and type II error?",
+  "answer": "Solution: Type I error is rejecting the null-hypothesis when it is indeed true. This corre-\n\nsponds to thinking someone is lying when they are in fact being truthful. The experiment\n\nhad\n\n9 140\n\ntype\n\nI\n\nerrors.\n\nThis\n\nis\n\nour\n\nestimate\n\nof\n\nthe\n\nprobability\n\nof\n\na\n\ntype\n\nI\n\nerror.\n\nType II error is not rejecting the null-hypothesis when it is indeed false. This corresponds\n\nto thinking someone is telling the truth when they are in fact lying. Based on the data our estimate of the probability of a Type II error is 140 15 .\n\n(b) In NHST, what relationships exist between the terms significance level, power, type I\n\nerror, and type II error?\n\nSolution: Significance =  (type I error) =  (reject 0 | 0). Power = 1 -  (type II error) =  (reject 0 | ).",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset08_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

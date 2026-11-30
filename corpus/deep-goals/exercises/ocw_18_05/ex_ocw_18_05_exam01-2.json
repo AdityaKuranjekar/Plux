@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:exam01-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam01",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. (15 pts: 10,5) You create passwords as a string of 10 characters such that:\n� 5 of the characters are letters (upper and lower case, i.e. 52 characters) with repetitions allowed,\n� 3 are numbers { 0,1,2,3,4,5,6,7,8,9 } with repetitions allowed, and � 2 are distinct symbols from the list of 5 symbols: { !, @, #, $, & }.\n(a) How many passwords are there? (No need to simplify your answer.)\n\n(b) With all locations for symbols, letters, or numbers in your 10 character password being equally likely, what is the probability that the two symbols are next to each other?\n\n\f18.05 Exam 1\n\n4",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam01_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn06-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn06",
+ "doc_type": "exercise",
+ "prompt": "Random variables X and Y are distributed according to the joint PDF � ax, if 1 ≤ x ≤ 2 and 0 ≤ y ≤ x, fX,Y (x, y) = 0, otherwise. (a) Evaluate the constant a. (b) Determine the marginal PDF fY (y). (c) Determine the conditional expectation of 1/X given that Y = 3/2. (d) Random variable Z is defined by Z = Y − X. Determine the PDF fZ (z).",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/4cdc614a5dac9b4b6c1c227ae92b3ffc_MIT6_041SCF13_assn06_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "expectation",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-11",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 11. Dice. You have a drawer full of 4, 6, 8, 12 and 20-sided dice. You suspect that they are in proportion 1:2:10:2:1. Your friend picks one at random and rolls it twice getting 5 both times. (a) What is the probability your friend picked the 8-sided die? (b) (i) What is the probability the next roll will be a 5? (ii) What is the probability the next roll will be a 15?",
+  "answer": "Solution: The data is 5. Let  be the hypothesis the die is -sided. Here is the update table.\n\nhyp. prior likelihood Bayes numer. posterior\n\n4\n\n1\n\n6\n\n2\n\n8 10\n\n12 2\n\n20 1\n\nTot. 16\n\n0 (1/6)2 (1/8)2 (1/12)2 (1/20)2\n\n0 2/36 10/64 2/144 1/400 0.22819\n\n0 0.243457 0.684723 0.060864 0.010956\n1\n\nSo  (8|data) = 0.685.\n\n(b) (i) What is the probability the next roll will be a 5?\n\n(ii) What is the probability the next roll will be a 15?\n\nSolution: We are asked for posterior predictive probabilities. Let  be the value of the next roll. We have to compute the total probability\n\n(|data) =  (|)(|data) =  likelihood � posterior.\n\nThe sum is over all hypotheses. We can organize the calculation in a table where we multiply the posterior column by the appropriate likelihood column. The total posterior predictive probability is the sum of the product column.\n\n\fExam 2 Practice 2, Spring 2022\n\n7\n\nhyp. posterior likelihood post. to (i) likelihood\n\nto data (i)  = 5\n\n(ii)  = 15\n\n4\n\n0\n\n6 0.243457\n\n8 0.684723\n\n12 0.060864\n\n20 0.010956\n\n0 1/6 1/8 1/12 1/20\n\n0 0.04058 0.08559 0.00507 0.00055\n\n0 0 0 0 1/20\n\nTot. 0.22819\n\n0.13179\n\nSo, (i) ( = 5|data) = 0.132 and (ii) ( = 15|data) = 0.00055.\n\npost. to (ii)\n0 0 0 0 0.00055 0.00055",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

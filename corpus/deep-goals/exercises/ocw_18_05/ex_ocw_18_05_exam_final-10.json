@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam_final-10",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 10. (20: 10,10) MIT has decided to form a new Department of Statistics and Probability. In a vote for the new head of this department, suppose 50% of the MIT population supports Sarah, 20% supports So Hee, and the remaining 30% is split evenly among Jerry, Jen, Alessandre and Gabe.\n(a) A poll asks 100 random people whom they support. Estimate the probability that at least 45% of those polled support Sarah.\n(b) A poll of  people reports that 53% � 5% support Sarah at the 95% confidence level. What is the value of ?",
+  "answer": "Solution: Write  for the fraction of the sample that supports Sarah.\n\n1\n\n1\n\n[] = 0.5,  =  =\n\n2  20\n\nSince  is an average of 100 Bernoulli(0.5) variables, the CLT says it's approximately normal. Standardizing gives\n\n ( > 0.45) =  (  - 0.5 > 0.45 - 0.50 )   ( > -1)  0.84.\n\n1/20\n\n1/20\n\n(b) A poll of  people reports that 53% � 5% support Sarah at the 95% confidence level. What is the value of ?\nSolution: The rule of thumb for 95% polling confidence intercals tells us that\n\n1\n\n0.05 =    = 20   = 400.\n\nIf we use the more precise critical  of 1.96 (for 95%) instead of the 2 in the rule of thumb, we get  = 385 .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

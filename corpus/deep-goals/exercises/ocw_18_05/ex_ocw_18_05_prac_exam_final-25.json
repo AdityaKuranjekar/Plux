@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-25",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 25. A political poll is taken to determine the fraction  of the population that would support a referendum requiring all citizens to be fluent in the language of probability and statistics.\n(a) Assume  = 0.5. Use the central limit theorem to estimate the probability that in a poll of 25 people, at least 14 people support the referendum.\nYour answer to this problem should be a decimal.\n(b) With  unknown and  the number of random people polled, let  be the fraction of the polled people who support the referendum.\nWhat is the smallest sample size  in order to have a 90% confidence that  is within 0.01 of the true value of ?\n\n\fPractice Final, Spring 2022\n\n6\n\nYour answer to this problem should be an integer.",
+  "answer": "Solution: Let   binomial(25, 0.5) = the number supporting the referendum. We know\n\nthat\n\n[] = 12.5,\n\nVar() = 25  1 = 25 , 44\n\n = 52 .\n\nStandardizing and using the CLT we have  =  - 12.5  N(0, 1) Therefore, 5/2\n\n (  14) =  (  - 12.5  14 - 12.5 )   (  0.6) = (-0.6) = 0.2743 ,\n\n5/2\n\n5/2\n\nwhere the last probability was looked up in the -table.\n(b) With  unknown and  the number of random people polled, let  be the fraction of the polled people who support the referendum.\nWhat is the smallest sample size  in order to have a 90% confidence that  is within 0.01 of the true value of ?\nYour answer to this problem should be an integer.\n\n\fPractice Final, Spring 2022\n\n11\n\nSolution: The rule of thumb CI is\n\n1  � 0.05   .\n2\n\nSo\n\nwe\n\nwant\n\n0.05\n\n0.01.\n\n2\n\nFrom the table 0.05 = (-0.05) = 1.65. So we want\n\n1.65\n\n 165\n\n  0.01\n\n2\n\n2\n\n > (82.5)2 = 6806.25\n\nSolution:  = 6807",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

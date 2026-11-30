@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final_probability-23",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final_probability",
+  "doc_type": "exercise",
+  "prompt": "Problem 23. Suppose you roll a fair 6-sided die 25 times (independently), and you get $3 every time you roll a 6. Let  be the total number of dollars you win.\n(a) What is the pmf of .\n(b) Find [] and Var().\n(c) Let  be the total won on another 25 independent rolls. Compute and compare [+ ], [2], Var( +  ), Var(2).\nExplain briefly why this makes sense.",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_probability_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

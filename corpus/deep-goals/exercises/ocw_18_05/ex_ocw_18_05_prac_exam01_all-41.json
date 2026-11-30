@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-41",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 41. Let  be a discrete random variable with pmf  given by:\n -2 -1 0 1 2 () 1/15 2/15 3/15 4/15 5/15\n(a) Let  = 2. Find the pmf of  . (b) Find the value the cdf of  at -3/2, 3/4, 7/8, 1, 1.5, 5. (c) Find the value the cdf of  at -3/2, 3/4, 7/8, 1, 1.5, 5.",
+  "answer": ". (c) Find the value the cdf of  at -3/2, 3/4, 7/8, 1, 1.5, 5. Solution: (a) Note:  = 1 when  = 1 or  = -1, so\n\n ( = 1) =  ( = 1) +  ( = -1).\n\nValues  of  0\n\n1\n\n4\n\npmf  () 3/15 6/15 6/15\n\n(b) and (c) To distinguish the distribution functions we'll write  and  .\n\nUsing the tables in part (a) and the definition () =  (  ) etc. we get\n\n -3/2 3/4 7/8 1\n\n1.5 5\n\n() 1/15 6/15 6/15 10/15 10/15 1\n\n () 0 3/15 3/15 9/15 9/15 1",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

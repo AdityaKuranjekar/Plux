@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:tut09-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut09",
+ "doc_type": "exercise",
+ "prompt": "(d) Find the probability that the process never enters state 1. (e) Find the probability that the process is in state 4 after 10 trials. (f) Given that the process is in state 4 after 10 trials, find the probability that the process was in state 4 after the first trial. 3. Problem 7.13, page 385 in textbook. Consider the Markov chain below. Let us refer to a transition that results in a state with a higher (respectively, lower) index as a birth (respectively, death). Calculate the following quantities, assuming that when we start observing the chain, it is already in steady-state. (a) For each state i, the probability that the current state is i. Textbook problems are courtesy of Athena Scientific, and are used with permission. (b) The probability that the first transition we observe is a birth. (c) The probability that the first change of state we observe is a birth. (d) The conditional probability that the process was in state 2 before the first transition that we observe, given that this transition was a birth. (e) The conditional probability that the process was in state 2 before the first change of state that we observe, given that this change of state was a birth. (f) The conditional probability that the first observed transition is a birth given that it resulted in a change of state. (g) The conditional probability that the first observed transition leads to state 2, given that it resulted in a change of state. Textbook problems are courtesy of Athena Scientific, and are used with permission.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "tutorials/solutions/3a4e461240e7fd3b97d8270dd2b1e6b9_MIT6_041SCF13_tut09_sol.pdf",
+ "skills": [
+  "probability",
+  "markov-chains",
+  "conditioning"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

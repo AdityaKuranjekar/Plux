@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset09-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset09",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. (20: 10,10 pts.) (Two-sample F test for equal variances) In this problem, we want you to become comfortable using the web to learn about new tests and R commands. There are dozens of statistical software packages used by labs and industry, so being able to learn new commands is probably more important than trying to memorize them all. Look at the help file in R for var.test\nWe used R to secretly create a vector  of 20 random samples from an N(0, 1) distribution and a vector  of 20 random samples from a N(10, 1) distribution. These are listed below. With a tiny bit of editing you should be able to copy and paste these into R.\n-0.802, 0.457, 0.972, 0.044, 0.318, -1.380, 0.111, -0.023, -0.700, -1.977, -0.497, 1.471, -1.314, -0.078, -0.505, 0.583, 1.363, -1.863, -2.105, 0.488\n\n9.019, 9.852, 7.947, 9.465, 10.060, 10.508, 9.506, 9.540, 10.218, 9.407, 11.455, 11.422, 7.698, 9.972, 10.928, 11.577, 10.376, 8.605, 9.347, 10.715\n(a) Temporarily erase from your mind the variances used in generating the data. We want to test the null hypothesis that the normal distributions which generated  and  have equal variances. Now use var.test to find the -value for the test for equal variances. (You may\n\nneed to go back and look at the documentation for var.test to see how to do this.) (b) You should look up the F-test for equal variances. Give the formula and compute the F statistic and -value directly. You can use R to compute sample means, sample variances and do arithmetic as needed, but you can't use var.test to do all the work. You will need the R function pf to compute probabilities for the F distribution Should you reject the null-hypothesis at  = 0.05? Note: here is how you get a two-sided -value for this test. If the  -statistic is greater than 1 then\n = 2 � the right tail probability\nIf the  -statistic is less than 1 then\n = 2 � the left tail probability",
+  "answer": "Solution: We let  = the first set of 20 numbers and  the second. R makes it almost too easy. We give the command\nvar.test(x,y).\nR then prints out\nF test to compare two variances\ndata: x and y F = 0.97034, num df = 19, denom df = 19, p-value = 0.9484 alternative hypothesis: true ratio of variances is not equal to 1 95 percent confidence interval:\n0.3840737 2.4515249 sample estimates: ratio of variances\n0.9703434\nSo, the -value is 0.9484 with  -statistic 0.9703. With this -value we do not reject the null hypothesis that the variances are the same.\n(b) You should look up the F-test for equal variances. Give the formula and compute the F statistic and -value directly. You can use R to compute sample means, sample variances and do arithmetic as needed, but you can't use var.test to do all the work. You will need the R function pf to compute probabilities for the F distribution\nShould you reject the null-hypothesis at  = 0.05?\nNote: here is how you get a two-sided -value for this test. If the  -statistic is greater than 1 then\n = 2 � the right tail probability\n\nIf the  -statistic is less than 1 then  = 2 � the left tail probability\n\nSolution: We found the formula for the F statistic for this test at https://en.wikipedia.org/wiki/F-test_of_equality_of_variances\n\n2\n\n=\n\nvar(x)\n\n=\n\n1.1302\n\n2\n\n=\n\nvar(y)\n\n=\n\n1.1647\n\nOur  -statistic is\n\n2\n\nfstat = 2 = 0.9703\n\nThe degrees are freedom are both 19. We are running a two-sided test. So,\n\n = 2*min(pf(fstat, 19, 19), 1-pf(fstat, 19, 19)) = 0.9484\n\nwhich matches our result in part (a).",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset09_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

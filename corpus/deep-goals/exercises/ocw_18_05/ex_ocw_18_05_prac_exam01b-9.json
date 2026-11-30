@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01b-9",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01b",
+  "doc_type": "exercise",
+  "prompt": "Problem 9. (Another Arithmetic Puzzle) Let  and  be two independent Bernoulli(0.5) random variables. Define  and  by:\n =  +  and  =  -  .\n(a) Find the joint and marginal pmf's for  and  . (b) Are  and  independent.",
+  "answer": "Solution: (a)  =  +  takes values 0, 1, 2 and  =  -  takes values -1, 0, 1.\n\nFirst we make two tables: the joint probability table for  and  and a table given the values (,  ) corresponding to values of (,  ), e.g. (,  ) = (1, 1) corresponds to (,  ) = (2, 0).\n\n\\ 0 1 0 1/4 1/4\n1 1/4 1/4 Joint probabilities of  and\n\n\\ 0 1 0 0,0 1,-1\n1 1,1 2,0 Values of (,  ) corresponding to  and\n\nWe can use the two tables above to write the joint probability table for  and  . The marginal probabilities are given in the table.\n\n\\ -1 0 1 0 0 1/4 0 1/4 1 1/4 0 1/4 1/2 2 0 1/4 0 1/4 1/4 1/2 1/4 1\nJoint and marginal probabilities of  and\n\n(b) No probabilities in the table are the product of the corresponding marginal probabilities. (This is easiest to see for the 0 entries.) So,  and  are not independent",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01b_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

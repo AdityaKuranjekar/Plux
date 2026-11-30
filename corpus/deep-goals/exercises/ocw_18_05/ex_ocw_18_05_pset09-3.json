@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset09-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset09",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. (10 pts.) (Chi-square for variance) The following data comes from a normal distribution which you suspect has variance equal to 1. You want to test this against the alternative that the variance is greater than 1.\n\n1\n\n1.76, -2.28, -0.56, 1.46, 0.59, 1.26, -1.94, -0.79, -0.86, -1.41, 2.07, 1.30\nThere is a chi-square test for this. Look at https://www.itl.nist.gov/div898/handbook/eda/section3/eda358.htm and run the test with significance level 0.05. You can use R for the computations, but explain what you are doing and give the value of the test statistic, and the -value.",
+  "answer": ".\n\nSolution: We use the 2 statistic with hypotheses 0: 2 = 1, : 2 > 1.\n\nSo,\n\nwe\n\nhave\n\n2\n0\n\n=\n\n1\n\nand\n\n2\n\n=\n\nsample\n\nvariance\n\n=\n\nvar(data)\n\n=\n\n2.34.\n\n = 12 = number of data points.\n\n2-statistic: 2 = ( - 1)2/02 = 25.74\n\nSince the alternative hypothesis is  > 0, this is a right-sided test. The right-sided -value is p = 1 - pchisq(2, n-1) = 0.0071.\n\nSince  < 0.05 we reject the null hypothesis 0 in favor of the alternative that 2 > 1.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset09_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

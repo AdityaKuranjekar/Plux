@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final_probability-10",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final_probability",
+  "doc_type": "exercise",
+  "prompt": "Problem 10. Suppose you have an urn containing 7 red and 3 blue balls. You draw three balls at random. On each draw, if the ball is red you set it aside and if the ball is blue you put it back in the urn. What is the probability that the third draw is blue? (If you get a blue ball it counts as a draw even though you put it back in the urn.)",
+  "answer": ".)\nSolution: Here is the game tree, 1 means red on the first draw etc.\n\n2\n5/8\n3\n\n1\n6/9\n3/8\n3\n\n7/10\n3/9\n6/9\n3\n\n2\n3/9\n3\n\n3/10\n\n2\n6/9\n3\n\n7/10\n3/9\n3\n\n1\n3/10\n7/10\n3\n\n2\n3/10\n3\n\nSumming the probability to all the 3 nodes we get  (3) = 710  69  38 + 710  39  39 + 310  710  39 + 310  310  310 = 0.350.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_probability_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

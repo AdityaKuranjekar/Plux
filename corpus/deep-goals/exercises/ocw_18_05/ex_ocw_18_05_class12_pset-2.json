@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class12_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class12_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Screening test odds A disease is present in 0.005 of the population. A screening test has a 0.05 false positive rate and a 0.02 false negative rate.\n1\n\n(a) Give the prior odds a patient has the disease Assume the patient tests positive (b) What is the Bayes factor for this data? (c) What are the posterior odds they have the disease? (d) Based on your answers to (a) and (b) would you say a positive test (the data) provides strong or weak evidence for the presence of the disease.",
+  "answer": ".\nSolution: Let + = `has disease' and - = `doesn't have disease'. Let + = positive test (a) (+) =  (+)  ( = 0.005 = 0.00503 -) 0.995\n\n(b) The likelihoods are  (+|+) = 0.98,  (+|-) = 0.05. So the Bayes factor = likelihood ratio =  (+|+) = 0.98 = 19.6\n (+|-) 0.05 (c) Posterior odds = Bayes factor � prior odds = 19.6 � 0.00504 = 0.0985\n(d) Yes, a Bayes factor of 19.6 indicates a positive test is strong evidence the patient has the disease. The posterior odds are still small because the prior odds are extremely small.\nIt would have been slower, but we could have computed the posterior odds by first computing the posterior probabilities using a Bayesian update table.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class12_pset_sol.pdf",
+  "skills": [
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

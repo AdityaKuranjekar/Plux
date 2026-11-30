@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset07-7",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset07",
+  "doc_type": "exercise",
+  "prompt": "Problem 7. (15: 10,5 pts.) (Censored data) Sometimes data is not reported in full. This can mean only reporting values in a certain range or not reporting exact values. We call such data censored.\n\nWe have a 4-sided die and a 6-sided die. One of them is chosen at random and rolled 5 times. Instead of reporting the number of spots on a roll we censor the data and just report\n1 if the roll is a 1; 0 if the roll is not a 1.\n(a) Suppose the data for the five rolls is 1, 0, 1, 1, 1. Starting from a flat prior on the choice of die, update in sequence and report, after each roll, the posterior odds that the chosen die is the 4-sided die. (b) A censored value of 1 is evidence in favor of which die? What about 0? How is this reflected in the posterior odds in part (a)?\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: First note that we assume that, given a particular die, the rolls are independent. Let  be the censored value on one roll. The Bayes factor for  is\n\n(|4-sided)\n\n5/6 3/4 = 9/10\n\nBayes factor =\n\n= { 1/4\n\n(|6-sided)\n\n1/6 = 3/2\n\nif  = 0 if  = 1\n\nStarting from the prior odds of 1, we multiply by the appropriate Bayes factor and get the posterior odds after rolls 1-5 are\n\nPrior odds: 1\nPosterior odds after roll 1 = 1  3 = 1.5 2\nPosterior odds after roll 2 = 3  9 = 27 = 1.35 2 10 20\nPosterior odds after roll 3 = 27  3 = 81 = 2.025 20 2 40\nPosterior odds after roll 4 = 81  3 = 243 = 3.0375 40 2 80\nPosterior odds after roll 5 = 243  3 = 729 = 4.55625 80 2 160\n\n(b) A censored value of 1 is evidence in favor of which die? What about 0? How is this reflected in the posterior odds in part (a)?\nSolution: In part (a) we saw the Bayes factor when  = 1 is 3/2. Since this is more than 1 it is evidence in favor of the 4-sided die. When  = 0 the Bayes factor is 9/10, which is evidence in favor of the 6-sided die.\nWe saw this in part (a) because after every value of 1 the odds for the 4-sided die went up and after the value of 0 the odds went down.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset07_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

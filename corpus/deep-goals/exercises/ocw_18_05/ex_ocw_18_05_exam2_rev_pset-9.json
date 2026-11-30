@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:exam2_rev_pset-9",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam2_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 9. Two-sample -test Suppose that we have data from 1408 women admitted to a maternity hospital for (i) medical reasons or through (ii) unbooked emergency admission. The duration of pregnancy is measured in complete weeks from the beginning of the last menstrual period.\n(i) Medical: 775 observations with  = 39.08 and 2 = 7.77.\n(ii) Emergency: 633 observations with  = 39.60 and 2 = 4.95.\n(a) Set up and run a two-sample -test to investigate whether the duration differs for the two groups.\n(b) What assumptions did you make?",
+  "answer": "Solution: The pooled variance for this data is\n\n2 774(7.77) + 632(4.95) 1 1\n\n =\n\n( + ) = 0.0187\n\n1406\n\n775 633\n\nThe  statistic for the null distribution is  -  = -3.8064\n\n\f18.05 Exam 2 in-class review solutions\n\nSpring 2022\n\n5\n\nRather than compute the two-sided -value using 2*pt(-3.8064,1406) we simply note that with 1406 degrees of freedom the  distribution is essentially standard normal and 3.8064 is almost 4 standard deviations. So\n (||  3.8064) =  (||  3.8064)\nwhich is very small, much smaller than  = 0.05 or  = 0.01. Therefore we reject the null hypothesis in favor of the alternative that there is a difference in the mean durations.\n(b) What assumptions did you make?\nSolution: We assumed the data was normal and that the two groups had equal variances. Given the big difference in the sample variances this assumption might not be warranted.\nNote: there are significance tests to see if the data is normal and to see if the two groups have the same variance.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam2_rev_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

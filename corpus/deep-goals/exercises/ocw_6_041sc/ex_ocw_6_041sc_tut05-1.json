@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:tut05-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut05",
+ "doc_type": "exercise",
+ "prompt": "Let Q be a random variable which is uniformly distributed between 0 and 1. On any given day, a particular machine is functional with probability Q. Furthermore, given the value of Q, the status of the machine on different days is independent. (a) Find the probability that the machine is functional on a particular day. (b) We are told that the machine was functional on m out of the last n days. Find the conditional PDF of Q. You may use the identity � 1 pk(1 − p)n−kdp = k!(n − k)!",
+ "answer": "(a) Let A be the event that the machine is functional. Conditioned on the random variable Q taking on a particular value q, P(A|Q = q) = q. Using the continuous form of the total probability theorem, the probability of event A is given by: P(A|Q = q)fQ(q)dq q dq (b) Let B be the event that the machine is functional on m out of the last n days. Conditioned on random variable Q taking on value q (a probability q of being functional) the probability of event B is binomial with n trials, m successes, and a probability q of success in each trial. Again using the total probability theorem, the probability of event B is given by: P(B|Q = q)fQ(q)dq q 1 n m(1 − q)n−mfQ(q)dq 0 m We then find the distribution on Q conditioned on event B using Bayes rule: fQ|B(q) = P(B|Q = q)fQ(q) P(B) = qm(1 − q)n−m 0 ≤ q ≤ 1, n ≥ m.",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/a7e727b784b3ca79ccfce91bb898a37f_MIT6_041SCF13_tut05_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

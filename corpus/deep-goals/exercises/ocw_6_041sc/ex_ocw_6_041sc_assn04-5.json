@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn04-5",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn04",
+ "doc_type": "exercise",
+ "prompt": "Consider a sequence of independent tosses of a biased coin at times t = 0, 1, 2, . . .. On each toss, the probability of a ’head’ is p, and the probability of a ’tail’ is 1 − p. A reward of one unit is given each time that a ’tail’ follows immediately after a ’head.’ Let R be the total reward paid in times 1, 2, . . . , n. Find E[R] and var(R). G1†. A simple example of a random variable is the indicator of an event A, which is denoted by IA: if ω ∈ A otherwise. (a) Prove that two events A and B are independent if and only if the associated indicator random variables, IA and IB are independent. (b) Show that if X = IA, then E[X] = P(A). †Required for 6.431; optional for 6.041",
+ "answer": "5. Let Ik be the reward paid at time k. We have E[Ik] = P(Ik = 1) = P(T at time k and H at time k − 1) = p(1 − p). Computing E[R] is immediate because E[R] = E Ik = E [Ik] = np(1 − p). The variance calculation is not as easy because the Iks are not all independent: E[Ik2] = p(1 − p) E[IkIk+1] = 0 because rewards at times k and k + 1 are inconsistent E[IkIk+l] = E[Ik]E[Ik+l] = p2(1 − p)2 for l ≥ 2 E[R2] = E[( Ik)( Im)] = np(1 − p) + + (n2 − 3n + 2)p2(1 − p)2 n terms with k = m 2(n − 1) terms with |k − m| = 1 n2 − 3n + 2 terms with |k − m| > 1 var(R) = E[R2] − (E[R])2 = np(1 − p) + (n2 − 3n + 2)p2(1 − p)2 − n2p2(1 − p)2 = np(1 − p) − (3n − 2)p2(1 − p)2. G1†. (a) We know that IA is a random variable that maps a 1 to the real number line if ω occurs within an event A and maps a 0 to the real number line if ω occurs outside of event A. A similar argument holds for event B. Thus we have, � 1, IA(ω) = 0, with probability P(A) with probability 1 − P(A) � 1, IB(ω) = 0, with probability P(B) with probability 1 − P(B) If the random variables, A and B, are independent, we have P(A ∩ B) = P(A)P(B). The indicator random variables, IA and IB, are independent if, PIA,IB (x, y) = PIA(x)PIB (y) We know that the intersection of A and B yields. PIA,IB (1, 1) = PIA (1)PIB (1) = P(A)P(B) = P(A ∩ B) We also have, PIA,IB (1, 1) = P(A ∩ B) = P(A)P(B) = PIA(1)PIB (1) PIA,IB (0, 1) = P(Ac ∩ B) = P(Ac)P(B) = PIA (0)PIB (1) PIA,IB (1, 0) = P(A ∩ Bc) = P(A)P(Bc) = PIA (1)PIB (0) PIA,IB (0, 0) = P(Ac ∩ Bc) = P(Ac)P(Bc) = PIA(0)PIB (0) (b) If X = IA, we know that E[X] = E[IA] = 1 · P(A) + 0 · (1 − P(A)) = P(A) †Required for 6.431; optional for 6.041",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/ab683c18c51881c120e4d3d011620e05_MIT6_041SCF13_assn04_sol.pdf",
+ "skills": [
+  "probability",
+  "variance",
+  "joint-distributions",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

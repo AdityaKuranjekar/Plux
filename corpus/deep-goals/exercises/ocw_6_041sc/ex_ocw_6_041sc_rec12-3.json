@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:rec12-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec12",
+ "doc_type": "exercise",
+ "prompt": "Problem 4.16, page 248 in text. Let X and Y be independent standard normal random variables. The pair (X, Y ) can be described in polar coordinates in terms of random variables R ≥ 0 and Θ ∈ [0, 2π], so that X = RcosΘ, Y = RsinΘ. Show that R and Θ are independent (i.e. show fR,Θ(r, θ) = fR(r)fΘ(θ)). (a) Find fR(r). (b) Find fΘ(θ). (c) Find fR,Θ(r, θ).",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/3704dac4aa21f20636b8dfed50838a62_MIT6_041SCF13_rec12_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

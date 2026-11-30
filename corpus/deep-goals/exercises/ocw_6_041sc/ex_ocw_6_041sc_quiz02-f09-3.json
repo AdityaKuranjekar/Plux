@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:quiz02-f09-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:quiz02-f09",
+ "doc_type": "exercise",
+ "prompt": "(10 points) For the following questions, mark the correct answer. If you get it right, you receive 5 points for that question. You receive no credit if you get it wrong. A justification is not required and will not be taken into account. Let X and Y be continuous random variables. Let N be a discrete random variable. (a) (5 points) The quantity E[X | Y ] is always: (i) A number. (ii) A discrete random variable. (iii) A continuous random variable. (iv) Not enough information to choose between (i)-(iii). (b) (5 points) The quantity E[ E[X | Y, N ] | N ] is always: (i) A number. (ii) A discrete random variable. (iii) A continuous random variable. (iv) Not enough information to choose between (i)-(iii).",
+ "answer": "(10 points) (a) (5 points) The quantity E[X | Y ] is always: (i) A number. (ii) A discrete random variable. (iii) A continuous random variable. (iv) Not enough information to choose between (i)-(iii). If X and Y are not independent, then E[X | Y ] is a function of Y and is therefore a continuous random variable. However if X and Y are independent, then E[X | Y ] = E[X] which is a number. (b) (5 points) The quantity E[E[X | Y, N ] | N ] is always: (i) A number. (ii) A discrete random variable. (iii) A continuous random variable. (iv) Not enough information to choose between (i)-(iii). If X, Y and N are not independent, then the inner expectation G(Y, N ) = E[X | Y, N ] is a function of Y and N . Furthermore E[G(Y, N ) | N ] is a function of N , a discrete random variable. If X, Y and N are independent, then the inner expectation E[X | Y, N ] = E[X], which is a number. The expectation of a number given N is still a number, which is a special case of a discrete random variable.",
+ "tests": [],
+ "solution_ref": "exams/solutions/b2ab1cbf41967f99d9b715b4d3b47054_MIT6_041SCF13_qu02_f09_sol.pdf",
+ "skills": [
+  "probability",
+  "continuous-random-variables",
+  "discrete-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

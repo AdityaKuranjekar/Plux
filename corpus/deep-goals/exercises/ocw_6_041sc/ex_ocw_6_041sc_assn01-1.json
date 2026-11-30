@@ -1,0 +1,21 @@
+{
+ "id": "ex:ocw_6_041sc:assn01-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn01",
+ "doc_type": "exercise",
+ "prompt": "Express each of the following events in terms of the events A, B and C as well as the operations of complementation, union and intersection: (a) at least one of the events A, B, C occurs; (b) at most one of the events A, B, C occurs; (c) none of the events A, B, C occurs; (d) all three events A, B, C occur; (e) exactly one of the events A, B, C occurs; (f) events A and B occur, but not C; (g) either event A occurs or, if not, then B also does not occur. In each case draw the corresponding Venn diagrams.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/eb6d1a9cfd04480f9cb05c0e351c651d_MIT6_041SCF13_assn01_sol.pdf",
+ "skills": [
+  "probability",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "open",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

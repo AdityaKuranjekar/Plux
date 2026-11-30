@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:rec05-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec05",
+ "doc_type": "exercise",
+ "prompt": "(a) Derive the expected value rule for functions of random variables E[g(X)] = x g(x)pX (x). (b) Derive the property for the mean and variance of a linear function of a random variable E[Y ] = aE[X] + b, var(Y ) = a2var(X). (c) Derive var(X) = E[X2] − (E[X])2",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/5de531018ac36835acc83ab06de2dbfa_MIT6_041SCF13_rec05_sol.pdf",
+ "skills": [
+  "probability",
+  "expectation",
+  "variance"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-18",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 18. An urn contains 3 orange balls and 2 blue balls. A ball is drawn. If the ball is orange, it is kept out of the urn and a second ball is drawn from the urn. If the ball is blue, then it is put back in the urn and an orange ball is added to the urn. Then a second ball is drawn from the urn.\n(a) What is the probability that both balls drawn are orange?\n(b) If the second drawn ball is orange, what is the probability that the first drawn ball was blue?",
+  "answer": "?\nSolution: Let 1 be the event the first ball is orange and 2 that the second ball is orange. Likewise for 1 and 2. The following tree captures all the details of the game.\n\n3/5\n\n2/5\n\n2/4 1 2/4\n\n4/6 1 2/6\n\n2\n\n2 2\n\n2\n\n(a)  (1  2) = 35  24 = 620 = 0.3 .\n\n (2|1) (1)\n\n64  52\n\n8/30 8\n\n(b)  (1|2) =\n\n=2 3 4 2=\n\n=.\n\n (2)\n\n4  5 + 6  5 17/30 17",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

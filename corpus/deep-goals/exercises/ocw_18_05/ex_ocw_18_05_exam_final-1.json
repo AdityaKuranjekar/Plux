@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:exam_final-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. (15: 5,5,5) You roll a fair six-sided die 8 times. (a) What is the probability that none of the 8 rolls is a six? (b) What is the probability that exactly one of the 8 rolls is a six? (c) What is the expected number of sixes in the 8 rolls? Remember: you can leave numerical expressions unevaluated",
+  "answer": "Solution: (5/6)8  1/4. (Since 54 = 625 and 64 = 1296, we see that (5/6)4 is approximately 1/2. Squaring...) (b) What is the probability that exactly one of the 8 rolls is a six? Solution: This is a binomial probability\n\n8 1 5 7 8  57 ( )  ( )  ( ) = 8  2/5\n\n166\n\n6\n\n(c) What is the expected number of sixes in the 8 rolls? Solution: Expected values add, so Solution: 8  1/6 = 4/3.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam_final_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

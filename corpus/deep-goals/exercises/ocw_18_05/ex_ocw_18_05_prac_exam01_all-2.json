@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. There are 3 arrangements of the word DAD, namely DAD, ADD, and DDA. How many arrangements are there of the word PROBABILITY?",
+  "answer": "? Solution: Sort the letters: A BB II L O P R T Y. There are 11 letters in all. We build arrangements by starting with 11 `slots' and placing the letters in these slots, e.g\nABIBILOPRTY Create an arrangement in stages and count the number of possibilities at each stage: Stage 1: Choose one of the 11 slots to put the A: (11)\n1 Stage 2: Choose two of the remaining 10 slots to put the B's: (10)\n2 Stage 3: Choose two of the remaining 8 slots to put the I's: (8)\n2 Stage 4: Choose one of the remaining 6 slots to put the L: (6)\n1\n1\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n2\n\nStage 5: Choose one of the remaining 5 slots to put the O: (5) 1\nStage 6: Choose one of the remaining 4 slots to put the P: (4) 1\nStage 7: Choose one of the remaining 3 slots to put the R: (3) 1\nStage 8: Choose one of the remaining 2 slots to put the T: (2) 1\nStage 9: Use the last slot for the Y: (1) 1\nNumber of arrangements:\n\n(11)(10)(8)(6)(5)(4)(3)(2)(1) = 11  10  9  8  7  6  5  4  3  2  1 = 9979200\n\n1 2 2111111\n\n22\n\nNote: choosing 11 out of 1 is so simple we could have immediately written 11 instead of belaboring the issue by writing (11). We wrote it this way to show one systematic way to\n1 think about problems like this.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

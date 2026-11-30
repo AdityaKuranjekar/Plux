@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:exam_final-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam_final",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. (10) The Pareto distribution is used in economics modeling. To keep it simple we'll use the Pareto distribution that takes values   1 and has pdf\n(  ) = --1 for   1.\nIt's defined whenever  > 0. Assume 1, ... ,  are  independent samples from a Pareto() distribution, find the maximum likelihood estimate of .",
+  "answer": ".\n\nSolution: The likelihood for these  independent samples is the product of the densities\n\nat all the :\n\n[--1][--1]\n\n1\n\n2\n\n[--1]\n\n=\n\n(1\n\n)--1\n\nThe log likelihood is\n\n log() + log(1  )(- - 1).\n\nThe MLE is the choice of  > 0 that maximizes this function. The function approaches -\nas  approaches 0 or  (because all the  need to be at least 1 to have a chance of being modelled by Pareto; this makes log(1  ) > 0). So any maximum must occur when the derivative with respect to  is zero. That is,\n\n/ - log(1  ) = 0,\n\nwhich gives\n\n=  =  . log(1  )  log()",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

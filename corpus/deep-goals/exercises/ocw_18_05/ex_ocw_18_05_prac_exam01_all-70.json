@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-70",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 70. All or None You have $100 and, never mind why, you must convert it to $1000. Anything less is no good. Your only way to make money is to gamble for it. Your chance of winning one bet is . Here are two extreme strategies: Maximum strategy: bet as much as you can each time. To be smart, if you have less than $500 you bet it all. If you have more, you bet enough to get to $1000.\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n13\n\nMinimum strategy: bet $1 each time. If  < 0.5 (the odds are against you) which is the better strategy? What about  > 0.5?",
+  "answer": "?\nSolution: If  < 0.5 your expected winnings on any bet is negative, if  = 0.5 it is 0, and if  > 0.5 is is positive. By making a lot of bets the minimum strategy will 'win' you close to the expected average. So if   0.5 you should use the maximum strategy and if  > 0.5 you should use the minumum strategy.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

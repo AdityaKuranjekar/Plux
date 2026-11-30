@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset10-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset10",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. (15: 10,5 pts.) Z Suppose we have  data points drawn from a N(, 92) distribution, where the value of the mean  is unknown. (a) Suppose that  = 30 and that the sample mean is  = 15. Give the 95% confidence interval for the mean . Also give the 70% confidence interval. In this problem you should use R to give precise confidence intervals. That is, you should find the critical values to several decimal points of accuracy. (b) Explain why the 95% confidence interval for the mean  is always narrower when  = 90 when  = 30.",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset10_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

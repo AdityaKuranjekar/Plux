@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:assn01-5",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn01",
+ "doc_type": "exercise",
+ "prompt": "Mike and John are playing a friendly game of darts where the dart board is a disk with radius of 10in. Whenever a dart falls within 1in of the center, 50 points are scored. If the point of impact is between 1 and 3in from the center, 30 points are scored, if it is at a distance of 3 to 5in 20 points are scored and if it is further that 5in, 10 points are scored. Assume that both players are skilled enough to be able to throw the dart within the boundaries of the board. Mike can place the dart uniformly on the board (i.e., the probability of the dart falling in a given region is proportional to its area). (a) What is the probability that Mike scores 50 points on one throw? (b) What is the probability of him scoring 30 points on one throw? (c) John is right handed and is twice more likely to throw in the right half of the board than in the left half. Across each half, the dart falls uniformly in that region. Answer the previous questions for John’s throw.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/eb6d1a9cfd04480f9cb05c0e351c651d_MIT6_041SCF13_assn01_sol.pdf",
+ "skills": [
+  "probability",
+  "limit-theorems",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

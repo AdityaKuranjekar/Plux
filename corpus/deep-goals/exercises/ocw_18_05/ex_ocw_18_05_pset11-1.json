@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset11-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset11",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. (20: 10,5,5 pts.) (Height) Suppose  is the average height of a college male. You measure the heights (in inches) of twenty college men, getting data 1, ... , 20, with sample mean  = 69.55 in. and sample variance 2 = 14.26 in2. Suppose that the  are drawn from a normal distribution with unknown mean  and unknown variance 2. (a) Using  and 2, construct a 90% -confidence interval for . (b) Now suppose you are told that the height of a college male is normally distributed with standard deviation 3.77 in. Using the same data as in part (a), construct a 90% -confidence interval for . (c) In (b), how many people in total would you need to measure to bring the width of the 90% z-confidence interval down to 1 inch?",
+  "answer": "Solution: We have  = 20 and  = 0.1 so\n\n/2 = qt(0.05,19) = 1.7291.\n\nThus the 90% -confidence interval is given by\n\n[ - /2   ,  + /2   ]  [68.09, 71.01]\n\n(b) Now suppose you are told that the height of a college male is normally distributed with standard deviation 3.77 in. Using the same data as in part (a), construct a 90% -confidence interval for .\n\nSolution: We have\n\n/2 = qnorm(0.05) = 1.6448.\n\nSo the 90% -confidence interval is given by\n\n[ - /2   ,  + /2   ]  [68.16, 70.94]\n\n(c) In (b), how many people in total would you need to measure to bring the width of the 90% z-confidence interval down to 1 inch?\n Solution: We need  such that 2  0.05  /  = 1. So\n = (2  0.05  )2 = (2  1.6448  3.77)2  153.8.\nSince you need a whole number of people the answer is  = 154 .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset11_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

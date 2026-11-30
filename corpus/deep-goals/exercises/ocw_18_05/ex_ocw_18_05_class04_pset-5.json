@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class04_pset-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class04_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. Don't let one failure stop you Let  = # of successes before the second failure of a sequence of independent Bernoulli() trials. Find the pmf of . Hint: this requires a small amount of counting.\n1\n\nIn class examples and discussion\nGambler's fallacy. [roulette] Fallacy: If black comes up several times in a row then the next spin is more likely to be red. Truth: P(red) remains the same. The roulette wheel spins are independent.\nHot hand Theory: NBA players get `hot'. Data: The data show that player who has made 5 shots in a row is no more likely than usual to make the next shot.\n\nExtra problems\nExtra 1. Suppose   Binomial(, ), i.e. the number of successes in , independent Bernoulli() trials. Explain why  is the sum of  Bernoulli() random variables.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: Let 1, 2, ... ,  be the  Bernoulli trials.  is 1 if it's a success and 0 if it's a failure. If there are  successes, then  of the  are 1 and  -  are 0. If you sum,  ones and  -  zeros you get . That is, the sum of the  Bernoulli variables is the number of successes. In symbols\n\n  = number of successes = .\n=1\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class04_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

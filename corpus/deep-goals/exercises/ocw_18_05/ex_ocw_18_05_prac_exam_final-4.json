@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam_final-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam_final",
+  "doc_type": "exercise",
+  "prompt": "Concept Problem 4. Data is drawn from a normal distribution with unknown mean . We make the following hypotheses: 0:  = 1 and :  > 1. For (i)-(iii) circle the correct answers:\n(i) Is 0 a simple or composite hypothesis? Simple Composite (ii) Is  a simple or composite hypothesis? Simple Composite (iii) Is  a one or two-sided? One-sided Two-sided",
+  "answer": "Solution: (i) Simple (ii) Composite (iii) One-sided",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam_final_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "mcq",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

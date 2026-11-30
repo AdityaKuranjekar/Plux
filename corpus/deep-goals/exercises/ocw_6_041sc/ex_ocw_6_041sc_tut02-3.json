@@ -1,0 +1,20 @@
+{
+ "id": "ex:ocw_6_041sc:tut02-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut02",
+ "doc_type": "exercise",
+ "prompt": "90 students, including Joe and Jane, are to be split into three classes of equal size, and this is to be done at random. What is the probability that Joe and Jane end up in the same class?",
+ "answer": "Suppose we label the classes A, B, and C. Now the probability that Joe and Jane will both be in class A is the number of possible combinations for class A that involve both Joe and Jane, divided by the total number of combinations for class A. Therefore the probability we are after is: �88� �28 90� . Since there are three classrooms, the probability that Joe and Jane end up in the same classroom is simply three times the answer we found above: �88 � 3 · �28 90� . Another way of looking at the problem is described as follows, Assume one of them pick first, say Joe. He can pick any one of the 90 available places. Then it’s Jane’s turn to pick. She has probability of of picking in the same class as Joe. Therefore, 29 (28 88) the overall probability is 89 , which is the same as 3 · 90 .",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/3445b1b8f88b5f5d44b3c38fee7e51db_MIT6_041SCF13_tut02_sol.pdf",
+ "skills": [
+  "probability"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class10_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class10_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Continuous likelihood For continuous likelihood: use the pdf instead of the pmf Box of light bulbs. Lifetime of each bulb  exp(), with unknown parameter . For multiple independent data points, the likelihood is the product of the individual likelihoods. (a) We test 5 light bulbs and find they have lifetimes of 2, 3, 1, 3, 4 years respectively. We assume the tests are independent. (i) Find the likelihood and log likelihood functions (as functions of .) (ii) What is the maximum likelihood estimate (MLE) for ? Reminder: An exponential distribution has pdf (|) = e- (b) Suppose we test 5 bulbs and find they have lifetimes 1, 2, 3, 4, 5 years respectively. Redo Part (a) using these lifetimes.\n1\n\nExtra\nCilantro problem In the Cilantro experiment, assume 55 out of 100 people said Cilantro tastes like soap. Find the maximum likelihood estimate for , the true proportion of people who feel that way.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: (a)(i) For a single data value , the likelihood function is (|) = e-. So, given our data, the likelihood functions for the 5 bulbs are\n\n(2|) = e-2, (3|) = e-3, (1|) = e-1, (3|) = e-3, (4|) = e-4.\n\nWe multiply these together to get the joint likelihood () =  (2, 3, 1, 3, 4|) = e-2  e-3  e-1  e-3  e-4 = 5e-13.\n\nThe log likelihood is () = 5 ln() - 13, (ii) We use calculus to find the maximum likelihood\n\n() = 5 - 13 = 0   = 5 .\n\n13\n\nThe MLE for  is 135 .\n\n(b)(i) For this problem we just replace the explicit numbers 2, 3, 1, 3, 4 by symbols.\nLikelihood = () =  (1, 2, 3, 4, 5|) = 5e-(1+2+3+4+5) Log likelihood = ()5 ln() - ( ) .\n\n(ii) The calculus is identical to that in part (a).\n\n5\n\n5\n\n () = -   = 0   =\n\n.\n\nThe MLE for  is 5 . Note: This is not surprising: we know the mean of an exponential distribution is 1/. The MLE for  is one over the data mean.\n\nExtra\nCilantro problem In the Cilantro experiment, assume 55 out of 100 people said Cilantro tastes like soap. Find the maximum likelihood estimate for , the true proportion of people who feel that way. Solution: The likelihood function for  is () = (100)55(1 - )45.\n55 Method 2. Log likelihood Because the log function turns multiplication into addition it is often convenient to use the log of the likelihood function\nlog likelihood = ln(likelihood) = ln( (data | )).\n\nIn our example\n\nLog likelihood () = ln ((100)) + 55 ln() + 45 ln(1 - ). 55\n\n(Note: The first term is just a messy constant.) Now we can set the derivative of () to 0 to find the MLE.\n\n() = 55 - 45 = 0.  1-\n\nThis is easy to solve for . We get  = 0.55.\nAdding a hat is a standard way of indicating an estimate, i.e. unknown parameter\n\n is an estimate of the\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class10_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

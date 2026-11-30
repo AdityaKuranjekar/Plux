@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec10-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec10",
+ "doc_type": "exercise",
+ "prompt": "Provide clear reasoning; partial credit is possible Heather and Taylor play a game using independent tosses of an unfair coin. A head comes up on any toss with probability p, where 0 < p < 1. The coin is tossed repeatedly until either the second time head comes up, in which case Heather wins; or the second time tail comes up, in which case Taylor wins. Note that a full game involves 2 or 3 tosses. 2.1. Consider a probabilistic model for the game in which the outcomes are the sequences of heads and tails in a full game. Provide a list of the outcomes and their probabilities of occurring. 2.2. What is the probability that Heather wins the game? 2.3. What is the conditional probability that Heather wins the game given that head comes up on the first toss? 2.4. What is the conditional probability that head comes up on the first toss given that Heather wins the game? • Question",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/b758eed8104e121af3f897da6127acbb_MIT6_041SCF13_rec10_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "joint-distributions",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

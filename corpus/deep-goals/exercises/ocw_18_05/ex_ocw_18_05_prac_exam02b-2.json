@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02b-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02b",
+  "doc_type": "exercise",
+  "prompt": "Problem 2.\n\nThe Pareto distribution with parameter  has range [1, ) and pdf\n() =\n\nSuppose the data\n\n5, 2, 3\n\nwas drawn independently from such a distribution. Find the maximum likelihood estimate (MLE) of .",
+  "answer": ".\n   3 Solution: likelihood = (data | ) =      =  .\n5 2 3 30\n\n1\n\n\f18.05 Practice Exam 2b Solutions\n\n2\n\nTherefore, log likelihood = ln((data | )) = 3 ln() -  ln(30). We find the maximum likelihood by setting the derivative equal to 0:\n\n ln((data | )) = 3 - ln(30) = 0.\n\nSolving we get  = 3 . ln(30)",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02b_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

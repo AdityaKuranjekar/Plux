@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn07-5",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn07",
+ "doc_type": "exercise",
+ "prompt": "Consider a Poisson process of rate λ. Let random variable N be the number of arrivals in (0, t] and M be the number of arrivals in (0, t + s], where t, s ≥ 0. (a) Find the conditional PMF of M given N , pM|N (m|n), for m ≥ n. (b) Find the joint PMF of N and M , pN,M (n, m). (c) Find the conditional PMF of N given M , pN|M (n|m), for n ≤ m, using your answer to part (b). (d) Rederive your answer to part (c) without using part (b). As a hint, consider what kind of distribution the kth arrival time has if we are given the event {M = m}, where k ≤ m. (e) Find E[N M ].",
+ "answer": "(a) We know there are n arrivals in t amount of time, so we are looking for how many extra arrivals there are in s amount of time. (λs)m−ne−λs pM|N (m|n) = for m ≥ n ≥ 0 (b) By definition: pN,M (n, m) = pM|N (m|n)pN (n) λmsm−ntne−λ(s+t) for m ≥ n ≥ 0 (c) By definition: pN|M (n|m) = pM,N (m, n) pM (m) �m� sm−ntn = n (s + t)m for m ≥ n ≥ 0 (d) We want to find: P(N = n|M = m). Given M=m, we know that the m arrivals are uni­ formly distributed between 0 and t+s. Consider each arrival a success if it occurs before time t, and a failure otherwise. Therefore given M=m, N is a binomial random variable with m trials and probability of success t+s t . We have the desired probability: �m� � t �n � s �m−n P(N = n|M = m) = n t + s t + s for m ≥ n ≥ 0 (e) We can rewrite the expectatation as: E[N M ] = E[N (M − N ) + N 2] = E[N ]E[M − N ] + E[N 2] = (λt)(λs) + var(N ) + (E[N ])2 = (λt)(λs) + λt + (λt)2 where the second equality is obtained via the independent increment property of the poisson process.",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/fa4ee4818a109c8221f19e95840819dd_MIT6_041SCF13_assn07_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes",
+  "conditioning",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

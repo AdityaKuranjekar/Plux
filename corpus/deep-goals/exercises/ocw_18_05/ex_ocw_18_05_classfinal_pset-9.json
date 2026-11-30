@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:classfinal_pset-9",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:classfinal_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 9. (NHST chi-square) A study of recidivism (repeat offenses) of juvenile offenders used an experimental design with random assignment of juveniles to experimental intervention (Family Group Counseling) or\n3\n\n\fcontrol group (diversion programs). 70 out of 200 people in the control group re-offended and 30 out of 200 people in the experimental group re-offended. Use a chi-square significance test to test whether the recidivism rates within 6 months for the two experimental groups are significantly different at a significance level of 0.05.\n4\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "Solution: We will use a chi-square test for homogeneity. Remember we need to use all the data!. For hypotheses we have:\n\n0: the re-offense rate is the same for both groups. : the rates are different.\n\nHere is the table of counts. The computation of the expected counts is explained below.\n\nControl group Experimental group\n\nobserved expected observed expected\n\nRe-offend\n\n70\n\n50\n\n30\n\n50\n\n100\n\nDon't re-offend 130\n\n150\n\n170\n\n150 300\n\n200\n\n200\n\n400\n\nThe expected counts are computed as follows. Under 0 the re-offense rates are the same, say . To find the expected counts we find the MLE of  using the combined data:\n\n = total re-offend = 100 . total subjects 400\n\nThen, for example, the expected number of re-offenders in the control group is 200   = 50. The other expected counts are computed in the same way.\nThe chi-square test statistic is\n\n2 =  (observed - expected)2 = 202 + 202 + 202 + 202  8 + 2.67 + 8 + 2.67  21.33.\n\nexpected\n\n50 150 50 150\n\nFinally, we need the degrees of freedom:  = 1 because this is a two-by-two table and (2 - 1)  (2 - 1) = 1. (Or because we can freely fill in the count in one cell and still be consistent with the marginal counts 200, 200, 100, 300, 400 used to compute the expected counts.)\nFrom the 2 table:  =  (2 > 21.33| = 1) < 0.01.\nConclusion: we reject 0 in favor of . The experimental intervention appears to be effective.\n\n6\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_classfinal_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

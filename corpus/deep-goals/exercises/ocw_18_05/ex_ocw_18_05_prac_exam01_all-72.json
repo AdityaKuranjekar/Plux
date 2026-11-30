@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01_all-72",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01_all",
+  "doc_type": "exercise",
+  "prompt": "Problem 72. (Binomial  normal) Let   binomial(100,1/3). An `exact' computation in R gives  (  30) = 0.2765539. Use the central limit theorem to give an approximation of  (  30)",
+  "answer": ")\n\n\fPractice Exam 1: All Questions, Spring 2022\n\n35\n\nSolution:   binomial(100, 1/3) means  is the sum of 100 i.i.d. Bernoulli(1/3) random variables .\nWe know [] = 1/3 and Var() = (1/3)(2/3) = 2/9. Therefore the central limit theorem says\n  N(100/3, 200/9)\nStandardization then gives\n\n (  30) =  (  - 100/3  30 - 100/3 )   (  -0.7071068)  0.239751\n\n200/9\n\n200/9\n\nWe used R to do these calculations The approximation agrees with the `exact' number to 2 decimal places.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01_all_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

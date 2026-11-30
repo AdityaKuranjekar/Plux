@@ -1,0 +1,20 @@
+{
+ "id": "ex:ocw_6_041sc:rec01-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec01",
+ "doc_type": "exercise",
+ "prompt": "Give a mathematical derivation of the formula P((A ∩ Bc) ∪ (Ac ∩ B)) = P(A) + P(B) − 2P(A ∩ B). Your derivation should be a sequence of steps, with each step justified by appealing to one of the probability axioms.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/8b80a2ddf39c22aa865498a7c11b16ba_MIT6_041SCF13_rec01_sol.pdf",
+ "skills": [
+  "probability"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

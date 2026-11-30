@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class04_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class04_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Interpreting expectation (a) Would you accept a gamble that offers a 10% chance to win $95 and a 90% chance of losing $5? (b) Would you pay $5 to participate in a lottery that offers a 10% percent chance to win $100 and a 90% chance to win nothing? Hint: find the expected value of your winnings in each case.",
+  "answer": ".\nSolution: (a) Here is the table for this random variable.\nValues: 95 -5 PMF: 0.1 0.9\nSo, the expected value is $95  0.1 - $5  0.9 = $5\n\n1\n\n(b) Has the same table, e.g. if you pay $5 and win $100, your net gain is $95. So, it has the same expected value. If you play enough times, you will average winning $5 for every game played.\nDiscussion Framing bias / cost versus loss. The two situations are identical, with an expected value of gaining $5. In a study, 132 undergrads were given these questions (in different orders) separated by a short filler problem. 55 gave different preferences to the two events. Of these, 42 rejected (a) but accepted (b). One interpretation is that we are far more willing to pay a cost up front than risk a loss. (See Judgment under uncertainty: heuristics and biases by Tversky and Kahneman.)\nLoss aversion and cost versus loss sustain the insurance industry: people pay more in premiums than they get back in claims on average (otherwise the industry wouldn't be sustainable), but they buy insurance anyway to protect themselves against substantial losses. Think of it as paying $1 each year to protect yourself against a 1 in 1000 chance of losing $100 that year. By buying insurance, the expected value of the change in your assets in one year (ignoring other income and spending) goes from negative 10 cents to negative 1 dollar. But whereas without insurance you might lose $100, with insurance you always lose exactly $1.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class04_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:assn04-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn04",
+ "doc_type": "exercise",
+ "prompt": "Suppose that X and Y are independent, identically distributed, geometric random variables with parameter p. Show that P(X = i | X + Y = n) = for i = 1, 2, . . . , n − 1.",
+ "answer": "So the probability of exactly three rolls of 3 in a sequence of six independent rolls is 3 �6�( 41 )3( 43 )3 . (b) What is the probability that the first roll is 1, given that exactly two of the six rolls have result of 1? The probability of obtaining a 1 on a single roll is 1/2, and the probability of obtaining a 2 or 3 on a single roll is also 1/2. For the purposes of solvin�g �this problem we treat obtaining a 2 or 3 as an equivalent result. We know that there are ways of rolling exactly two 1’s. Of these 2 ways, exactly 1 = 5 ways result in a 1 in the first roll, since we can place the remaining 1 in any of the five remaining rolls. The rest of the rolls must be either 2 or 3. Thus, the probability that the first roll is a 1 given exactly two rolls had an outcome of 1 is (c) We are now told that exactly three of the rolls resulted in 1 and exactly three resulted in 2. What is the probability of the sequence 121212? We want to find P(121212 | exactly three 1’s and three 2’s) = P(exactly 3 ones and 3 twos) Any partic�ul�ar sequence of three 1’s and three 2’s will have the same probability: (1/2)3(1/4)3. There are possible rolls with exactly three 1’s and three 2’s. Therefore, P(121212 | exactly three 1’s and three 2’s) = 61 . (3) (d) Conditioned on the event that at least one roll resulted in 3, find the conditional PMF of the number of 3’s. Let A be the event that at least one roll results in a 3. Then � 3 �6 P(A) = 1 − P(no rolls resulted in 3) = 1 − 4 . Now let K be the random variable representing the number of 3’s in the 6 rolls. The (unconditional) PMF pK(k) for K is given by �6� � 1 �k � 3 �6−k pK(k) = k 4 4 . We find the conditional PMF pk|A(k | A) using the definition of conditional probability: pK|A(k | A) = P({K = k} ∩ A) P(A) . Thus we obtain � 1 �6�( 1 )k( 3 )6−k pK|A(k | A) = 1−(3/4)6 k 4 4 0 if k = 1, 2, . . . , 6, otherwise. Note that pK|A(0 | A) = 0 because the event {K = 0} and the event A are mutually exclusive. Thus the probability of their intersection, which appears in the numerator in the definition of the conditional PMF, is zero. 3. By the definition of conditional probability, P(X = i | X + Y = n) = P({X = i} ∩ {X + Y = n}) . P(X + Y = n) The event {X = i} ∩ {X + Y = n} in the numerator is equivalent to {X = i} ∩ {Y = n − i}. Combining this with the independence of X and Y , P({X = i} ∩ {X + Y = n}) = P({X = i} ∩ {Y = n − i}) = P(X = i)P(Y = n − i). In the denominator, P(X + Y = n) can be expanded using the total probability theorem and the independence of X and Y : n�−1 P(X + Y = n) = P(X = i)P(X + Y = n | X = i) n�−1 = P(X = i)P(i + Y = n | X = i) n�−1 = P(X = i)P(Y = n − i | X = i) n�−1 = P(X = i)P(Y = n − i) Note that we only get non-zero probability for i = 1, . . . , n − 1 since X and Y are geometric random variables. The desired result is obtained by combining the computations above and using the geometric PMF explicitly: = n) = = = = = P(X = i)P(Y = n − i) n�−1 P(X = i)P(Y = n − i) (1 − p)i−1p(1 − p)n−i−1p n�−1 (1 − p)i−1p(1 − p)n−i−1p n�−1 (1 − p)n n�−1 (1 − p)n 1 i = 1, . . . , n − 1.",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/ab683c18c51881c120e4d3d011620e05_MIT6_041SCF13_assn04_sol.pdf",
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "discrete-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "proof",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

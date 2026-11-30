@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:rec23-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec23",
+ "doc_type": "exercise",
+ "prompt": "Example 9.1, page 463 in textbook Romeo and Juliet start dating, but Juliet will be late on any date by a random amount X, uniformly distributed over the interval [0, θ]. The parameter θ is unknown. Assuming that Juliet was late by an amount x on their first date, find the ML estimate of θ based on the observation X = x.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "recitations/solutions/54f48ff663da739d232f965ff7a83d2d_MIT6_041SCF13_rec23_sol.pdf",
+ "skills": [
+  "probability",
+  "inference",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:prac_exam01a-9",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam01a",
+  "doc_type": "exercise",
+  "prompt": "Problem 9. Suppose that the cdf of  is given by:\n\n0\n\n{{ 1\n\n () =  52 {5\n\n{\n\n1\n\nfor  < 0 for 0   < 2 for 2   < 4 for   4.\n\nDetermine the pmf of .",
+  "answer": ".\nSolution: The jumps in the distribution function are at 0, 2, 4. The value of () at a jump is the height of the jump:\n0 2 4 () 1/5 1/5 3/5",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam01a_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02_post-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02_post",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Confidence interval 2 The volume in a set of wine bottles is known to follow a N(, 25) distribution. You take a sample of the bottles and measure their volumes. How many bottles do you have to sample to have a 95% confidence interval for  with width 1?",
+  "answer": "?\n\nSolution: Suppose we have taken data 1, ... ,  with mean . The 95% confidence interval\n\nfor the mean is  � 0.025  . This has width 2 0.025  . Setting the width equal to 1 and\n\nsubstitituting values 0.025 = 1.96 and  = 5 we get\n\n5\n\n2  1.96  = 1   = 19.6.\n\nSo,  = (19.6)2 = 384. .\nIf we use our rule of thumb that 0.025 = 2 we have /10 = 2   = 400.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02_post_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

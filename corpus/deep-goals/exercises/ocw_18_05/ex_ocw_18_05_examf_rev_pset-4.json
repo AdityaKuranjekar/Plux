@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:examf_rev_pset-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:examf_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. Confidence intervals 3 Suppose you made 40 confidence intervals with confidence level 95%. About how many of them would you expect to be \"wrong'? That is, how many would not actually contain the parameter being estimated? Should you be surprised if 10 of them are wrong?",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_examf_rev_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

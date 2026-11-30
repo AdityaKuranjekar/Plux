@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:prac_exam02a-7",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:prac_exam02a",
+  "doc_type": "exercise",
+  "prompt": "Problem 7. Suppose data 1, ... ,  is drawn from an exponential distribution exp(). Find the maximum likelihood for .",
+  "answer": ".\nSolution: The pdf of exp() is (|) = e-. So the likelihood and log-likelihood functions are\n\n(data|) = e-(1++), ln((data|)) =  ln() -   .\n\nTaking a derivative with respect to  and setting it equal to 0:\n\n ln((data|))  =  -   = 0\n\n 1 =   = .\n\nSo the MLE is  = 1/ .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_prac_exam02a_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

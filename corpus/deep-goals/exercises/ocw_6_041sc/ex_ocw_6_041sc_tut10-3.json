@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:tut10-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut10",
+ "doc_type": "exercise",
+ "prompt": "Consider the following Markov chain: The steady-state probabilities for this process are: Assume the process is in state 1 just before the first transition. (a) Determine the expected value and variance of K, the number of transitions up to and including the next transition on which the process returns to state 1. (b) What is the probability that the state of the system resulting from transition 1000 is neither the same as the state resulting from transition 999 nor the same as the state resulting from transition 1001?",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "tutorials/solutions/1619f5e97ff59a8ae8ef3387316a2f1a_MIT6_041SCF13_tut10_sol.pdf",
+ "skills": [
+  "probability",
+  "markov-chains",
+  "expectation",
+  "variance"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

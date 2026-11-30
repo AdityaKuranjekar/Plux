@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class02_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class02_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. (Inclusion-exclusion) Supposes a class has 50 students: 20 male (M), 25 brown-eyed (B) For a randomly chosen student, what is the range of possible values for  =  (  )? (a)   0.4 (b) 0.4    0.5 (c) 0.4    0.9 (d) 0.5    0.9 (e) 0.5",
+  "answer": "Solution: (d) 0.5    0.9\n\nExplanation: The easy way to answer this is that    has a minumum of 25 members (when all males are brown-eyed) and a maximum of 45 members (when no males have brown-eyes). So, the probability ranges from 0.5 to 0.9 Thinking about it in terms of the inclusion-exclusion principle we have\n (  ) =  ( ) +  () -  (  ) = 0.9 -  (  ).\nSo the maximum possible value of  ( ) happens if M and B are disjoint, so  ( ) = 0. The minimum happens when   , so  (  ) =  ( ) = 0.4.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class02_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

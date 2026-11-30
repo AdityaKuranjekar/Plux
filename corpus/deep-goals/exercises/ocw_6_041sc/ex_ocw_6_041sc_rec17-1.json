@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:rec17-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:rec17",
+ "doc_type": "exercise",
+ "prompt": "Iwana Passe is taking a multiple-choice exam. You may assume that the number of questions is infinite. Simultaneously, but independently, her conscious and subconscious faculties are generating answers for her, each in a Poisson manner. (Her conscious and subconscious are always working on different questions.) Conscious responses are generated at the rate λc responses per minute. Subconscious responses are generated at the rate λs responses per minute. Assume λc �= λs. Each conscious response is an independent Bernoulli trial with probability pc of being correct. Similarly, each subconscious response is an independent Bernoulli trial with probability ps of being correct. Iwana responds only once to each question, and you can assume that her time for recording these conscious and subconscious responses is negligible. (a) Determine pK(k), the probability mass function for the number of conscious responses Iwana makes in an interval of T minutes. (b) If we pick any question to which Iwana has responded, what is the probability that her answer to that question: i. Represents a conscious response ii. Represents a conscious correct response (c) If we pick an interval of T minutes, what is the probability that in that interval Iwana will make exactly r conscious responses and s subconscious responses? (d) Determine the probability density function for random variable X, where X is the time from the start of the exam until Iwana makes her first conscious response which is preceded by at least one subconscious response.",
+ "answer": "(a) K has a Poisson distribution with average arrival time μ = λcT p (λ K (k) = cT )ke−λcT , k! k = 0, 1, 2, . . . ; T ≥ 0. � � (b) i. P(conscious response) = λc+λs λc . ii. P(conscious correct response) = P(conscious resp) P(correct resp| conscious resp) = λc pc . (c) Since the conscious and subconscious responses are generated independently, P(r conscious responses and s subconscious responses in interval T ) = P(r conscious responses in T )P(s unconscious responses in T ) = (λcT )re−λcT · (λsT )se−λsT (d) Let Xs = the time from the start of the exam to the time of the 1st subconscious response, and Xc = the time from the 1st subconscious response to the time of the next conscious response. Note that Xs and Xc are independent exponentially distributed random variables with parameters λs and λc , respectively. fXs (xs) = λse−λsxs when xs ≥ 0 = 0 otherwise fXc(xc) = λce−λcxc when xc ≥ 0 = 0 otherwise X = Xs + Xc. So its PDF is the convolution of the two exponential distributions. For x ≥ 0 λse−λs(x−xc)λce−λcxc dxc λsλce−λsxe(λs−λc)xc dxc because x − xc > 0 � x = λsλce−λsx e(λs−λc)xc dxc = λsλc e−λsx(e(λs−λc)x − 1) because λs = λc λs − λc = λsλc (e−λcx − e−λsx) λs − λc",
+ "tests": [],
+ "solution_ref": "recitations/solutions/c27265321c689f77d3b140fc128cc423_MIT6_041SCF13_rec17_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

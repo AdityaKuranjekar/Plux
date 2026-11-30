@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class07_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class07_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Joint distributions Suppose  and  are random variables and\n\n� (,  ) takes values in [0, 1] � [0, 1]. � the pdf is (, ) =  + .\n\n(a) Show  (, ) is a valid pdf. (b) Visualize the event  = ` > 0.3 and  > 0.5'. Find its probability. (c) Find the cdf  (, ). (d) Use the cdf  (, ) to find the marginal cdf () and  ( < 0.5). (e) Find the marginal pdf (). Use this to find  ( < 0.5). (f) (New scenario) From the following table compute  (3.5, 4).\n\n\\ 1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n1 1/36 1/36 1/36 1/36 1/36 1/36\n\n2 1/36 1/36 1/36 1/36 1/36 1/36\n\n3 1/36 1/36 1/36 1/36 1/36 1/36\n\n4 1/36 1/36 1/36 1/36 1/36 1/36\n\n5 1/36 1/36 1/36 1/36 1/36 1/36\n\n6 1/36 1/36 1/36 1/36 1/36 1/36",
+  "answer": "Solution: (a) Validity: Clearly  (, ) is positive. Next we must show that total probability = 1:\n\n1 1 1    +    =  [ 1 2 1 1 + ]  =  1 +   = 1.\n\n00\n\n02\n\n0\n\n0 2\n\n(b) Here's the visualization\n\n 1\n\n.5\n\n.3\n\n1\n\nThe pdf is not constant so we must compute an integral\n\n11\n () =    +    = 0.49 .\n0.5 0.3\n\nMake sure you are able to do this integral. Ask if you have any questions.\n\n  (c)  (, ) =    +    = 2 + 2 .\n\n00\n\n22\n\n(d) To find the marginal cdf () we simply take  to be the top of the -range and\n\n2  evalute  : () =  (, 1) = + . So  ( < 0.5) = 3/8.\n22\n\n1\n\n(e) () = () =  + .\n\n2\n\n1 2 1 1\n\n0 Or, () =   +   = [ + 2 0 ] =  + 2 . So,\n\n0.5 0.5  ( < 0.5) =   1 1 ()  =   +  = [ 2 + 1 0.5 ] = 3 .\n\n0\n\n0\n\n2\n\n2\n\n20\n\n8\n\n(f)  (3.5, 4) =  (  3.5,   4).\n\n\\ 1\n\n2\n\n3\n\n4\n\n5\n\n6\n\n1 1/36 1/36 1/36 1/36 1/36 1/36\n\n2 1/36 1/36 1/36 1/36 1/36 1/36\n\n3 1/36 1/36 1/36 1/36 1/36 1/36\n\n4 1/36 1/36 1/36 1/36 1/36 1/36\n\n5 1/36 1/36 1/36 1/36 1/36 1/36\n\n6 1/36 1/36 1/36 1/36 1/36 1/36\n\nAdd the probability in the shaded squares:  (3.5, 4) = 12/36 = 1/3.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class07_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

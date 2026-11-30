@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn10-4",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn10",
+ "doc_type": "exercise",
+ "prompt": "Alice has two coins. The probability of heads for the first coin is 1/3; the probability of heads for the second coin is 2/3. Other than this difference in their bias, the coins are indistinguishable through any measurement known to man. Alice chooses one of the coins randomly and sends it to Bob. Let p be the probability that Alice chose the first coin. Bob tries to guess which of the two coins he received by flipping it 3 times in a row and observing the outcome. Assume that all coin flips are independent. Let Y be the number of heads Bob observed. (a) Given that Bob observed k heads, what is the probability that he received the first coin? (b) Find values of k for which the probability that Alice sent the first coin increases after Bob observes k heads out of 3 tosses. In other words, for what values of k is the probability that Alice sent the first coin given that Bob observed k heads greater than p? If we increase p, how does your answer change (goes up, goes down, or stays unchanged)? (c) Help Bob develop the rule for deciding which coin he received based on the number of heads k he observed in 3 tosses if his goal is to minimize the probability of error. (d) For this part, assume p = 2/3. i. Find the probability that Bob will guess the coin correctly using the rule above. ii. How does this compare to the probability of guessing correctly if Bob tried to guess which coin he received before flipping it? (e) If we increase p, how does that affect the decision rule? (f) Find the values of p for which Bob will never guess he received the first coin, regardless of the outcome of the tosses. (g) Find the values of p for which Bob will always guess he received the first coin, regardless of the outcome of the tosses.",
+ "answer": null,
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/3eb4d737fb5d6ae75bbbf6c29cf52ebd_MIT6_041SCF13_assn10_sol.pdf",
+ "skills": [
+  "probability",
+  "conditioning",
+  "joint-distributions",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

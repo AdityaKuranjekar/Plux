@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class17_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class17_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Testing coins Suppose we have a coin with an unknown probability of heads .\n\nTest statistic  = number of heads in 10 tosses.\n\nNull hypothesis 0:  = 0.5 (fair coin). Alternative hypothesis :   0.5 (unfair coin, two-sided). (a) The rejection region is are the values of  shown in orange. level?\n\nWhat's the significance\n\n( | 0) .25\n\n.15\n\n.05\n0 1 2 3 4 5 6 7 8 9 10\n\n0 1 2 3 4 5 6 7 8 9 10\n\n(|0) 0.001 0.010 0.044 0.117 0.205 0.246 0.205 0.117 0.044 0.010 0.001\n\n(b) For significance level  = 0.05, find a two-sided rejection region.",
+  "answer": ". Solution: (a)  = 0.11\n\n0 1 2 3 4 5 6 7 8 9 10\n\n(|0) 0.001 0.010 0.044 0.117 0.205 0.246 0.205 0.117 0.044 0.010 0.001\n\n(b)  = 0.05\n\n0 1 2 3 4 5 6 7 8 9 10\n\n(|0) 0.001 0.010 0.044 0.117 0.205 0.246 0.205 0.117 0.044 0.010 0.001",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class17_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

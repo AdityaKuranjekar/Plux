@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class26_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class26_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Using the formulas plus some theory Bivariate data: (1, 3), (2, 1), (4, 4)\n\n(a) Calculate the sample means for  and .\n\n(b) Use the formulas to find a best-fit line in the -plane.\n\n =\n = 1  - 1 ( - )( - )\n\n =  -   = 1  - 1 ( - )2.\n\n(c) Show the point (, ) is always on the fitted line.\n\n(d) (For fun later!) Under the assumption   N(0, 2) show that the least squares method is equivalent to finding the MLE for the parameters (, ).\n\nHint: ( | , , )  N( + , 2).\n\n1\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "(d) Solution: Our model is  =  +  + , where the  are independent.   N(0, 2) this becomes\n  N( + , 2)\n\nSince\n\nTherefore the likelihood of  given ,  and  is\n\n1 - (--)2 ( | , , ) = 2 e 22\n\nSince the data  are independent the likelihood function is just the product of the expression above, i.e. we have to sum exponents\n\n=1 ( - -)2\nlikelihood = (1, ... ,  |1, ... , , , ) = e- 22\n\nSince the exponent is negative, the maximum likelihood will happen when the exponent is as close to 0 as possible. That is, when the sum\n\n( -  - )2\n=1\n\nis as small as possible. This is exactly what we were asked to show.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class26_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "proof",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class26_pset-1",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class26_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 1. Make it fit We are given bivariate data: (1, 3), (2, 1), (4, 4). (a) Do (simple) linear regression to find the best fitting line. (i) Give the model for simple linear regression. (ii) Write down the formula for the total squared error. (iii) Use calculus to find the parameters that minimize the total squared error. (b) Do linear regression to find the best fitting parabola. (Really just set this up and get as far as needing to solve equations to find the coefficients.) (c) Find the best fitting exponential  = e+. (As before, set up the equations but don't solve them.) Hint: take ln() and do simple linear regression. (d) For data (1, 1), ... , (, ). Set up the linear regression to find the best fitting cubic. Don't try to take derivatives or actually find the formulas for the coefficients.",
+  "answer": ". (a) Solution: Model  =  +  + , where ,  are constants and  is random error. We then have the prediction  =  + .\nTotal squared error =  = ( - )2 = ( -  - )2 = (3 -  - )2 + (1 - 2 - )2 + (4 - 4 - )2\nTake the partial derivatives and set to 0:  = -2(3 -  - ) - 4(1 - 2 - ) - 8(4 - 4 - ) = 0   = -2(3 -  - ) - 2(1 - 2 - ) - 2(4 - 4 - ) = 0\nA little arithmetic gives the system of simultaneous linear equations and solution: 21 +7 = 21 7 +3 = 8\nSolving, we find  = 1/2,  = 3/2. So, the least squares best fitting line is  = 1  + 3 .\n22 (b) Solution: Model  = 2 +  +  + , where , ,  are constants and  is random error. So, our prediction is  = 2 +  + . Total squared error:\n = ( - )2 = ( - 2 -  - )2 = (3 -  -  - )2 + (1 - 4 - 2 - )2 + (4 - 16 - 4 - )2\n1\n\nWe didn't really expect people to carry this all the way out by hand. If you did you would have found that taking the partial derivatives and setting them equal to 0 gives\n = -2(3 -  -  - ) - 8(1 - 4 - 2 - ) - 32(4 - 16 - 4 - ) = 0   = -2(3 -  -  - ) - 4(1 - 4 - 2 - ) - 8(4 - 16 - 4 - ) = 0   = -2(3 -  -  - ) - 2(2 - 4 - 2 - ) - 2(4 - 16 - 4 - ) = 0\n\nWe didn't really expect people to go beyond this. If you did: cleaning up the equations gives\n273 +73 +21 = 71 73 +21 +7 = 21 21 +7 +3 = 8\nSolving gives,  = 1.1667,  = -5.5,  = 7.3333. The least squares best fitting parabola is  = 1.16672 - 5.5 + 7.3333.\n(c) Model ln() =  +  + , where ,  are constants and  is random error. So, our prediction is  = e+. Total squared error:\n = (ln() - ln())2 = (ln() -  - )2 = (ln(3) -  - )2 + (ln(1) - 2 - )2 + (ln(4) - 4 - )2\n\nNow we can find  and  as before. (Using R:  = 0.18,  = 0.41) (d) Model  = 3 + 2 +  +  + , where , , ,  are constants and  is random error. So, our prediction is  = 3 + 2 +  + . Total squared error:\n = ( - )2 = ( - 3 - 2 -  - )2\nNow we could set the partial derivatives to 0 and solve for , , , .",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class26_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

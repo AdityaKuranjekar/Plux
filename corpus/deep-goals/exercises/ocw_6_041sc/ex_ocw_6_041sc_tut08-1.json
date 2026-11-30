@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:tut08-1",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:tut08",
+ "doc_type": "exercise",
+ "prompt": "Type A, B, and C items are placed in a common buffer, each type arriving as part of an independent Poisson process with average arrival rates, respectively, of a, b, and c items per minute. For the first four parts of this problem, assume the buffer is discharged immediately whenever it contains a total of ten items. (a) What is the probability that, of the first ten items to arrive at the buffer, only the first and one other are type A? (b) What is the probability that any particular discharge of the buffer contains five times as many type A items as type B items? (c) Determine the PDF, expectation, and variance for the total time between consecutive discharges of the buffer. (d) Determine the probability that exactly two of each of the three item types arrive at the buffer input during any particular five minute interval.",
+ "answer": "(a) Let A = {An arriving item is of type A}. The 3 independent Poisson processes can be merged into one Poisson process with an arrival rate of a + b + c items per minute. If δ is a short time interval, then P(A) = P({A type A item arrives}|{An item arrives}) = P({A type A item arrives}) P({An item arrives}) ≈ aδ (a + b + c)δ The probability that the first item is type A and exactly one of the next 9 items is type A is P(A) 9 P(A)(1 − P(A))8 = 9 P(A)2(1 − P(A))8. (b) Let B = {An arriving item is of type B}. Let C = {An arriving item is of type C}. In order for there to be 5 times as many type A items as type B items, there can be either 5 type A items, 1 type B item, and 4 type C items, or 0 type A items, 0 type B item and 10 type C items. The probability of this event is the sum of the probabilities of the two cases: 10! P(A)5P(B)P(C)4 + P(C)10 5!1!4! where P(A) = a+b+c a , P(B) = a+b+c b , and P(C) = a+b+c c . (c) The total time between consecutive discharges is an Erlang random variable of order 10 and parameter a + b + c, with PDF � (a+b+c)10t9e−(a+b+c)t t ≥ 0 otherwise. The mean and variance are and var(T ) = respectively. (d) Let X = {Exactly two items from A arrive in 5 minutes}. Let Y = {Exactly two items from B arrive in 5 minutes}. Let Z = {Exactly two items from C arrive in 5 minutes}. Because X, Y , Z are independent events, we know that P({Exactly two of each of the three types arrive in 5 minutes}) = P(X)P(Y )P(Z) (5a)2e−5a (5b)2e−5b (5c)2e−5c (125abc)2 e−5(a+b+c) = 8.",
+ "tests": [],
+ "solution_ref": "tutorials/solutions/d6e60c6a3cdec1b34e6a8fb7af40b12a_MIT6_041SCF13_tut08_sol.pdf",
+ "skills": [
+  "probability",
+  "arrival-processes",
+  "expectation",
+  "variance"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

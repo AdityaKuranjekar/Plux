@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:classfinal_pset-7",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:classfinal_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 7. Empirical bootstrap Suppose we had 100 data points 1, ... 100 with sample median 0.5 = 3.3.\n(a) Outline the steps needed to generate an empirical percentile bootstrap 90% confidence interval for the median 0.5.\n(b) Suppose now that the sorted list in the previous problem consists of 200 empirical bootstrap medians computed from resamples of size 100 drawn from the original data. Use the list to construct a 90% precentile CI for 0.5.",
+  "answer": ".\n\nSolution: The list covers steps 1-3 in part (a). Since it is sorted, step 4 is straightforward.\n\nThe\n\n5th\n\nand\n\n95th\n\npercentiles\n\nfor\n\n0.5\n\nare\n\n2.89, 3.72\n\n(Here we just took the 10th and 190th values. We could have interpolated between the 9th and 10th, and 190th and 191st entries, but this would not change our answer to two decimal places.)\nThe above interval is our empirical percentile bootstrap confidence interval for the median.",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_classfinal_pset_sol.pdf",
+  "skills": [
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "partial"
+}

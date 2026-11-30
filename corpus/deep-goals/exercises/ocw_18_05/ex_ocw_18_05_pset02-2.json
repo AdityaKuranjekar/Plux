@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:pset02-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset02",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. (15 pts.) (The blue taxi) In a city with one hundred taxis, 1 is blue and 99 are green. A witness observes a hit-andrun by a taxi at night and recalls that the taxi was blue, so the police arrest the blue taxi driver who was on duty that night. The driver proclaims their innocence and hires you to defend them in court. You hire a scientist to test the witness' ability to distinguish blue and green taxis under conditions similar to the night of accident. The data suggests that the witness sees blue cars as blue 99% of the time and green cars as blue 2% of the time. Write a speech for the jury to give them reasonable doubt about your client's guilt. Your speech need not be longer than the statement of this question. Keep in mind that most jurors have not taken this course, so an illustrative table may be easier for them to understand than fancy formulas.",
+  "answer": ". Solution: The defense will try to make the case that this is likely to be a case of random mis-identification. So we look for the probability a random taxi the witness sees as blue is actually blue. This is a question of `inverting' conditional probability. We know\n (the witness sees blue|the car is blue)\nbut we'd like to know\n (the car is blue|the witness sees blue).\nOur first job is to translate this to symbols.\n1\n\nLet  = `witness sees a blue taxi' and let  = `witness sees a green car'. Further, let  = `taxi is blue' and let  = `taxi is green'. With this notation we want to find  (|). We will compute this using Bayes' formula\n (|) =  (|)   ()  ( . )\nAll the pieces are represented in the following diagram.\n\nRandom taxi Witness sees\n\n 0.99\n\n0.01 0.01\n\n0.99 0.02\n\n 0.98\n\nWe can determine each factor in the right side of Bayes' formula: We are given  () = 0.01 (so  () = 0.99). We are given,  (|) = 0.99 and  (|) = 0.02. We compute  () using the law of total probability:\n () =  (|) () +  (|) () = 0.99 � 0.01 + 0.02 � 0.99 = 0.99 � 0.03.\nPutting all this in Bayes' formula we get\n (|) = 0.99 � 0.01 0.99 � 0.03 = 13\n\nOur speech: Ladies and gentlemen of the jury. The prosecutor tells you that the witness is nearly flawless in their ability to distinguish whether a taxi is green or blue. They claims that this implies that beyond a reasonable doubt the taxi involved in the hit and run was blue. However probability theory shows without any doubt that a random taxi which the witness sees as blue is actually blue only 1/3 of the time. This is considerably more than a reasonable doubt. In fact it is more probable than not that the taxi involved in the accident was green. If the probability doesn't fit you must acquit!\nNote: Confusing of  (testimony|guilty) for  (guilty|testimony) is known as the prosecutor's fallacy",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset02_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

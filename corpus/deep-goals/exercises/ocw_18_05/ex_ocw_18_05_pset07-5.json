@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:pset07-5",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:pset07",
+  "doc_type": "exercise",
+  "prompt": "Problem 5. (15 pts.) (Bayes at the movies) A local theater employs two ticket collectors, Oscar and Emmy, although only one of them works on any given day. The number of tickets  that a ticket collector can collect in an hour is modeled by a distribution which has mean , and probability mass function\n ( = ) =    - !\nfor  = 0, 1, 2, ... . (This distribution is called a Poisson distribution. It is an important discrete distribution in biology and physics.)\nSuppose that Oscar collects, on average, 10 tickets an hour and Emmy collects, on average, 15 tickets an hour. One day the manager stays home sick. They know Emmy is supposed to work that day, but thinks there are 1 to 10 odds that Oscar is filling in for Emmy (based on Emmy's prior history of taking advantage of Oscar's generous nature when the manager is away). The suspicious manager monitors ticket sales online and observes that over the span of 5 hours there are 12, 10, 11, 4, and 11 tickets collected. What are the manager's posterior odds that Oscar is filling in for Emmy?",
+  "answer": "(based on Emmy's prior history of taking advantage of Oscar's generous nature when the manager is away). The suspicious manager monitors ticket sales online and observes that over the span of 5 hours there are 12, 10, 11, 4, and 11 tickets collected. What are the manager's posterior odds that Oscar is filling in for Emmy?\n\nSolution: Since we are computing odds, we will only give the hypothesis and likelihood columns of the update table. Our hypotheses are Oscar, i.e. Oscar is working and Emmy, i.e. Emmy is working. Denoting our data as , we have the table\n\nhypothesis\n\nlikelihood  (|hypothesis)\n\nOscar\n\n (|Oscar) = 1012+10+11+4+11-50 12!10!11!4!11!\n\nEmmy\n\n (|Emmy) = 1512+10+11+4+11-75 12!10!11!4!11!\n\nThus the Bayes factor (likelihood ratio) is  (|Oscar)  254.09.  (|Emmy)\nWe are given the prior odds that Oscar is working, (Oscar) = 101 . Thus, our posterior odds are\n(Oscar|) = prior odds � Bayes factor  25.409",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_pset07_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

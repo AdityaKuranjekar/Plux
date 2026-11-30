@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class05b_pset-3",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class05b_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 3. Manipulating random variables (a) Suppose   uniform(0,2). If  = 4, find the range, pdf and cdf of  .\n(b) Suppose   uniform(0,2). If  = 3, find the range, pdf and cdf of  .\n(c) Suppose   Norm(0, 1) (standard normal). Find the range, pdf and cdf of  = 3 + 2.\n\n1\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": "(a) Solution: Range of  is [0,2]. Uniform means, for  in this range\n\n() =  (  ) = /2. Range of  is [0,8]. For  in this range\n () =  (  ) =  (4  ) =  (  /4) = 8 .  () =  () = 18\n(b) Solution: Range of  is [0,2]. Uniform means, for  in this range\n\n() =  (  ) = /2. Range of  is [0,8]. For  in this range\n\n () =  (  ) =  (3  ) =  (  1/3) =  2 . 1/3\n\n () =  () = 16 -2/3\n\n(c) Solution: The standard normal has range (-, ), and pdf and cdf\n\n1 () =\n\ne-2/2,\n\n2\n\n().\n\nThere is no closed form formula for () so we leave it as is. We compute its values using a table (really using a computer).\n\n has range (-, ). We manipulate the cdf of  using its definition as a probability.\n () =  (  ) =  (3 + 2 < ) =  ( <  - 2 3 ) =  (  - 2 3 ) .\nThat's the best we can do for the cdf. For the pdf we take a derivative. (We'll need to use the chain rule.)\n\n1 -2\n\n () =  () =  (\n\n) .\n\n3\n\n3\n\nWe do have a formula for (). So\n\n () = 1 e-(-2)2/18. 3 2\n\nNote: this is the pdf for  (5, 32). So    (5, 32).\n\nThat is, scaling and shifting a standard normal random variable produces another normal random variable.\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class05b_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

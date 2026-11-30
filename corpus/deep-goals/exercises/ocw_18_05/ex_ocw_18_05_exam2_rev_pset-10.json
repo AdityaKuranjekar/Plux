@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:exam2_rev_pset-10",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:exam2_rev_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 10. Three treatments for a disease are compared in a clinical trial, yielding the following data:\n\nCured Not cured\n\nTreatment 1 50 100\n\nTreatment 2 30 80\n\nTreatment 3 12 18\n\nUse a chi-square test to compare the cure rates for the three treatments",
+  "answer": "Solution: The null hypothesis 0 is: all three treatments have the same cure rate.\n\nUnder 0 the MLE for the cure rate is: (total cured)/(total treated) = 92/290 = 0.317.\n\nGiven 0 we get the following table of observed and expected counts. We include the fixed values in the margins\n\nTreatment 1 Treatment 2 Treatment 3\n\nCured\n\n50, 47.6\n\n30, 34.9\n\n12, 9.5\n\n92\n\nNot cured 100, 102.4\n\n80, 75.1\n\n18, 20.5 198\n\n150\n\n110\n\n30\n\nPearson's chi-square statistic:\n\n2 =  ( - )2 = 2.13.\n\nLikelihood ratio statistic:  = 2   ln(/) = 2.12.\n\nTo compute the expected counts, we need all the marginal counts. If we made up data that had these same marginal counts we could put values in 2 of the cells freely and then all the others are determined. Thus, degrees of freedom = 2. Using R we compute the -value using the 2 distribution with 2 degrees of freedom.\n\np = 1 - pchisq(2.12, 2) = 0.346\n\n(We used the  statistic, but we would get essentially the same answer using 2.)\nFor the exam you would have to use the 2 table to estimate the -value. In the  = 2 row of the table 2.12 is between the critical values for  = 0.3 and  = 0.5.\nThe problem did not specifiy a significance level, but a -value of 0.35 does not support rejecting 0 at any common level. We do not conclude that the treatments have differing efficacy.\n\n\f18.05 Exam 2 in-class review solutions\n\nSpring 2022\n\n6",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_exam2_rev_pset_sol.pdf",
+  "skills": [
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "open",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

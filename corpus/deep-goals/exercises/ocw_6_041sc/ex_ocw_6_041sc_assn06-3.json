@@ -1,0 +1,23 @@
+{
+ "id": "ex:ocw_6_041sc:assn06-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn06",
+ "doc_type": "exercise",
+ "prompt": "Consider n independent tosses of a k-sided fair die. Let Xi be the number of tosses that result in i. (a) Are X1 and X2 uncorrelated, positively correlated, or negatively correlated? Give a one-line justification. (b) Compute the covariance cov(X1, X2) of X1 and X2.",
+ "answer": "(a) X1 and X2 are negatively correlated. Intuitively, a large number of tosses that result in a 1 suggests a smaller number of tosses that result in a 2. (b) Let At (respectively, Bt) be a Bernoulli random variable that is equal to 1 if and only if the tth toss resulted in 1 (respectively, 2). We have E[AtBt] = 0 (since At = 0 implies Bt = 0) and E[AtBs] = E[At]E[Bs] = 1 · 1 for s = t. kk Thus, E[X1X2] = E [(A1 + · · · + An)(B1 + · · · + Bn)] = nE [A1(B1 + · · · + Bn)] = n(n − 1) · 1 · 1 kk and cov(X1, X2) = E[X1X2] − E[X1]E[X2] The covariance of X1 and X2 is negative as expected.",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/4cdc614a5dac9b4b6c1c227ae92b3ffc_MIT6_041SCF13_assn06_sol.pdf",
+ "skills": [
+  "probability",
+  "variance",
+  "joint-distributions",
+  "counting-and-events"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}

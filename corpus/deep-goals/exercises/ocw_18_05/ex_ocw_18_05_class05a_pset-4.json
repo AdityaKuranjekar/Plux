@@ -1,0 +1,21 @@
+{
+  "id": "ex:ocw_18_05:class05a_pset-4",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class05a_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 4. I've noticed that taxis drive past 77 Mass. Ave. on the average of once every 10 minutes.\nSuppose time spent waiting for a taxi is modeled by an exponential random variable\n\n  Exponential(1/10);\n\n () = 1 e-/10 10\n\n(a) Sketch the pdf of this distribution (b) Shade the region which represents the probability of waiting between 3 and 7 minutes (c) Compute the probability of waiting between between 3 and 7 minutes for a taxi (d) Compute and sketch the cdf.\n\nIn class examples and discussion\n\nExample. Computation from tables Compute the variance and standard deviation of .\n\nvalues  1\n\n2\n\n3\n\n4\n\n5\n\npmf () 1/10 2/10 4/10 2/10 1/10\n\nExample. A very useful formula Recompute the previous example using the very useful formula for variance\n\nVar() = [2] - []2 = ( ()2 ) - 2.\n=1\n\nExtra problems\nExtra 1. Let  take value 1, with equal probability on {1, 2, 3, 4, 5} ( is a uniform random variable). Compute Var(). Let  be uniform on {7, 8, 9, 10, 11}. What is the variance of  ?\n\n\fMIT OpenCourseWare https://ocw.mit.edu\n18.05 Introduction to Probability and Statistics\nSpring 2022",
+  "answer": null,
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class05a_pset_sol.pdf",
+  "skills": [
+    "probability",
+    "statistics"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "no"
+}

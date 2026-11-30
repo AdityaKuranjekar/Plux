@@ -1,0 +1,20 @@
+{
+  "id": "ex:ocw_18_05:class07_pset-2",
+  "source": "ocw_18_05",
+  "parent_id": "ocw_18_05:class07_pset",
+  "doc_type": "exercise",
+  "prompt": "Problem 2. Covariance and correlation Flip a fair coin 11 times. (The tosses are all independent.) Let  = number of heads in the first 6 flips Let  = number of heads on the last 6 flips. Compute Cov(,  ) and Cor(,  ).",
+  "answer": "(,  ). Solution: Use the properties of covariance.\n\n = the number of heads on the th flip. (So   Bernoulli(0.5).)\n = 1 + 2 + ... + 6 and  = 6 + 7 + ... + 11.\nWe know Var() = 1/4. Therefore, using Property 2 (linearity) of covariance\nCov(,  ) = Cov(1 + 2 + ... + 6, 6 + 7 + ... + 11) = Cov(1, 6) + Cov(1, 7) + ... + Cov(1, 11) + Cov(2, 6) + ... + Cov(2, 11) + Cov(3, 6) + ... + Cov(3, 11) + Cov(4, 6) + ... + Cov(4, 11) + Cov(5, 6) + ... + Cov(5, 11) + Cov(6, 6) + ... + Cov(6, 11)\n\nSince the different tosses are independent we know\n\nCov(1, 6) = 0, Cov(1, 7) = 0, Cov(1, 8) = 0, etc. Looking at the expression for Cov(,  ) there is only one non-zero term\n\nCov(,  ) = Cov(6, 6) = Var(6) = 14 .\n\nFor correlation we need  and  . Since each is the sum of 6 independent Bernoulli(0.5) variables we have Var() = Var( ) = 6/4. So,  =  = 3/2.\n\nThus Cor(,  ) = Cov(,  ) = 1/4 = 1/6.\n\n3/2",
+  "tests": [],
+  "solution_ref": "solutions/mit18_05_s22_class07_pset_sol.pdf",
+  "skills": [
+    "probability"
+  ],
+  "difficulty": null,
+  "kind": "numeric",
+  "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+  "licence_id": "CC-BY-NC-SA-4.0",
+  "status": "ship_nc",
+  "nc": true,
+  "answers": "yes"
+}

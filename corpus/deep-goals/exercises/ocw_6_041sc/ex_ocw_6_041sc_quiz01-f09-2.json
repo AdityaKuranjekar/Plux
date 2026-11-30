@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:quiz01-f09-2",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:quiz01-f09",
+ "doc_type": "exercise",
+ "prompt": "Suppose that Bob picks n apples at random (independently and uniformly). (a) (10 points) Find the probability that exactly k of those are gala apples. (b) Suppose that there are exactly k gala apples among the n apples Bob picked. Caleb comes by and gives Bob a ripe gala apple to add to his bounty. Bob then picks an apple at random from the n + 1 apples and eats it. (i) (12 points) What is the probability that it was a ripe apple? (ii) (12 points) What is the probability that it was a gala apple if it was ripe? (c) (10 points) Let n = 20, and suppose that Bob picked exactly 10 gala apples. What is the probability that the first 10 apples that Bob picked were all gala?",
+ "answer": null,
+ "tests": [],
+ "solution_ref": null,
+ "skills": [
+  "probability",
+  "joint-distributions",
+  "continuous-random-variables"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "no"
+}

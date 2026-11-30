@@ -1,0 +1,22 @@
+{
+ "id": "ex:ocw_6_041sc:assn08-3",
+ "source": "ocw_6_041sc",
+ "parent_id": "ocw_6_041sc:assn08",
+ "doc_type": "exercise",
+ "prompt": "As flu season is upon us, we wish to have a Markov chain that models the spread of a flu virus. Assume a population of n individuals. At the beginning of each day, each individual is either infected or susceptible (capable of contracting the flu). Suppose that each pair (i, j), i = j, independently comes into contact with one another during the daytime with probability p. Whenever an infected individual comes into contact with a susceptible individual, he/she infects him/her. In addition, assume that overnight, any individual who has been infected for at least 24 hours will recover with probability 0 < q < 1 and return to being susceptible, independently of everything else (i.e., assume that a newly infected individual will spend at least one restless night battling the flu). (a) Suppose that there are m infected individuals at daybreak. What is the distribution of the number of new infections by day end? (b) Draw a Markov chain with as few states as possible to model the spread of the flu for n = 2. In epidemiology, this is called an SIS (Susceptible-Infected-Susceptible) model. (c) Identify all recurrent states. Due to the nature of the flu virus, individuals almost always develop immunity after contracting the virus. Consequently, we improve our model and assume that individuals become infected at most one time. Thus, we consider individuals as either infected, susceptible, or recovered. (d) Draw a Markov chain to model the spread of the flu for n = 2. In epidemiology, this is called an SIR (Susceptible-Infected-Recovered) model. (e) Identify all recurrent states.",
+ "answer": "(a) If m out of n individuals are infected, then there must be n − m susceptible individuals. Each one of these individuals will be independently infected over the course of the day with probability ρ = 1 − (1 − p)m. Thus the number of new infections, I, will be a binomial random variable with parameters n − m and ρ. That is, pI (k) = n − m ρk(1 − ρ)n−m−k k k = 0, 1, . . . , n − m . (b) Let the state of the SIS model be the number of infected individuals. corresponding Markov chain is illustrated below. pq+(1- p)(1- q) (1- q)2 For n = 2, the q(1- p) 2q(1- q) (c) The only recurrent state is the state with 0 infected individuals. (d) Let the state of the SIR model be (S, I), where S is the number of susceptible individuals and I is the number of infected individuals. For n = 2, the corresponding Markov chain is illustrated below. (0,0) (1, 0) (2, 0) pq If one did not wish to keep track of the breakdown of susceptible and recovered individuals when no one was infected, the three states free of infections could be consolidated into a single state as illustrated below. pq (e) Any state where the number of infected individuals equals 0 is a recurrent state. For n = 2, there are either one or three recurrent states, depending on the Markov chain drawn in part (d).",
+ "tests": [],
+ "solution_ref": "problem_sets/solutions/3c9c19f135c654e0118340f2acdc9475_MIT6_041SCF13_assn08_sol.pdf",
+ "skills": [
+  "probability",
+  "markov-chains",
+  "joint-distributions"
+ ],
+ "difficulty": null,
+ "kind": "numeric",
+ "source_url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/",
+ "licence_id": "CC-BY-NC-SA-4.0",
+ "status": "ship_nc",
+ "nc": true,
+ "answers": "yes"
+}
