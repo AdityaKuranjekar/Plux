@@ -9,6 +9,12 @@ export const boardHref = (card: string | undefined) => (card && (SKILL_OF[card] 
  *  the Board has none: Today and Plan send only these to the Board (6 Dec, product lead). */
 export const boardCard = (t?: string | null): string | null => (!t ? null : CARD_OF[t] ?? (stockFor(t) ? t : null))
 /** Where Today's or Plan's Start goes: the topic's drawn lesson on the Board; a topic the Board has no lesson for
- *  practises in the Arena instead (its own address: /mvp#arena only forwards there on a fresh load, so a second tap
- *  from Today landed back on Today); no topic opens the Board's own list. */
-export const boardPlace = (t?: string | null) => (!t ? '/mvp#board' : boardCard(t) ? `/mvp#board/${encodeURIComponent(boardCard(t)!)}` : placeHref('arena'))
+ *  practises in the Arena's plan desk, opened on that topic (its own address: /mvp#arena only forwards there on a fresh
+ *  load, so a second tap from Today landed back on Today); no topic opens the Board's own list. Before 10 Dec it opened
+ *  the Arena's front page, which read as "no questions on this topic". */
+export const boardPlace = (t?: string | null, from: TapFrom = 'today') => (!t ? '/mvp#board' : boardCard(t) ? `/mvp#board/${encodeURIComponent(boardCard(t)!)}` : arenaPractice(t, from))
+/** Which page the Practise tap came from: the Arena says so on its Next opponent screen. */
+export type TapFrom = 'today' | 'plan'
+/** The Arena home with this topic's room waiting in Up next, picked and in gold; the student slides to start it
+ *  (riffs/arena/v2/Arena.tsx reads `arena/enter/<from>/<topic>`, 10 Dec, product lead). */
+export const arenaPractice = (t: string, from: TapFrom = 'today') => `${placeHref('arena')}#arena/enter/${from}/${encodeURIComponent(t)}`

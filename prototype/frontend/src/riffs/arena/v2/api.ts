@@ -42,10 +42,21 @@ export interface ApiHome {
   courses?: string[]
   /** what the plan desk draws from: the first topic names and how many open topics the plan has (6 Dec) */
   plan?: { topics: string[]; n: number }
+  /** Today's topics (GET /today: the step, then the alternatives): one Arena room each, five questions on it (10 Dec) */
+  topics?: { topic: string; name: string }[]
+  /** the plan desk's topics with their names (GET /arena/practice/plan/loop), for a topic tapped on Plan */
+  deskTopics?: { topic: string; name: string }[]
 }
 export async function loadSemester(): Promise<{ goalName: string | null; courses: string[] }> {
   const r = await get<{ goal?: string; semesters?: { courses: { name: string }[] }[] }>(`/api/students/${encodeURIComponent(sid())}/plan/semester`)
   return { goalName: r.goal ?? null, courses: (r.semesters?.[0]?.courses ?? []).map((c) => c.name) }
+}
+type TodayCard = { topic?: string | null; topic_name?: string | null }
+export async function loadTodayTopics(): Promise<{ topic: string; name: string }[]> {
+  const t = await get<{ step?: TodayCard | null; alternatives?: TodayCard[] }>(`/api/students/${encodeURIComponent(sid())}/today`)
+  const out: { topic: string; name: string }[] = []
+  for (const c of [t.step, ...(t.alternatives ?? [])]) if (c?.topic && !out.some((x) => x.topic === c.topic)) out.push({ topic: c.topic, name: c.topic_name || c.topic })
+  return out
 }
 /** One of the student's skill cards, from their topics on /model: how many, how many proven, the best diagnostic score. */
 export interface CardEv { n: number; proven: number; claimed: number; pct: number | null }

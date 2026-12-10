@@ -82,7 +82,7 @@ html[data-agent='open'][data-agent-look='push'] .app-stage { clip-path: inset(0 
 .ag-who { display: flex; align-items: center; gap: 10px; margin-right: auto; min-width: 0; }
 .ag-who b { font: 700 var(--t-lead)/24px var(--ui); }
 .ag-face { color: var(--paper, #f3ede2); flex: none; }
-.ag-state { color: var(--faint); font-size: var(--t-caption); font-weight: 600; min-width: 0; }
+.ag-state { color: var(--faint); font-size: var(--t-caption); font-weight: 600; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* one line: the narrow head wrapped "On it · 4 s" a word per line */
 .ag-icon {
   display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); color: var(--icon, var(--soft));
   opacity: 0; scale: 0.9; filter: blur(2px);

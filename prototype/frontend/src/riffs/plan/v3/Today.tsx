@@ -20,7 +20,7 @@ import { reloadStep } from './api'
 
 /** The Board, on a card's lesson (#board/<card>), as Today's Start opens it. */
 /* only a topic the Board draws a lesson for opens the Board; any other practises in the Arena (live/href boardPlace) */
-const board = (card?: string) => void goPlace(boardPlace(card))
+const board = (card?: string) => void goPlace(boardPlace(card, 'plan'))
 import { curveV, faceH, Head, LiveCard, TrailCard, useWidth, type Pt } from './parts'
 import { liveCardTrail, type LiveCardData, type RawOutside, type RawTopic } from './live'
 import PlanList from './List'

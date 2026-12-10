@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 /* Review fix 1 (round 3): rooms only /mvp draws open without the Arena record. */
-import { act, cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import '@/plux/register'
 import Arena from './Arena'
@@ -43,5 +43,28 @@ describe('v2 Arena routes', () => {
       render(<Arena />)
     })
     expect(await screen.findByText('Your record didn’t load.')).toBeTruthy()
+  })
+
+  it('Practise on Plan lands on the home: the topic alone in Up next, picked and gold, and no room opens by itself', async () => {
+    const urls: string[] = []
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input)
+      urls.push(url)
+      if (/\/arena$/.test(url)) return json({ goal: 'backend', levels: {}, played: [], plan: { topics: ['Forces'], n: 3 } })
+      if (/\/plan\/loop$/.test(url)) return json({ room: 'plan', title: 'Practice: your plan', loop: true, n: 3, next_topic: 'graphs', topics: [{ topic: 'force_vectors_moments', name: 'Force vectors and moments' }] })
+      if (/\/today$/.test(url)) return json({ step: { topic: 'graphs', topic_name: 'Graphs' }, alternatives: [] })
+      return json({ detail: 'not here' }, 404)
+    }))
+    location.hash = 'arena/enter/plan/force_vectors_moments'
+    await act(async () => {
+      render(<Arena />)
+    })
+    const row = await screen.findByRole('radio', { name: /Force vectors and moments/ })
+    expect(row.getAttribute('aria-checked')).toBe('true')
+    await waitFor(() => expect(row.className).toMatch(/\bhot\b/))
+    expect(row.closest('.ak-roster-group')?.querySelector('.ak-roster-word')?.textContent).toBe('Up next')
+    expect(screen.getAllByText(/You picked this on Plan · 5 questions · 10 min/).length).toBeGreaterThan(0)
+    expect(location.hash).toBe('')
+    expect(urls.some((u) => /\/blocks\//.test(u))).toBe(false)
   })
 })

@@ -11,7 +11,7 @@ import { days, plan } from './state'
 
 const WORD: Record<Sess['kind'], string> = { review: 'Review', practice: 'Practice', new: 'New', revision: 'Revision' }
 /* only a topic the Board draws a lesson for opens the Board; any other practises in the Arena (live/href boardPlace) */
-const board = (card?: string) => void goPlace(boardPlace(card))
+const board = (card?: string) => void goPlace(boardPlace(card, 'plan'))
 const mins = (ss: Sess[]) => ss.reduce((a, s) => a + s.m, 0)
 
 function Row({ s, start }: { s: Sess; start?: boolean }) {

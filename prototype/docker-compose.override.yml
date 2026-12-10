@@ -5,6 +5,6 @@ services:
   api:
     ports: !override ["127.0.0.1:8101:8000"]
   web:
-    ports: !override ["127.0.0.1:3100:3000"]
+    ports: !override ["127.0.0.1:3000:3000"]  # 3100 is the Next dev server (frontend, pnpm dev -p 3100)
   adminer:
     ports: !override ["127.0.0.1:8081:8080"]

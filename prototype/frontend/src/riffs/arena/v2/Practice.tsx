@@ -30,7 +30,8 @@ const stateOf = (t?: Try): CellState => (!t ? 'blank' : t.shown ? 'shown' : !t.o
 const noteOf = (t: Try) => (t.shown ? 'Shown, not counted' : !t.ok ? 'Not this one' : t.rung ? `With ${t.rung} hint${t.rung > 1 ? 's' : ''}` : 'Alone')
 const GETTING = [{ label: 'Getting your questions', secs: 1 }]
 
-export default function PracticeRoom({ o, room, onLeave }: { o: Opponent; room: string; onLeave: () => void }) {
+/** `first`: the topic tapped on Today or Plan (live/href arenaPractice): the desk asks on it first (10 Dec). */
+export default function PracticeRoom({ o, room, first, onLeave }: { o: Opponent; room: string; first?: string; onLeave: () => void }) {
   const [desk, setDesk] = useState<ApiQuestion[] | 'loading' | 'failed'>('loading')
   const [loop, setLoop] = useState<LoopDesk | null>(null)
   const [again, setAgain] = useState(0)
@@ -53,7 +54,7 @@ export default function PracticeRoom({ o, room, onLeave }: { o: Opponent; room: 
       .catch(() => alive && setDesk('failed'))
     return () => { alive = false }
   }, [room, again])
-  if (loop) return <LoopPractice o={o} room={room} desk={loop} onLeave={onLeave} />
+  if (loop) return <LoopPractice o={o} room={room} desk={loop} first={first} onLeave={onLeave} />
   if (desk === 'loading') return <Loading steps={GETTING} />
   if (desk === 'failed') return <Notice title="The desk didn’t load." line="The server couldn’t be reached. Nothing was started." onRetry={() => setAgain((n) => n + 1)} onLeave={onLeave} />
   if (!desk.length) return <Notice title="Nothing on this desk yet." line="No question here can be marked by code right now." onLeave={onLeave} />
@@ -62,8 +63,9 @@ export default function PracticeRoom({ o, room, onLeave }: { o: Opponent; room: 
 
 /** The desk on the core loop: one question at a time, the loop's pick said in the bar (a check question, a review),
  *  a retry after a wrong first try, "Show me" as giving up. State and calls are useLoopDesk, shared with the /mvp desk. */
-function LoopPractice({ room, desk, onLeave }: { o: Opponent; room: string; desk: LoopDesk; onLeave: () => void }) {
-  const d = useLoopDesk(room, desk)
+function LoopPractice({ room, desk, first, onLeave }: { o: Opponent; room: string; desk: LoopDesk; first?: string; onLeave: () => void }) {
+  const d = useLoopDesk(room, desk, first)
+  const firstName = first ? desk.topics.find((t) => t.topic === first)?.name : undefined
   const list = useRef<HTMLDivElement>(null)
   const { q, qu } = d
   useEffect(() => { list.current?.querySelector<HTMLElement>('[data-row]')?.focus({ preventScroll: true }) }, [q?.attempt_id])
@@ -77,7 +79,7 @@ function LoopPractice({ room, desk, onLeave }: { o: Opponent; room: string; desk
     return () => removeEventListener('keydown', key)
   })
   if (d.phase === 'asking' && !q)
-    return d.err ? <Notice title="The desk didn’t open." line={d.err} onRetry={d.retry} onLeave={onLeave} /> : <Loading steps={GETTING} />
+    return d.err ? <Notice title="The desk didn’t open." line={d.err} onRetry={d.retry} onLeave={onLeave} /> : <Loading steps={firstName ? [{ label: `Getting your questions on ${firstName}`, secs: 1 }] : GETTING} />
   if (d.phase === 'empty') return <Notice title="Nothing to ask on this desk right now." line="The topics here are proven and none is due back yet. A review will come when it is due." onLeave={onLeave} />
   if (d.phase === 'done') {
     const alone = d.log.filter((t) => t.ok && !t.hints).length

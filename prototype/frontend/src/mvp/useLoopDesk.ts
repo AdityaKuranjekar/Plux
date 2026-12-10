@@ -41,7 +41,9 @@ export function useActiveSeconds(resetKey: unknown) {
 
 export type LoopPhase = 'asking' | 'ready' | 'empty' | 'done'
 
-export function useLoopDesk(room: string, desk: LoopDesk) {
+/** `only`: a topic room (Today's Practise, the Arena's Your topics): every question is on that topic, up to desk.n, and
+ *  the set ends early rather than hop to another topic when the loop has nothing more on it (10 Dec, product lead). */
+export function useLoopDesk(room: string, desk: LoopDesk, only?: string) {
   const [q, setQ] = useState<LoopAsk | null>(null)
   const [given, setGiven] = useState<LoopGiven>(null)
   const [rung, setRung] = useState(0)
@@ -75,7 +77,7 @@ export function useLoopDesk(room: string, desk: LoopDesk) {
     setBusy(true)
     setErr(null)
     try {
-      let topic = first !== undefined ? first : (await fetchLoopDesk(room)).next_topic
+      let topic = only ?? (first !== undefined ? first : (await fetchLoopDesk(room)).next_topic)
       /* A topic with nothing to ask right now (proven and not due, or no question ready) must not end the desk: the
          loop may name the same topic again, so move on to the desk's next topic not tried yet (6 Dec, demo). */
       const tried = new Set<string>()
@@ -96,6 +98,7 @@ export function useLoopDesk(room: string, desk: LoopDesk) {
           setPhase('ready')
           return
         }
+        if (only) break // a topic room stays on its topic
         const d = await fetchLoopDesk(room)
         topic = d.next_topic && !tried.has(d.next_topic) ? d.next_topic : desk.topics.map((t) => t.topic).find((t) => !tried.has(t)) ?? null
       }

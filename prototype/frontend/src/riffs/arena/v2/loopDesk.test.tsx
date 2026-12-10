@@ -51,6 +51,28 @@ describe('the loop desk in Arena v2', () => {
     expect(calls.at(-1)).toMatchObject({ method: 'POST', body: { attempts: ['n1'] } })
   })
 
+  it('asks the topic tapped on Today first, before the loop pick (10 Dec)', async () => {
+    const calls = server({
+      'GET .*/arena/practice/plan/loop$': () => json({ ...DESK, topics: [...DESK.topics, { topic: 'force_vectors_moments', name: 'Force vectors, moments and couples' }] }),
+      'POST .*/blocks/force_vectors_moments/next\\?room=plan$': () => json({ attempt_id: 'f1', topic: 'force_vectors_moments', mode: 'practice', reason: null, hints: 0, tries: 0, retry: false,
+        question: { item_id: 'q2', text: 'What is the x component of the force?', stem: null, options: ['-1060 N', '1060 N'], format: 'mcq', source: 'Notes' } })
+    })
+    render(<PracticeRoom o={ROOMS.plan!} room="plan" first="force_vectors_moments" onLeave={() => undefined} />)
+    await screen.findByText('What is the x component of the force?')
+    expect(screen.getByText(/Force vectors, moments and couples · Question 1/)).toBeTruthy()
+    expect(calls.filter((c) => /\/blocks\//.test(c.url)).map((c) => c.url)).toEqual([expect.stringMatching(/\/blocks\/force_vectors_moments\/next/)])
+  })
+
+  it('a topic room never switches topic: with nothing more on it, the set ends (10 Dec)', async () => {
+    const calls = server({
+      'GET .*/arena/practice/plan/loop$': () => json({ ...DESK, topics: [...DESK.topics, { topic: 'force_vectors_moments', name: 'Force vectors, moments and couples' }] }),
+      'POST .*/blocks/force_vectors_moments/next\\?room=plan$': () => json({ attempt_id: null, topic: 'force_vectors_moments', mode: 'practice', reason: 'nothing to ask', hints: 0, tries: 0, retry: false, question: null })
+    })
+    render(<PracticeRoom o={ROOMS.plan!} room="plan" first="force_vectors_moments" onLeave={() => undefined} />)
+    await screen.findByText('Nothing to ask on this desk right now.')
+    expect(calls.filter((c) => /\/blocks\//.test(c.url)).every((c) => /force_vectors_moments/.test(c.url))).toBe(true)
+  })
+
   it('plays the fixed desk when the server says the loop desk is off', async () => {
     server({
       'GET .*/arena/practice/plan/loop$': () => json({ detail: 'fixed' }, 409),

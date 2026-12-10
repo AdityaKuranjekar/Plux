@@ -43,8 +43,7 @@ import {
    flashed brown. Pin the app's default before the first paint. */
 theme.paletteId = 'Chalkboard'
 import Loader from './Loader'
-import MatchCard from './MatchCard'
-import { closestSeat, type Match as MatchFound } from './match'
+import { closestSeat } from './match'
 import { demoLocked } from '@/api/demoStudents'
 import { post } from '@/api/client'
 import { confirmRows, toEditRows, uploadFailed, uploadTranscript, type EditRow, type UploadOut } from './transcript'
@@ -112,7 +111,6 @@ export default function Flow() {
   const [diag, setDiag] = useState<DiagView | null>(null)
   const [loadSteps, setLoadSteps] = useState<string[] | null>(null)
   const [loadHold, setLoadHold] = useState(false)
-  const [match, setMatch] = useState<{ found: MatchFound; ok: () => void } | null>(null)
   const p = useRef<Profile>({ ...EMPTY })
   const draftId = useRef<string | null>(null)
   /** the transcript the student picked; read after finish, when the student id exists */
@@ -747,14 +745,9 @@ export default function Flow() {
     step.current = 'finish'
     await ask<void>((done) => <One label={t('finishGo')} onClick={() => done(undefined, t('finishGo'))} />)
     /* the demo build plans for three students only: a new one is matched to the closest of them and the app opens as
-       that one, nothing saved (10 Dec, product lead; match.ts). Branch, semester and goal all the same skips the card. */
+       that one, nothing saved (10 Dec, product lead; match.ts). It goes straight in: the "Closest profile" card was
+       taken out for the demo (10 Dec, product lead), so no profile id shows on screen. */
     const found = !pilotSid.current && demoLocked() ? closestSeat({ goal: planGoalOf(p.current), programme: p.current.programme, semester: p.current.semester }) : null
-    if (found && !found.exact) {
-      guide.current?.settle('thinking')
-      await new Promise<void>((ok) => setMatch({ found, ok }))
-      setMatch(null)
-      alive(run)
-    }
     const subject = gap ?? p.current.teach ?? (planGoalOf(p.current) ? goal(planGoalOf(p.current))?.name : null) ?? 'the basics'
     const checked = (p.current.proof && p.current.proof !== 'new' ? 1 : 0) + rapidN
     const steps = [
@@ -974,8 +967,8 @@ export default function Flow() {
           composer={{ ...composer, onSend }}
           renderCard={(m) => (m.card ? cards.current.get(m.card)?.() : null)}
           aside={face.name ? <Pass face={face} roam={false} /> : null}
-          tail={match ? <MatchCard found={match.found} onOk={match.ok} /> : loadSteps && <Loader steps={loadSteps} hold={loadHold} onDone={() => loaded.current?.()} />}
-          onEdit={stage === 'talk' && mode === 'split' && !diag && !loadSteps && !match ? rewind : undefined}
+          tail={loadSteps && <Loader steps={loadSteps} hold={loadHold} onDone={() => loaded.current?.()} />}
+          onEdit={stage === 'talk' && mode === 'split' && !diag && !loadSteps ? rewind : undefined}
         />
       )}
       {diag && <Diagnostic view={diag} onAnswer={(pick, sure) => answerQ.current?.(pick, sure)} onContinue={() => continueQ.current?.()} />}

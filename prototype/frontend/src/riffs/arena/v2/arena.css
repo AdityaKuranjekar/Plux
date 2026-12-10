@@ -234,6 +234,15 @@ html[data-plux-out] .mascot { opacity: 0; transform: scale(0.3); pointer-events:
 .ar1-tron-screen small { color: rgb(var(--paper-rgb) / 0.72); font: 700 var(--t-micro)/1 var(--ui); letter-spacing: 0.12em; text-transform: uppercase; }
 .ar1-tron-num { color: #fff; font: 800 38px/0.95 var(--display, var(--ui)); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .ar1-tron-num.is-amber { color: var(--brand-amber); text-shadow: 0 0 12px color-mix(in srgb, var(--brand-amber) 45%, transparent); }
+/* a long name (a topic from Today or Plan) takes two smaller lines instead of running off the screen */
+.ar1-tron-opp > b[data-long] { display: -webkit-box; overflow: hidden; font-size: 15px; line-height: 1.2; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+/* the topic tapped on Today or Plan, on the big screen: gold name and edge, the same three swells as its row */
+.ar1-tron-main.is-hot small { color: var(--brand-amber); }
+.ar1-tron-main.is-hot .ar1-tron-opp > b { color: #f8dcaa; text-shadow: 0 0 14px color-mix(in srgb, var(--brand-amber) 70%, transparent), 0 0 2px color-mix(in srgb, var(--brand-amber) 80%, transparent); }
+.ar1-tron-main.is-hot .ar1-tron-ic { background: color-mix(in srgb, var(--brand-amber) 30%, transparent); }
+.ar1-tron-main.is-hot .ar1-tron-screen { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--brand-amber) 65%, transparent); }
+.ar1-tron-main.is-hot .ar1-tron-screen::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 30px 2px color-mix(in srgb, var(--brand-amber) 50%, transparent); opacity: 0; animation: ak-hot 1.4s cubic-bezier(0.45, 0, 0.55, 1) 3; }
+@media (prefers-reduced-motion: reduce) { .ar1-tron-main.is-hot .ar1-tron-screen::before { animation: none; } }
 .ar1-tron-meta { color: rgb(var(--paper-rgb) / 0.8); font: 500 var(--t-caption)/1.2 var(--ui); }
 /* the main screen: the opponent, its icon in its tile, its name as the loudest thing on the page's right */
 .ar1-tron-opp { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; min-width: 0; padding: 0 12px; box-sizing: border-box; }

@@ -27,9 +27,11 @@ export function LeanMark({ axes }: { axes: Axis[] }) {
   )
 }
 
-export function Roster({ groups, sel, onPick, axes, more, why, label = 'Who you face' }: {
+export function Roster({ groups, sel, hot, onPick, axes, more, why, label = 'Who you face' }: {
   groups: RosterGroup[]
   sel: string
+  /** a row to call out in gold (a topic just tapped elsewhere): pulses three times, then stays gold */
+  hot?: string | null
   onPick: (id: string) => void
   /** the opponent's push laid on the student's levels, for the lean mark */
   axes: (o: Opponent) => Axis[]
@@ -69,7 +71,7 @@ export function Roster({ groups, sel, onPick, axes, more, why, label = 'Who you 
                   aria-checked={on}
                   tabIndex={on ? 0 : -1}
                   data-id={o.id}
-                  className={cx('ak-who', on && 'on', !!why?.(o) && 'has-why')}
+                  className={cx('ak-who', on && 'on', o.id === hot && 'hot', !!why?.(o) && 'has-why')}
                   style={{ '--ak-tint': TINT(o.tint) } as CSSProperties}
                   data-tip={gaps.length ? `Leans on ${gaps.slice(0, 2).join(' and ')}${gaps.length > 2 ? `, +${gaps.length - 2}` : ''}` : 'Nothing past you'}
                   onClick={() => onPick(o.id)}

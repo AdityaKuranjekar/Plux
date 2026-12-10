@@ -218,6 +218,12 @@ export async function loadPass() {
     } else if (p.data.teach) you.over.teach = { topic: p.data.teach.topic, proven: false }
   }
   if (you.live && !served) await passCards()
+  try {
+    /* the onboarding pass of whoever was matched to this demo profile (onboarding v4, match.ts): their name and lines
+       over the profile's own; the plan, Today and the record stay the profile's (10 Dec: v1 had this, the live v2 didn't) */
+    const mine = JSON.parse(localStorage.getItem('plux.onboard.face') ?? 'null') as { sid?: string; face?: Partial<typeof you.over> } | null
+    if (mine?.sid === sid() && mine.face) for (const [key, v] of Object.entries(mine.face)) if (v != null && v !== '' && key !== 'days') (you.over as Record<string, unknown>)[key] = v
+  } catch { /* nothing kept */ }
   const r = await loadRewards()
   if (r && r.week.thisWeek != null) you.over.days = { kept: r.week.thisWeek, target: r.week.target ?? 4 }
 }

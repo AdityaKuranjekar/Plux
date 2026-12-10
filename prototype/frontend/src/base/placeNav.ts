@@ -101,6 +101,14 @@ function arrived(to: URL, again: boolean) {
   })
 }
 
+/** The router's push sets the address with pushState, which never fires `hashchange`: a place kept mounted (PlaceKeep)
+ *  that reads its room from the hash, like the Arena opened on a topic from Today (live/href arenaPractice), would miss
+ *  it. Once the address carries the hash, say so (10 Dec). */
+function announceHash(hash: string, tries = 40) {
+  if (location.hash === hash) dispatchEvent(new HashChangeEvent('hashchange'))
+  else if (tries > 0) setTimeout(() => announceHash(hash, tries - 1), 25)
+}
+
 /** Open the place at `href`. `how: 'key'` (1–6) cuts instead of moving. `'peek'` is the end-of-page pull: its card has
     flown over the whole screen and stays there as a curtain (peek/curtain.ts, named place-curtain), so the swap happens
     out of sight: the page under it does not animate, the place's own entrances are finished, and only the nav's lit
@@ -116,8 +124,10 @@ export function goPlace(href: string, how: 'tap' | 'key' | 'peek' | 'sweep' = 't
   if (how === 'sweep') renewPlace(pathOf(to))
   const commit = () => {
     if (sameDoc) location.hash = to.hash
-    else if (router) router.push(to.pathname + to.search + to.hash)
-    else location.assign(to.href)
+    else if (router) {
+      router.push(to.pathname + to.search + to.hash)
+      if (to.hash) announceHash(to.hash)
+    } else location.assign(to.href)
   }
   const p = placeOf(from)
   const q = placeOf(to)
