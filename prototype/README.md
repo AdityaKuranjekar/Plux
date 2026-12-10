@@ -268,18 +268,20 @@ On Windows PowerShell use `Copy-Item prototype/.env.example prototype/.env`. If 
 
 The first start builds the images, loads the knowledge graph into PostgreSQL, seeds the students and makes their first plans. Allow a few minutes.
 
+To check that every question loaded, run `./check_questions.sh` from `prototype/`. It loads anything missing and prints the counts ([QUESTIONS_SETUP.md](QUESTIONS_SETUP.md)).
+
 | What | Address |
 | --- | --- |
 | The app | http://127.0.0.1:3000 |
 | Admin console | http://127.0.0.1:3000/admin |
 | API documentation | http://127.0.0.1:8001/docs |
-| Database viewer (Adminer) | http://127.0.0.1:8080 (System: PostgreSQL, Server: `db`, user, password and database: `funda`) |
+| Database viewer (Adminer) | http://127.0.0.1:8080 (System: PostgreSQL, Server: `db`, user, password and database: `plux`) |
 
 ### Services
 
 | Service | Port (this machine only) | What it does |
 | --- | --- | --- |
-| `db` | 5433 | PostgreSQL 16 with pgvector. One database, `funda`, for the graph, students, engine and model-call log. Volume `pgdata` |
+| `db` | 5433 | PostgreSQL 16 with pgvector. One database, `plux`, for the graph, students, engine and model-call log. Volume `pgdata` |
 | `api` | 8001 | FastAPI: core loop, planner, grading, agent, admin. Volume `engine` at `/data` |
 | `web` | 3000 | The student app and `/admin` (Next.js, from `frontend/`) |
 | `tts` | none | The voice on CPU (Supertonic 3). Only `api` can reach it |
@@ -293,7 +295,7 @@ docker compose down        # stop; all data is kept
 docker compose down -v     # stop and wipe all data; the next start re-seeds
 ```
 
-**Without Docker (development only).** Start the database with `docker compose up -d db`. From the repository root run `uvicorn prototype.api.main:app --port 8000` with `DATABASE_URL=postgresql://funda:funda@localhost:5433/funda`. In `frontend/`, run `pnpm install` and `pnpm dev`.
+**Without Docker (development only).** Start the database with `docker compose up -d db`. From the repository root run `uvicorn prototype.api.main:app --port 8000` with `DATABASE_URL=postgresql://plux:plux@localhost:5433/plux`. In `frontend/`, run `pnpm install` and `pnpm dev`.
 
 ## 8. Models and settings
 
@@ -314,7 +316,7 @@ Every model and embedding call goes through LiteLLM. The model, key and endpoint
 
 A different embedder or width is detected at start, and search falls back to word match for that part. The search thresholds in `prototype/api/retrieval_floors.json` were measured on `text-embedding-3-large` at 768 dimensions.
 
-**Optional settings**, listed in `.env.example` with their defaults: timeouts (`LLM_TIMEOUT_S`), reply length (`LLM_MAX_TOKENS`), reasoning effort per call type (`LLM_EFFORT_BY_CALL`), retries, the daily call cap (`LLM_DAILY_CAP`), the response cache, the context budget (`CHAT_CONTEXT_TARGET`), the demo clock (`FUNDA_DEMO_DATE`, default `2026-10-21`), demo history, and speech (`SPEECH=off` hides every speech control).
+**Optional settings**, listed in `.env.example` with their defaults: timeouts (`LLM_TIMEOUT_S`), reply length (`LLM_MAX_TOKENS`), reasoning effort per call type (`LLM_EFFORT_BY_CALL`), retries, the daily call cap (`LLM_DAILY_CAP`), the response cache, the context budget (`CHAT_CONTEXT_TARGET`), the demo clock (`PLUX_DEMO_DATE`, default `2026-10-21`), demo history, and speech (`SPEECH=off` hides every speech control).
 
 ## 9. Reset and data control
 

@@ -7,6 +7,7 @@ collide with the graph's.
 from __future__ import annotations
 
 import importlib.util
+import logging
 import os
 import threading
 from contextlib import contextmanager
@@ -17,6 +18,8 @@ from psycopg import sql
 from psycopg.rows import dict_row
 
 from prototype.api.config import ROOT, get_p1_settings
+
+log = logging.getLogger("plux.db")
 
 QGEN_MIGRATIONS = ROOT / "app" / "qgen" / "migrations"  # question_candidates and friends (tech-3's qgen)
 MIGRATIONS = ROOT / "kb" / "migrations"  # tech-1's graph schema (4.1); stream 3's v1 tables are in experiments/kb-v1-ingest
@@ -353,10 +356,43 @@ READY = threading.Event()
 
 
 def ensure_ready() -> dict:
-    """Load missing graphs and activate the packaged bank in the same transaction."""
+    """Load missing graphs and activate the packaged bank in the same transaction, then the demo's own questions."""
     counts = _ensure_ready()
+    added = apply_demo_questions()
+    if added:
+        counts["demo_questions"] = added
     READY.set()
     return counts
+
+
+# The demo's hand-written MCQs (10 and 11 Dec), beside the graphs in seed_data/kg. Each file only inserts, in one
+# transaction, and skips rows already there.
+DEMO_SQL = ("demo_questions.sql", "demo_questions_2.sql")
+
+
+def apply_demo_questions(seed=None) -> list[str]:
+    """Load each demo question file once, so a new machine needs no manual step: a file whose first question is already
+    in kg_questions is skipped. Runs before the planner reads the graph, so the first start already has them. A failure
+    is logged and the app starts without them (the files can still be applied by hand)."""
+    import re
+
+    seed = seed or SEED
+    done = []
+    try:
+        with psycopg.connect(get_p1_settings().database_url, autocommit=True) as conn:
+            for name in DEMO_SQL:
+                path = seed / name
+                if not path.exists():
+                    continue
+                text = path.read_text(encoding="utf-8")
+                first = re.search(r"INSERT INTO kg_questions \([^)]*\) VALUES \('([^']+)'", text)
+                if first and conn.execute("SELECT 1 FROM kg_questions WHERE id = %s", (first.group(1),)).fetchone():
+                    continue
+                conn.execute(text)
+                done.append(name)
+    except Exception:  # noqa: BLE001 - the demo questions are extra; never stop the app starting
+        log.warning("demo questions not loaded", exc_info=True)
+    return done
 
 
 def _ensure_ready() -> dict:
