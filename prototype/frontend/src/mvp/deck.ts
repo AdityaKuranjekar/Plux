@@ -154,7 +154,7 @@ export const keepCard = (card: DeckCard) => (deckState.done[card.id] = 'kept')
 export const left = (deck: DeckCard[]) => deck.filter((c) => !deckState.done[c.id])
 
 /* ── to-dos (TODO-01 to TODO-04) ──────────────────────── */
-export type TodoKind = 'Learn' | 'Practise' | 'Build' | 'Meet' | 'Join' | 'Apply' | 'Prepare' | 'Register' | 'Reflect'
+export type TodoKind = 'Learn' | 'Practice' | 'Build' | 'Meet' | 'Join' | 'Apply' | 'Prepare' | 'Register' | 'Reflect'
 export interface Todo {
   id: string
   persona: PersonaId
@@ -174,9 +174,9 @@ export interface Todo {
 export const SKIP_WHY = ['Not this week', 'Not my goal', 'Already done', 'Something else']
 const TODOS = (): Todo[] => [
   { id: 'td-lec', persona: 'sde', kind: 'Learn', t: 'Read section 6.2 of Open Data Structures, on search trees', path: ['Backend engineer', 'Data structures', 'Search trees'], source: 'Open Data Structures, free', where: 'Anywhere, 20 min', when: 'Before Thursday', check: 'A 2-minute check on Search trees', skill: 'bst', state: 'open' },
-  { id: 'td-prac', persona: 'sde', kind: 'Practise', t: 'Do 3 medium graph problems on a practice site', path: ['Backend engineer', 'Data structures', 'Graphs'], source: 'Practice sites list', where: 'Your laptop, 45 min', when: 'This weekend', check: 'A 2-minute check on Graphs', skill: 'graphs', state: 'open' },
+  { id: 'td-prac', persona: 'sde', kind: 'Practice', t: 'Do 3 medium graph problems on a practice site', path: ['Backend engineer', 'Data structures', 'Graphs'], source: 'Practice sites list', where: 'Your laptop, 45 min', when: 'This weekend', check: 'A 2-minute check on Graphs', skill: 'graphs', state: 'open' },
   { id: 'td-club', persona: 'sde', kind: 'Join', t: 'The coding club’s mock round is on Friday', path: ['Backend engineer', 'Interviews', 'Mock rounds'], source: 'Coding club notice board', where: 'LHC 104, 6 pm', when: 'Friday', check: 'Two lines on what they asked', state: 'open' },
-  { id: 'td-users', persona: 'pm', kind: 'Practise', t: 'Sit in on one user interview at the incubator', path: ['Product founder', 'Customers', 'Customer interviews'], source: 'Incubator calendar', where: 'Incubator, any slot', when: 'This week', check: 'A 2-minute check on Customer interviews', skill: 'interviews', state: 'open' },
+  { id: 'td-users', persona: 'pm', kind: 'Practice', t: 'Sit in on one user interview at the incubator', path: ['Product founder', 'Customers', 'Customer interviews'], source: 'Incubator calendar', where: 'Incubator, any slot', when: 'This week', check: 'A 2-minute check on Customer interviews', skill: 'interviews', state: 'open' },
   { id: 'td-ecell', persona: 'pm', kind: 'Join', t: 'E-cell pitch practice is on Saturday', path: ['Product founder', 'Business', 'Pitching'], source: 'E-cell notice', where: 'Seminar hall, 4 pm', when: 'Saturday', check: 'Two lines on the feedback you got', state: 'open' }
 ]
 export const todos = proxy({ list: TODOS() })

@@ -423,6 +423,11 @@
 .mv-cat-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 8px; width: 100%; margin: 0; padding: 0; list-style: none; text-align: left; }
 .mv-cat-list a { background: var(--row, transparent); display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-height: 40px; padding: 8px 12px; border-radius: var(--r-md); color: var(--text); font-size: var(--t-small); font-weight: 600; }
 .mv-cat-list small { flex: none; color: var(--faint); font-size: var(--t-caption); font-weight: 500; }
+/* Today's cards on the Board carry their skill card's creature, small, before the name (11 Dec) */
+.mv-cat-list a.has-art { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; column-gap: 10px; row-gap: 1px; padding-block: 6px; padding-inline-start: 6px; }
+.mv-cat-list a.has-art > span { display: -webkit-box; overflow: hidden; line-height: 1.25; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.mv-cat-list a.has-art > small { grid-column: 2; }
+.mv-cat-art { grid-row: span 2; width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.35)); }
 [data-edition='mvp'] .any a:active { transform: scale(0.97); }
 [data-edition='mvp'] .any a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .mv-row-why { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: var(--radius-sm); vertical-align: 2px; font-style: normal; font-size: var(--t-caption); font-weight: 700; color: var(--soft); background: rgb(var(--paper-rgb) / 0.08); white-space: nowrap; }
@@ -1275,6 +1280,17 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 .mv-cat.hero .mv-cat-g.goal { border-color: rgb(240 179 106 / 0.35); }
 .mv-cat.hero .mv-cat-g.goal.on { background: rgb(240 179 106 / 0.16); border-color: rgb(240 179 106 / 0.6); }
 .mv-cat.hero .mv-cat-g.goal em { background: rgb(240 179 106 / 0.22); color: var(--text); }
+/* the lesson groups in one dropdown (11 Dec, product lead): the pill shows the open group, a native select sits on top */
+.mv-cat-pick { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 14px; border-radius: var(--r-pill); background: rgb(var(--ground-rgb) / 0.8); border: 1px solid rgb(var(--paper-rgb) / 0.28); box-shadow: var(--glass-near); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--text); font-size: var(--t-small); font-weight: 600; transition: border-color var(--press) ease, background var(--press) ease, transform 160ms var(--ease-settle, ease); }
+.mv-cat-pick em { font-style: normal; font-size: var(--t-caption); color: var(--faint); font-variant-numeric: tabular-nums; }
+.mv-cat-pick-chev { flex: none; color: var(--soft); transform: rotate(90deg); }
+.mv-cat-pick select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; font: inherit; color-scheme: light dark; -webkit-appearance: none; appearance: none; }
+.mv-cat-pick:has(select:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+.mv-cat-pick:active { transform: scale(0.97); }
+.mv-cat-pick.goal { background: rgb(240 179 106 / 0.16); border-color: rgb(240 179 106 / 0.6); }
+@media (hover: hover) { .mv-cat-pick:hover { border-color: rgb(var(--paper-rgb) / 0.42); } .mv-cat-pick.goal:hover { border-color: rgb(240 179 106 / 0.8); } }
+.mv-cat.hero .mv-cat-pick { height: 44px; padding: 0 14px 0 20px; gap: 10px; font-size: 15px; font-weight: 650; }
+@media (prefers-reduced-motion: reduce) { .mv-cat-pick:active { transform: none; } }
 .mv-cat.hero .mv-cat-list { gap: 8px 10px; margin-top: 4px; animation: mv-cat-in 260ms var(--ease-settle, ease-out) both; }
 .mv-cat.hero .mv-cat-list a { min-height: 48px; align-items: center; padding: 10px 14px; border-radius: 16px; font-size: 14.5px; text-decoration: none; }
 @keyframes mv-cat-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -1285,3 +1301,11 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
   .mv-cat.hero .mv-cat-g { height: 38px; padding: 0 14px; font-size: 14px; }
 }
 @media (max-width: 440px) { .mv-cat.hero .mv-cat-list { grid-template-columns: 1fr; } }
+/* the lesson tapped on Today or Plan: gold, pulsing 3 times, then steady until another group is picked (as the Arena's Up next) */
+.mv-cat .mv-cat-list a.hot { position: relative; border-color: color-mix(in srgb, var(--brand-amber) 72%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-amber) 45%, transparent), 0 0 18px -6px color-mix(in srgb, var(--brand-amber) 60%, transparent); }
+.mv-cat .mv-cat-list a.hot > span { color: #f8dcaa; }
+.mv-cat .mv-cat-list a.hot > small { color: var(--brand-amber); }
+.mv-cat .mv-cat-list a.hot::before { content: ''; position: absolute; inset: -3px; border-radius: calc(var(--r-md) + 3px); pointer-events: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-amber) 55%, transparent), 0 0 24px 2px color-mix(in srgb, var(--brand-amber) 42%, transparent); opacity: 0; animation: mv-cat-hot 1.4s cubic-bezier(0.45, 0, 0.55, 1) 3; }
+.mv-cat.hero .mv-cat-list a.hot::before { border-radius: 19px; }
+@keyframes mv-cat-hot { 0%, 100% { opacity: 0; transform: scale(0.985); } 45% { opacity: 1; transform: scale(1.012); } }
+@media (prefers-reduced-motion: reduce) { .mv-cat .mv-cat-list a.hot::before { animation: none; } }

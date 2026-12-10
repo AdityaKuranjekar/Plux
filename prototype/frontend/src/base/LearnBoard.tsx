@@ -47,7 +47,8 @@ import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep
 import { STOCK, stockFor } from '@/scenes/stock'
 import { SkillCoin, cardOf } from '@/base/cards'
 import { SET } from '@/base/cards/set'
-import { boardHref } from '@/live/href'
+import { TOPIC_ART } from '@/base/cards/topicArt'
+import { boardCard, boardHref, type TapFrom } from '@/live/href'
 import { gradeSayBack } from '@/scenes/validate'
 import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, isStored, isUnsent, makeNotes, notebook, notes, saveLessonLine, saveScene, saveSide } from '@/mvp/notebook'
 import { CHALK, collect, lifetime, tierOf } from '@/mvp/economy'
@@ -2029,7 +2030,7 @@ export default function LearnBoard({ card }: { card?: string }) {
     if (!card) return
     /* 6 Dec (product lead): a chosen student's Board opens only the drawn lessons it lists. A topic drawn as one of
        them opens that card; any other topic (no lesson here) goes back to the list. */
-    if (chosenSid() && strictLive() && !devGenerator() && !SKILL_OF[card] && !stockFor(card)) {
+    if (chosenSid() && strictLive() && !devGenerator() && !SKILL_OF[card] && !stockFor(card) && !todayTopics.has(card)) {
       location.hash = CARD_OF[card] ? `#board/${CARD_OF[card]}` : '#board'
       return
     }
@@ -3283,6 +3284,45 @@ function studentModel(sid: string) {
   }
   return modelAsk.p
 }
+/** Topics on the chosen student's Today (tonight's step, the other picks, the deck's cards). The Board lists them with
+ *  their skill card's art and opens them even with no drawn lesson: Plux teaches them over the live channel
+ *  (11 Dec, product lead). */
+const todayTopics = new Set<string>()
+type TodayPick = { topic?: string | null; topic_name?: string | null }
+/* creatures drawn on 11 Dec for Today topics and Board lessons the card set had no drawing for. They show on the Board
+   only: they are not in the card set, so Plan, Today and Cards keep their art (product lead) */
+const BOARD_ART = [
+  'limit_epsilon_delta', 'continuity_one_var', 'limits_two_var', 'partial_derivatives', 'gradient_divergence_curl', 'base_conversion',
+  'algorithm_specification', 'huffman_encoding', 'ai_applications', 'hypotheses_errors', 'confidence_intervals', 'probability_axioms',
+  'permutations_combinations', 'sum_product_rules', 'matrix_operations', 'matrix_chain_multiplication', 'dfs', 'bfs', 'counting_sort',
+  'sorting', 'python_basics', 'precision',
+]
+const hasArt = new Set([...SET.filter((c) => c.art).map((c) => c.id), ...BOARD_ART, ...TOPIC_ART.map((c) => c.id)])
+/** Board lessons whose card has no drawing of its own, drawn with the card that fits the lesson */
+const LESSON_ART: Record<string, string> = { evalmodel: 'evaluating_model', contrast: 'colour_contrast' }
+async function todayGroup(sid: string, liveCards: ReadonlySet<string>): Promise<CatalogueGroup | null> {
+  const base = `/api/students/${encodeURIComponent(sid)}`
+  const [today, deck, model] = await Promise.all([
+    get<{ step?: TodayPick | null; alternatives?: TodayPick[] }>(`${base}/today`),
+    get<{ cards?: TodayPick[] }>(`${base}/deck`).catch(() => ({ cards: [] as TodayPick[] })),
+    studentModel(sid).catch(() => ({ topics: [] as ModelTopic[] })),
+  ])
+  const cardOfTopic = new Map((model.topics ?? []).map((t) => [t.topic, t.card ?? null]))
+  const seen = new Set<string>()
+  const lessons: CatalogueGroup['lessons'] = []
+  for (const t of [today.step, ...(today.alternatives ?? []), ...(deck.cards ?? [])]) {
+    if (!t?.topic || seen.has(t.topic)) continue
+    seen.add(t.topic)
+    const name = t.topic_name || t.topic.replace(/_/g, ' ')
+    const drawn = boardCard(t.topic)
+    const card = drawn ?? t.topic
+    if (!drawn) { todayTopics.add(card); liveNames.set(card, name) }
+    const art = [t.topic, cardOfTopic.get(t.topic)].find((id): id is string => !!id && hasArt.has(id))
+    lessons.push({ card, title: name, live: drawn ? liveCards.has(drawn) : true, href: `#board/${card}`, set: art ?? '', art: art && `/assets/cards/skills-n/${art}.webp` })
+  }
+  /* two rows at most, so the list never runs under the Board's dock: tonight's step and its picks come first */
+  return lessons.length ? { id: 'today', name: 'From your Today', lessons: lessons.slice(0, 6) } : null
+}
 /** The new-board list on /mvp (review B5): the chosen student's own cards that a lesson teaches, the plan's pick first,
  * then the ones that need work (fading, practising, new). Each row is titled by the topic, the question as the line
  * under it, and one tag says why this one now. What's left over become the starter questions. */
@@ -3307,7 +3347,7 @@ function lessonCards() {
   return { rows, starters }
 }
 
-type CatalogueGroup = { id: string; name: string; lessons: { card: string; title: string; live: boolean; href: string; set: string }[] }
+type CatalogueGroup = { id: string; name: string; lessons: { card: string; title: string; live: boolean; href: string; set: string; art?: string }[] }
 /** What the chosen student's lessons are ordered by: their goal's cards, the cards they've claimed or tested, and the
  *  card families their goal sits in (code for a software goal, math and quant for a quant goal, prod for a founder). */
 type Leaning = { goal: ReadonlySet<string>; mine: ReadonlySet<string>; families: ReadonlyMap<string, number> }
@@ -3329,19 +3369,26 @@ const leanScore = (l: Leaning, set: string) => (l.goal.has(set) ? 4 : 0) + (l.mi
 /** Every lesson the Board can open, grouped by the family it sits under in the journey (a lesson outside every
  *  family goes under "More lessons"). `live` marks the ones the backend writes live for the student; the rest are
  *  checked stock scenes that open at once. */
+/* drawn lessons with no card of their own sit beside the lesson they belong with, under a plain name, instead of under
+   More lessons by their question (11 Dec, product lead: Data structures listed only three) */
+const SAME_GROUP: Record<string, string> = { bfs: 'arrays', sorting: 'arrays', precision: 'probability', evalmodel: 'probability' }
+const LESSON_TITLE: Record<string, string> = { bfs: 'Breadth-first search', sorting: 'Bubble sort', precision: 'Precision', evalmodel: 'Evaluating a model', contrast: 'Colour contrast' }
 function catalogue(liveCards: ReadonlySet<string>, lean?: Leaning): CatalogueGroup[] {
   const families = new Map<string, CatalogueGroup>()
   const skills = Object.values(journey.personas).flatMap((p) => p.branches.flatMap((br) => [...br.skills, br.more].map((sk) => ({ br, sk }))))
   for (const s of STOCK) {
-    const hit = skills.find((x) => x.sk.id === s.card)
-    const own = lean && !hit ? SET.find((k) => k.id === cardOf({ id: s.card, t: s.title }).id) : undefined
+    const self = skills.find((x) => x.sk.id === s.card)
+    const hit = self ?? skills.find((x) => x.sk.id === SAME_GROUP[s.card])
+    const own = lean && !hit ? SET.find((k) => k.id === (SAME_GROUP[s.card] ?? cardOf({ id: s.card, t: s.title }).id)) : undefined
     /* for a student, a lesson outside every journey family goes under its card's family (Maths and statistics), so
        their goal's lessons aren't left at the bottom under More lessons */
     const fam = own ? FAMILY_NAME[own.family] : undefined
     const id = hit?.br.id ?? (fam ? [...families.values()].find((g) => g.name === fam)?.id ?? `more-${own!.family}` : 'more')
     const g = families.get(id) ?? { id, name: hit?.br.t ?? fam ?? 'More lessons', lessons: [] }
-    const title = hit?.sk.t ?? own?.name ?? s.title
-    if (!g.lessons.some((l) => l.card === s.card)) g.lessons.push({ card: s.card, title, live: liveCards.has(s.card), href: boardHref(s.card), set: cardOf({ id: s.card, t: title }).id })
+    const title = LESSON_TITLE[s.card] ?? self?.sk.t ?? (SAME_GROUP[s.card] ? undefined : own?.name) ?? s.title
+    const set = cardOf({ id: s.card, t: title }).id
+    const art = [LESSON_ART[s.card], set].find((a): a is string => !!a && hasArt.has(a))
+    if (!g.lessons.some((l) => l.card === s.card)) g.lessons.push({ card: s.card, title, live: liveCards.has(s.card), href: boardHref(s.card), set, art: art && `/assets/cards/skills-n/${art}.webp` })
     families.set(id, g)
   }
   const groups = [...families.values()]
@@ -3361,6 +3408,26 @@ function LessonCatalogue({ hero = false }: { hero?: boolean }) {
   const [live, setLive] = useState<ReadonlySet<string>>(new Set())
   const [picked, setOpen] = useState<string | null | undefined>(undefined)
   const [lean, setLean] = useState<Leaning | undefined>(undefined)
+  const [today, setToday] = useState<CatalogueGroup | null>(null)
+  const [todayDone, setTodayDone] = useState(false)
+  /* Start or Practice on Today or Plan lands here (#board/enter/<from>/<card>, live/href boardEnter): the lesson's group
+     opens in the dropdown and its tile goes gold, pulsing 3 times, until the student picks another group (11 Dec,
+     product lead: like the Arena). The hash goes back to #board so a reload or Back doesn't replay it. */
+  const [focus, setFocus] = useState<{ card: string; from: TapFrom; name?: string; at: number } | null>(null)
+  const [hot, setHot] = useState<string | null>(null)
+  const listRef = useRef<HTMLUListElement>(null)
+  useEffect(() => {
+    const read = () => {
+      const m = /^#board\/enter\/(today|plan)\/([^/]+)(?:\/(.+))?$/.exec(location.hash)
+      if (!m) return
+      setFocus({ card: decodeURIComponent(m[2]!), from: m[1] as TapFrom, name: m[3] ? decodeURIComponent(m[3]) : undefined, at: Date.now() })
+      setOpen(undefined)
+      history.replaceState(history.state, '', `${location.pathname}${location.search}#board`)
+    }
+    read()
+    window.addEventListener('hashchange', read)
+    return () => window.removeEventListener('hashchange', read)
+  }, [])
   useEffect(() => {
     let off = false
     void liveScenes().then((l) => !off && setLive(new Set(l.map((x) => cardOfSkill(x.skill_id)))))
@@ -3368,30 +3435,71 @@ function LessonCatalogue({ hero = false }: { hero?: boolean }) {
     if (sid && strictLive()) void studentModel(sid).then((m) => !off && setLean(leaningOf(m.topics ?? []))).catch(() => {})
     return () => void (off = true)
   }, [])
-  const groups = useMemo(() => catalogue(live, lean), [live, lean])
-  const total = groups.filter((g) => g.id !== 'goal').reduce((n, g) => n + g.lessons.length, 0)
+  useEffect(() => {
+    let off = false
+    const sid = chosenSid()
+    if (sid && strictLive()) void todayGroup(sid, live).then((g) => !off && setToday(g)).catch(() => {}).finally(() => !off && setTodayDone(true))
+    else setTodayDone(true)
+    return () => void (off = true)
+  }, [live])
+  /* Today's cards lead (11 Dec, product lead), then the goal's lessons and every family */
+  const base = useMemo(() => [...(today ? [today] : []), ...catalogue(live, lean)], [today, live, lean])
+  /* a topic tapped on Plan that no group holds (not on Today, no drawn lesson) gets a group of its own on top, and Plux
+     teaches it live like a Today topic */
+  const extra = useMemo<CatalogueGroup | null>(() => {
+    if (!focus || !todayDone || base.some((g) => g.lessons.some((l) => l.card === focus.card))) return null
+    const title = focus.name || liveNames.get(focus.card) || focus.card.replace(/_/g, ' ')
+    const art = hasArt.has(focus.card) ? focus.card : undefined
+    return { id: 'picked', name: focus.from === 'plan' ? 'From your Plan' : 'Picked on Today', lessons: [{ card: focus.card, title, live: true, href: `#board/${focus.card}`, set: art ?? '', art: art && `/assets/cards/skills-n/${art}.webp` }] }
+  }, [focus, todayDone, base])
+  useEffect(() => {
+    const l = extra?.lessons[0]
+    if (l && !boardCard(l.card)) { todayTopics.add(l.card); liveNames.set(l.card, l.title) }
+  }, [extra])
+  const groups = useMemo(() => [...(extra ? [extra] : []), ...base], [extra, base])
+  const total = groups.filter((g) => g.id !== 'goal' && g.id !== 'today' && g.id !== 'picked').reduce((n, g) => n + g.lessons.length, 0)
   /* on the centred list the first group ("For your goal" when there is one) is open until the student picks another */
-  const open = picked === undefined ? (hero ? groups[0]?.id ?? null : null) : picked
+  /* a tapped lesson opens the first group that holds it ("From your Today" leads), once Today's group has loaded */
+  const focusGroup = focus ? groups.find((g) => g.lessons.some((l) => l.card === focus.card))?.id : undefined
+  const waiting = !!focus && !todayDone
+  const open = picked !== undefined ? picked : waiting ? null : focusGroup ?? (hero ? groups[0]?.id ?? null : null)
   const shown = groups.find((g) => g.id === open)
+  useEffect(() => {
+    if (!focus || !focusGroup || waiting) return
+    setHot(null) /* off for a frame, so a second tap on the same lesson pulses again */
+    let r2 = 0
+    const r1 = requestAnimationFrame(() => { r2 = requestAnimationFrame(() => setHot(focus.card)) })
+    return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2) }
+  }, [focus, focusGroup, waiting])
+  useEffect(() => { if (hot) listRef.current?.querySelector('a.hot')?.scrollIntoView({ block: 'nearest' }) }, [hot])
+  const pickGroup = (id: string | null) => { setOpen(id); setFocus(null); setHot(null) }
   return (
     <section className={cx('mv-cat fade-up', { hero })} style={{ '--i': hero ? 2 : 6 } as CSSProperties} aria-label="All lessons">
-      <p className="mv-cat-head">
-        <b>All lessons</b>{!hero && <> · {total} in {groups.filter((g) => g.id !== 'goal').length} groups{live.size ? `, ${live.size} written live` : ''}</>}
-      </p>
-      <div className="mv-cat-groups" role="group" aria-label="Lesson groups">
-        {groups.map((g) => (
-          <button key={g.id} type="button" className={cx('mv-cat-g', { on: g.id === open, goal: g.id === 'goal' })} aria-expanded={g.id === open} onClick={() => setOpen(g.id === open ? null : g.id)}>
-            {g.name}{!hero && <em>{g.lessons.length}</em>}
-          </button>
-        ))}
-      </div>
+      {!hero && (
+        <p className="mv-cat-head">
+          <b>All lessons</b> · {total} in {groups.filter((g) => g.id !== 'goal' && g.id !== 'today' && g.id !== 'picked').length} groups{live.size ? `, ${live.size} written live` : ''}
+        </p>
+      )}
+      {/* the groups sit in one dropdown (11 Dec, product lead); a native select underneath keeps keys, screen readers and phones working */}
+      <label className={cx('mv-cat-pick', { goal: open === 'goal' })}>
+        <span>{shown ? shown.name : 'Pick a group'}</span>
+        {!hero && shown && <em>{shown.lessons.length}</em>}
+        <Icon name="chev" size={14} className="mv-cat-pick-chev" />
+        <select aria-label="Lesson group" value={open ?? ''} onChange={(e) => pickGroup(e.target.value || null)}>
+          {!shown && <option value="">Pick a group</option>}
+          {groups.map((g) => (
+            <option key={g.id} value={g.id}>{hero ? g.name : `${g.name} (${g.lessons.length})`}</option>
+          ))}
+        </select>
+      </label>
       {shown && (
-        <ul className="mv-cat-list">
+        <ul className="mv-cat-list" ref={listRef}>
           {shown.lessons.map((l) => (
             <li key={l.card}>
-              <a href={l.href}>
-                <span>{l.title}</span>
-                <small>{l.live ? 'Written live' : 'Ready'}</small>
+              <a href={l.href} className={cx(l.art && 'has-art', hot === l.card && 'hot')}>
+                {l.art && <img className="mv-cat-art" src={l.art} alt="" loading="lazy" decoding="async" />}
+                <span title={l.art ? l.title : undefined}>{l.title}</span>
+                <small>{hot === l.card ? `Picked on ${focus?.from === 'plan' ? 'Plan' : 'Today'}` : l.live ? 'Written live' : 'Ready'}</small>
               </a>
             </li>
           ))}

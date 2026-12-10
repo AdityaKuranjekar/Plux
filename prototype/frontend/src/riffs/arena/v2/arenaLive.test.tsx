@@ -92,10 +92,10 @@ describe('the live mock (#arena/mock)', () => {
   })
 
   it('a closed live mock says why, and its sample run posts nothing', async () => {
-    const calls = server({ 'GET .*/mock$': () => json({ minutes: 20, ready: false, questions: [], why: 'Practise 3 of this week’s topics first.' }) })
+    const calls = server({ 'GET .*/mock$': () => json({ minutes: 20, ready: false, questions: [], why: 'Practice 3 of this week’s topics first.' }) })
     go('arena/mock')
     mvp(<ArenaScreen />)
-    await screen.findByText(/Practise 3 of this week’s topics first\./)
+    await screen.findByText(/Practice 3 of this week’s topics first\./)
     fireEvent.click(screen.getByRole('button', { name: /Start/ }))
     expect(screen.getByText('Sample questions, not counted')).toBeTruthy()
     for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole('button', { name: 'Next' }))
@@ -278,9 +278,9 @@ describe('the pinned v2 mock room', () => {
   })
 
   it('round 3: a closed mock shows the server’s why and starts nothing', async () => {
-    const calls = server({ 'GET .*/mock$': () => json({ minutes: 20, ready: false, questions: [], why: 'Practise 3 of this week’s topics first.' }) })
+    const calls = server({ 'GET .*/mock$': () => json({ minutes: 20, ready: false, questions: [], why: 'Practice 3 of this week’s topics first.' }) })
     render(<V2Mock o={ROOMS.oa!} goal="backend" levels={{}} axis={{ k: 'Speed', you: 2 }} onLeave={() => undefined} />)
-    expect((await screen.findByRole('alert')).textContent).toMatch(/Practise 3 of this week’s topics first/)
+    expect((await screen.findByRole('alert')).textContent).toMatch(/Practice 3 of this week’s topics first/)
     expect(calls.filter((c) => c.method === 'POST')).toEqual([])
   })
 

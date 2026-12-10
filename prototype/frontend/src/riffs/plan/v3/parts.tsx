@@ -4,7 +4,8 @@
  * running down the page or across it, a canvas that measures its own width, a page head, and Plux's question card.
  */
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { SET, SkillCard, SkillCoin, TaskCard, cardOf, detailOf, proofOf, topicFamily, type Course, type Detail } from '@/base/cards'
+import { cardById } from '@/base/cards/topicArt'
+import { SkillCard, SkillCoin, TaskCard, cardOf, detailOf, proofOf, topicFamily, type Course, type Detail } from '@/base/cards'
 import { findSkill, type Proof as JProof, type Skill } from '@/base/journey'
 import { cx } from '@/base/cx'
 import { FACE, PROOF_WORD, stop } from './data'
@@ -112,7 +113,7 @@ function planCourses(): Course[] {
 export function LiveCard({ c, w = 72, here, label = true, sub, detail, style, className }: { c: LiveCardData; w?: number; here?: boolean; label?: boolean; sub?: string; detail?: Detail; style?: CSSProperties; className?: string }) {
   const skill: Skill = (c.card ? undefined : findSkill(c.id)) ?? { id: c.id, t: c.t, art: 'bolt', weight: 'core', proof: FACE[c.state], ev: c.evidence ?? '', courses: [] }
   /* the skill card the topic feeds (/model `card`) draws its own art; otherwise the old lookup by id or name */
-  const card = (c.card ? SET.find((k) => k.id === c.card) : undefined) ?? cardOf(skill)
+  const card = cardById(c.card) ?? cardOf(skill)
   const proof = proofOf({ proof: FACE[c.state], advanced: skill.advanced })
   /* a card with no art of its own draws as a task card with its kind's emblem: never a blank face */
   const task = c.task ?? (card.art ? undefined : 'recap')

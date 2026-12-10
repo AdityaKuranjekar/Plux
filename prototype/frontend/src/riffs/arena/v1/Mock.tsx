@@ -67,8 +67,8 @@ export default function MockRoom({ o, goal, levels, paper, onLeave }: { o: Oppon
      When the server says how many practised topics open it, say how many are left and point at where they're practised. */
   if (!set.ready) {
     const left = set.needs != null && set.practised != null ? Math.max(0, set.needs - set.practised) : null
-    const line = (set.why ?? 'There is nothing fresh to ask yet.') + (left ? ` Practise ${left} more on Today and it opens.` : '')
-    return <Notice title="Not open yet." line={line} go={{ href: placeHref('today'), label: 'Practise on Today' }} onLeave={onLeave} />
+    const line = (set.why ?? 'There is nothing fresh to ask yet.') + (left ? ` Practice ${left} more on Today and it opens.` : '')
+    return <Notice title="Not open yet." line={line} go={{ href: placeHref('today'), label: 'Practice on Today' }} onLeave={onLeave} />
   }
   if (!set.qs.length) return <Notice title="Nothing to ask yet." line="None of this mock’s questions can be marked by code right now." onLeave={onLeave} />
   return <Live o={o} goal={goal} levels={levels} room={set.room} minutes={set.minutes} first={set.qs} onLeave={onLeave} />

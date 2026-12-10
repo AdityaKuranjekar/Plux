@@ -40,7 +40,7 @@ function Row({ x, start }: { x: Item; start?: boolean }) {
       <span className="td-li-t">{x.t}</span>
       {x.m != null && <span className="td-li-m">{x.m} min</span>}
       {start && (x.done ? <span className="td-li-done"><Icon name="check" size={14} />Done</span>
-        : <button type="button" className="pill small ghosted td-li-go" onClick={() => void goPlace(boardHref(x.topic))} aria-label={`${onBoard(x.topic) ? 'Start' : 'Practise'} ${x.t}`}>{onBoard(x.topic) ? 'Start' : 'Practise'}</button>)}
+        : <button type="button" className="pill small ghosted td-li-go" onClick={() => void goPlace(boardHref(x.topic))} aria-label={`${onBoard(x.topic) ? 'Start' : 'Practice'} ${x.t}`}>{onBoard(x.topic) ? 'Start' : 'Practice'}</button>)}
     </li>
   )
 }

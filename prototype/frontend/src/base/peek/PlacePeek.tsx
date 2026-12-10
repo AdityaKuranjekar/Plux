@@ -40,7 +40,7 @@ export function prevPlace(id: string | null) {
 export function studying(url: URL) {
   if (url.pathname.replace(/\/$/, '') !== '/mvp') return false
   const [screen, sub] = url.hash.slice(1).split('/')
-  return (screen === 'board' || screen === 'lessons' || screen === 'arena') && !!sub
+  return (screen === 'board' || screen === 'lessons' || screen === 'arena') && !!sub && !(screen === 'board' && sub === 'enter')
 }
 
 /** A page that steps through parts of its own (Plan's Today, This week, Semester, Degree) marks which edges are still

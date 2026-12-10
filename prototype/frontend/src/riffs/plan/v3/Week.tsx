@@ -12,7 +12,8 @@ import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { cx } from '@/base/cx'
 import { findSkill } from '@/base/journey'
-import { SET, SkillCoin, cardOf, kindArt, type TaskKind } from '@/base/cards'
+import { SkillCoin, cardOf, kindArt, type TaskKind } from '@/base/cards'
+import { cardById } from '@/base/cards/topicArt'
 import { BUDGET, COURSES, COURSE_TINT, stop, VERSIONS, type Sess } from './data'
 import { act, days, fmtMin, liveWeek, plan, weekMinutes } from './state'
 import { ApiError } from '@/api/client'
@@ -54,7 +55,7 @@ function floorFor(ds: { sessions: { m: number }[] }[], px: number) {
 const TASK: Record<Sess['kind'], TaskKind> = { review: 'recall', practice: 'checkin', new: 'quest', revision: 'recap' }
 /** a skill's bare creature at a fixed size; nothing when the skill has no art */
 export function Creature({ id, skill, s }: { id?: string; skill?: string; s: number }) {
-  const own = skill ? SET.find((k) => k.id === skill) : undefined
+  const own = cardById(skill)
   if (own) return own.art ? <SkillCoin c={own} s={s} /> : null
   const sk = id ? findSkill(id) : null
   if (!sk) return null

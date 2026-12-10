@@ -36,7 +36,7 @@ export function cardAction(skill: Pick<Skill, 'id' | 'weight' | 'price'>, proof:
 /** The open card's one button: the chip's verb with its object, so it reads as an action (R3). */
 export function actionLabel(skill: Pick<Skill, 'id' | 'weight' | 'price'>, proof: Proof) {
   if (skill.price && proof === 'new') return 'Unlock it'
-  return { fading: 'Review it', practising: 'Practise it', proven: 'Keep it fresh', claimed: 'Test it out', new: 'Start it' }[proof]
+  return { fading: 'Review it', practising: 'Practice it', proven: 'Keep it fresh', claimed: 'Test it out', new: 'Start it' }[proof]
 }
 
 /**

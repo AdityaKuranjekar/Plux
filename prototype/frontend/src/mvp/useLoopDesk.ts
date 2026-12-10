@@ -41,7 +41,7 @@ export function useActiveSeconds(resetKey: unknown) {
 
 export type LoopPhase = 'asking' | 'ready' | 'empty' | 'done'
 
-/** `only`: a topic room (Today's Practise, the Arena's Your topics): every question is on that topic, up to desk.n, and
+/** `only`: a topic room (Today's Practice, the Arena's Your topics): every question is on that topic, up to desk.n, and
  *  the set ends early rather than hop to another topic when the loop has nothing more on it (10 Dec, product lead). */
 export function useLoopDesk(room: string, desk: LoopDesk, only?: string) {
   const [q, setQ] = useState<LoopAsk | null>(null)

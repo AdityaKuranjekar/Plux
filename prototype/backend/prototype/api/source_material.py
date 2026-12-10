@@ -363,7 +363,7 @@ def outside_steps(skill_id, preferred_modalities=()):
         verb = "Watch" if row["role"] == "video" else "Read"
         action = f"{verb}: {title}, about {minutes} minutes"
         if kind == "practise":
-            action = f"Practise: {title}, then check the solution"
+            action = f"Practice: {title}, then check the solution"
         elif timed:
             action = f"Watch: {title}, {_mmss(start)} to {_mmss(end)}"
         elif pages:

@@ -6,7 +6,8 @@
 import { useEffect, useState } from 'react'
 import LearnBoard from '@/base/LearnBoard'
 
-const cardOf = () => decodeURIComponent(location.hash.split('/')[1] ?? '')
+/* #board/enter/<from>/<card> is the start screen with that lesson picked (LearnBoard LessonCatalogue), not a lesson */
+const cardOf = () => (location.hash.split('/')[1] === 'enter' ? '' : decodeURIComponent(location.hash.split('/')[1] ?? ''))
 
 export default function LessonsScreen() {
   const [card, setCard] = useState(cardOf)

@@ -229,11 +229,37 @@ def _h(s: str) -> str:
     return hashlib.sha1(s.encode()).hexdigest()
 
 
+def _kg_extra(have: set[tuple[str, str]]) -> dict[str, list[str]]:
+    """The knowledge graph's own checked questions that the programme graph leaves out (11 Dec, product lead): those
+    on a goal's outside topics (x_*, fnd_*: no programme course, so pg_graph never loads them) and those filed in
+    another graph than their topic's. Same gates as the bank (trusted, no missing figure, not retired, the active bank
+    release, an objective format); the key check follows in bank_items. They only feed the loop's questions (the
+    Arena's rooms, the return check on an outside step, OUT-04): the planner reads the programme graph, so weeks and
+    blocks don't move."""
+    from prototype.api.engine import PROOF_TRUST
+
+    with db.cursor() as cur:
+        cur.execute(
+            "SELECT DISTINCT e.dst AS topic, q.id FROM kg_questions q JOIN kg_edges e ON e.src = q.id AND e.type = 'tests' "
+            "JOIN kg_nodes t ON t.id = e.dst "
+            "WHERE q.kind = 'question' AND q.trust = ANY(%s) AND NOT q.needs_figure AND q.format IN ('mcq', 'msq', 'numeric') "
+            "AND q.bank_version = (SELECT max(version) FROM bank_releases) "
+            "AND NOT EXISTS (SELECT 1 FROM p1_retired_questions r WHERE r.question_id = q.id) ORDER BY 1, 2",
+            (sorted(PROOF_TRUST),))
+        rows = cur.fetchall()
+    out: dict[str, list[str]] = {}
+    for r in rows:
+        if (r["topic"], r["id"]) not in have:
+            out.setdefault(r["topic"], []).append(r["id"])
+    return out
+
+
 def bank_items(w) -> list[Item]:
     from prototype.api import kg_read, onboarding
 
     per_topic = onboarding.trusted_items_by_micro(w)
-    qids = sorted({i.question_id for items in per_topic.values() for i in items})
+    extra = _kg_extra({(t, i.question_id) for t, items in per_topic.items() for i in items})
+    qids = sorted({i.question_id for items in per_topic.values() for i in items} | {q for qs in extra.values() for q in qs})
     stems: dict[str, str | None] = {}
     if qids:
         with db.cursor() as cur:
@@ -241,23 +267,27 @@ def bank_items(w) -> list[Item]:
             stems = {r["id"]: r["stem_id"] for r in cur.fetchall()}
     out: list[Item] = []
     mapping: dict[str, str] = {}
-    for topic in sorted(per_topic):
-        items = per_topic[topic]
-        fams = sorted({_family_of(stems, i.question_id) for i in items}, key=_h)
+    # (question id, catalogue item id): a catalogue item for the programme's questions, the bare question id for the rest
+    pairs = {t: [(i.question_id, i.item_id) for i in items] for t, items in per_topic.items()}
+    for t, qs in extra.items():
+        pairs.setdefault(t, []).extend((q, q) for q in qs)
+    for topic in sorted(pairs):
+        items = pairs[topic]
+        fams = sorted({_family_of(stems, qid) for qid, _ in items}, key=_h)
         hold = set(fams[: max(1, len(fams) // HOLDOUT_SHARE)]) if len(fams) >= 3 else set()
-        for i in items:
-            k = kg_read.key_for(i.question_id)
-            if k is None:
+        for qid, item_id in items:
+            k = kg_read.key_for(qid)
+            if k is None or not k[0].gradable:
                 continue
             row = k[1]
             fmt = row.get("format") or "mcq"
             opts = row.get("options") or []
-            fam = _family_of(stems, i.question_id)
-            cid = f"{topic}{SEP}{i.question_id}"
-            mapping[cid] = i.item_id
+            fam = _family_of(stems, qid)
+            cid = f"{topic}{SEP}{qid}"
+            mapping[cid] = item_id
             # the time a student should need: only where the graph has one (from the marks or the format's median), not
             # its placeholder; it turns on the loop's slow and rapid-guess signals for this question
-            res = w.kg.resources.get(i.item_id)
+            res = w.kg.resources.get(item_id)
             expected = res.minutes * 60_000.0 if res and res.time_basis != "default" and res.minutes > 0 else None
             out.append(Item(cid, topic, fam, fmt, len(opts) if fmt in ("mcq", "msq") else None,
                             row.get("difficulty"), "holdout" if fam in hold else "practice", expected))

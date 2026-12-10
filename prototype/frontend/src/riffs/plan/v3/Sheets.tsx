@@ -25,7 +25,7 @@ import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { goPlace } from '@/base/placeNav'
-import { boardPlace } from '@/live/href'
+import { boardLearn, boardPlace } from '@/live/href'
 import {
   BLOCKED, COURSE_ADDED, COURSE_TINT, COURSES, DEEP, ELECTIVES, EXAMS, FACE, GOALS, INTEREST_STEP, NOT_PUBLISHED, PAPERS,
   PROBE, PROOF_WORD, RECORD, REGISTRATION, RULE, SHARED, SKIPS, STALE, STOPS, SWITCH_COST, TERMS, holdsUp, stop,
@@ -121,7 +121,8 @@ function cardFoot(id: string) {
   if (s.headStart) return <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill ghosted" onClick={() => toast('Arrays is back on the trail', { description: 'A 5-minute review, Sunday', action: { label: 'Undo', onAction: () => toast('Arrays is off the trail again') } })}>Put it back on the trail</button>
   if (s.noCheck) return null
   return <>
-    <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill accent" onClick={() => void goPlace(boardPlace(id, 'plan'))}>Practise</button>
+    <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill accent" onClick={() => void goPlace(boardPlace(id, 'plan'))}>Practice</button>
+    <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill ghosted" onClick={() => void goPlace(boardLearn(id, 'plan', s.t))}>Learn on the Board</button>
     {s.state !== 'not_started' && <button type="button" disabled={sampleOnly()} title={sampleOnly() ? SAMPLE_WHY : undefined} className="pill ghosted" onClick={() => toast(`A 3-question check on ${s.t}`, { description: '2 min' })}>Check it · 2 min</button>}
   </>
 }

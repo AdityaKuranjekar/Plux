@@ -22,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CARDS = ROOT / "kg" / "cards.json"
+TOPIC_ART = ROOT / "kg" / "topic_art.json"
 REVIEWED = Path(__file__).resolve().parent / "seed" / "topic_cards.reviewed.json"
 STRONG = 0.25
 MARGIN = 0.05
@@ -137,3 +138,18 @@ def card_for_outside(name: str, skills: list[str], card_outside: dict[str, list[
         if len(best) == 1 or best[0][1] > best[1][1]:
             return best[0][0]
     return _band(name)
+
+
+@lru_cache(maxsize=1)
+def topic_art() -> frozenset[str]:
+    """Topics drawn with a creature of their own though they feed no card (kg/topic_art.json)."""
+    try:
+        return frozenset(json.loads(TOPIC_ART.read_text(encoding="utf-8"))["topics"])
+    except (OSError, ValueError, KeyError):
+        return frozenset()
+
+
+def card_or_art(topic: str, name: str, member: dict[str, set[str]]) -> str | None:
+    """card_for, and only where it finds no card, the topic's own art id (11 Dec, product lead: every card on Today and
+    Plan shows a creature, and no topic that has a card moves to another)."""
+    return card_for(topic, name, member) or (topic if topic in topic_art() else None)

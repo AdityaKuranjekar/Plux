@@ -109,17 +109,17 @@ describe('plan v3 live card trail', () => {
     { topic: 'gibbs', name: 'Gibbs phase rule', state: 'not_started' as const, card: null },
   ]
   const blocks = [{ topic: 'gibbs', minutes: 17 }, { topic: 'mat', topic_name: 'Matrix operations', minutes: 6 }, { topic: 'eig', minutes: 10 }]
-  it('here is /today\'s step (a task card when its topic feeds no card); held cards behind; outside steps woven in by their card', async () => {
+  it('here is /today\'s step (a task card when its topic feeds no card); the best held card behind; outside steps woven in by their card', async () => {
     const { liveCardTrail } = await import('./live')
     const { cards, here } = liveCardTrail(blocks, topics, undefined, { topic: 'gibbs', topic_name: 'Gibbs phase rule', minutes: 17 },
       [{ area: 'Customer interviews', name: 'Running an interview', skill: 'fnd_x' }])
     expect(cards.map((c) => [c.card ?? c.task, c.state])).toEqual([
-      ['q_mental_arithmetic', 'proven'], ['recursion', 'you_said_so'], ['step', 'not_started'], ['customer_interviews', 'not_started'], ['linear_algebra', 'not_started'],
+      ['q_mental_arithmetic', 'proven'], ['step', 'not_started'], ['customer_interviews', 'not_started'], ['linear_algebra', 'not_started'],
     ])
-    expect(here).toBe(2)
-    expect(cards[2]).toMatchObject({ t: 'Gibbs phase rule', minutes: 17 })
-    expect(cards[3]).toMatchObject({ t: 'Customer interviews', topic: 'Running an interview' })
-    expect(cards[1]!.evidence).toBe('You said intermediate')
+    expect(here).toBe(1)
+    expect(cards[1]).toMatchObject({ t: 'Gibbs phase rule', minutes: 17 })
+    expect(cards[2]).toMatchObject({ t: 'Customer interviews', topic: 'Running an interview' })
+    expect(cards[0]!.evidence).toBe('From your diagnostic, 1 Nov 2026')
   })
   it('a carded step is drawn as its skill card, with its checks', async () => {
     const { liveCardTrail } = await import('./live')

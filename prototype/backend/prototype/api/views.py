@@ -214,7 +214,7 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
     return {
         "topic": b["micro"],
         "topic_name": topic_name(b["micro"]),
-        "card_id": card_ids.card_for(b["micro"], topic_name(b["micro"]),
+        "card_id": card_ids.card_or_art(b["micro"], topic_name(b["micro"]),
                                      card_ids.membership(getattr(w, "c2l", {}) or {})),  # kg/cards.json card, for art
         "reason": b["reason"],
         "support": "free" if b["reason"] == "BRIDGE_VERIFY" else "guided",
@@ -477,7 +477,7 @@ def model(w: World, sid: str) -> dict:
             "diagnostic_date": p.diagnostic_as_of.get(t) if prior is not None else None,
             "claim_level": word,  # the profile's word for the claim (beginner, intermediate, advanced), or None
             "diagnostic_pct": pct,
-            "card": card_ids.card_for(t, topic_name(t), member),  # the kg/cards.json card, for its art
+            "card": card_ids.card_or_art(t, topic_name(t), member),  # the kg/cards.json card, for its art
         })
     rows += outside_cards(w, sid, p, now)
     order = {"proven": 0, "practising": 1, "you_said_so": 2, "not_started": 3}

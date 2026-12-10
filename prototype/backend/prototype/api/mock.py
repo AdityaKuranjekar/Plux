@@ -108,6 +108,6 @@ def build(w, sid: str) -> dict:
         f"The mock test unlocks once you've practised {MIN_PRACTISED} of this week's topics ({n} so far)."
         if n < MIN_PRACTISED else
         "You've answered every question we have on the topics you practised, so there's nothing fresh to test yet. "
-        "Practise another topic and the mock opens.")
+        "Practice another topic and the mock opens.")
     return {"minutes": MINUTES, "questions": qs if ready else [], "ready": ready, "practised": n,
             "needs": MIN_PRACTISED, "why": why}

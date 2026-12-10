@@ -46,7 +46,8 @@ import DayList from './List'
 import { Waiting, Week } from './Rows'
 import { KIND, WEEK_CARDS, type Kind, type Scenario } from './data'
 import { byTopic } from './live'
-import { PackLayers, SET, cardOf, topicFamily, type FamilyKey, type SetCard, type TaskKind } from '@/base/cards'
+import { cardById } from '@/base/cards/topicArt'
+import { PackLayers, cardOf, topicFamily, type FamilyKey, type SetCard, type TaskKind } from '@/base/cards'
 import { findSkill, persona } from '@/base/journey'
 import { act, applyLive, cardDone, dayDone, dealt, liveOn, stepNone, stepOf, today } from './state'
 import { loadToday } from './api'
@@ -61,9 +62,9 @@ import { useSnap } from './snap'
 
 /** The wheel's cards, the one at the top first: the step (the warm-up on a comeback), then the deck in its order. */
 /** The skill a card names ("Graphs, for CS 210", "CS 201: Search trees"), as its card in the set, so its creature can show. */
-function skillIn(title: string, topic?: string): SetCard | undefined {
+function skillOf(title: string, topic?: string): SetCard | undefined {
   /* live: the topic's own card from /model, or none. The sample persona's skills never stand in for a real student's. */
-  if (liveOn(today)) { const id = topic ? today.live.cards?.[topic] : undefined; return id ? SET.find((k) => k.id === id) : undefined }
+  if (liveOn(today)) { const id = topic ? today.live.cards?.[topic] : undefined; return cardById(id) }
   const known = topic ? findSkill(topic) : undefined
   if (known) return cardOf(known)
   const t = title.toLowerCase()
@@ -82,6 +83,15 @@ const kindOf = (c: { id: string; kind: Kind; line?: string }): TaskKind => (c.ki
 export function wheelItems(): WheelItem[] {
   const s = today
   const st = stepOf(s)
+  /* every face on the wheel its own creature (product lead, 11 Dec): a card already showing gives way to the topic's own
+     creature, else to its kind's emblem, so two topics of one card never show the same face twice */
+  const used = new Set<string>()
+  const skillIn = (title: string, topic?: string): SetCard | undefined => {
+    const shared = skillOf(title, topic)
+    const pick = [shared, liveOn(today) && topic ? cardById(topic) : undefined].find((c) => c && !used.has(c.id))
+    if (pick) used.add(pick.id)
+    return pick
+  }
   const step: WheelItem = { id: 'step', word: KIND.step.word, title: st.title, kind: 'step', skill: skillIn(st.title, st.topic), family: familyIn(st.title, st.topic), done: s.stepDone || stepNone(s) }
   /* two questions on one topic are one face ("2 questions"): it stands for the picked one, else the next open one, so
      the play order inside stays as dealt */

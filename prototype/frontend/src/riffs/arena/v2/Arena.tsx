@@ -143,7 +143,7 @@ function useHash() {
   const [h, setH] = useState(read)
   useEffect(() => {
     const on = () => setH(read())
-    /* a kept Arena (PlaceKeep) has this effect off while hidden: read the address again when it shows, so Practise on
+    /* a kept Arena (PlaceKeep) has this effect off while hidden: read the address again when it shows, so Practice on
        Today (arena/enter/plan/<topic>) is seen even though its hashchange came while the Arena was away (10 Dec) */
     on()
     addEventListener('hashchange', on)
@@ -152,7 +152,7 @@ function useHash() {
   return h
 }
 
-/** A topic room's opening (Today's Practise, Your topics): made ready like every other room (10 Dec). */
+/** A topic room's opening (Today's Practice, Your topics): made ready like every other room (10 Dec). */
 const TOPIC_STEPS = ['Reading your Today', 'Picking five questions on it', 'Setting out the board'] as const
 /** "force_vectors_moments" → "Force vectors moments": only until the topic's own name has loaded */
 const topicWords = (t: string) => { const w = t.replace(/_/g, ' '); return w.charAt(0).toUpperCase() + w.slice(1) }
@@ -303,7 +303,7 @@ function Home({ goal, onEnter, onStudio, home, focus }: { goal: GoalId; onEnter:
   /* Today's topics, one room each: five questions on that topic only (10 Dec, product lead) */
   const topicRoom = (topic: string, name: string, who = 'From your Today'): Opponent => ({ ...ROOMS.plan!, id: `topic:${topic}`, title: name, who, brief: `Five questions on ${name}, ${who === 'From your Today' ? 'from your Today' : who.replace(/^You picked/, 'you picked')}.` })
   const today = (home.topics ?? []).map((t) => topicRoom(t.topic, t.name))
-  /* Practise on Today or Plan (10 Dec, product lead): the tapped topic leads Up next on its own, picked, in gold */
+  /* Practice on Today or Plan (10 Dec, product lead): the tapped topic leads Up next on its own, picked, in gold */
   const focusRoom = focus ? topicRoom(focus.topic, topicName(home, focus.topic), `You picked this on ${focus.from === 'plan' ? 'Plan' : 'Today'}`) : null
   const topicRooms: Opponent[] = focusRoom ? [focusRoom, ...today.filter((r) => r.id !== focusRoom.id)] : today
   const others = focusRoom ? topicRooms.slice(1) : topicRooms
@@ -458,7 +458,7 @@ export default function Arena() {
   /* the record, read from the server each time the page is the home (and once on a direct link into a room) */
   const [home, setHome] = useState<ApiHome | null>(null)
   const [failed, setFailed] = useState(false)
-  /* arena/enter/plan/<topic> (Today's Practise) is the home with that room's opening playing over it, not a room yet */
+  /* arena/enter/plan/<topic> (Today's Practice) is the home with that room's opening playing over it, not a room yet */
   const room = hash.startsWith('arena/') && !hash.startsWith('arena/enter/')
   const read = () => {
     setFailed(false)
@@ -530,12 +530,12 @@ export default function Arena() {
     const t = STUDIO.find((x) => x.id === id)
     if (route && t) open({ route, title: t.what, icon: t.icon, tint: t.tint, steps: STUDIO_STEPS[id] ?? ['Setting up'] })
   }
-  /** A topic room (Your topics, or Practise on Today or Plan): the plan desk kept to that one topic, opened like any room. */
+  /** A topic room (Your topics, or Practice on Today or Plan): the plan desk kept to that one topic, opened like any room. */
   function enterTopic(topic: string) {
     const name = home ? topicName(home, topic) : topicWords(topic)
     open({ route: `arena/practice/plan/${encodeURIComponent(topic)}`, title: name, icon: ROOMS.plan!.icon, tint: ROOMS.plan!.tint, steps: TOPIC_STEPS })
   }
-  /* Practise on Today or Plan lands on arena/enter/<today|plan>/<topic>: the home shows with that topic alone in Up
+  /* Practice on Today or Plan lands on arena/enter/<today|plan>/<topic>: the home shows with that topic alone in Up
      next, picked and in gold, and the student slides in when ready. Nothing opens by itself (10 Dec, product lead). */
   const [focus, setFocus] = useState<Focus | null>(null)
   /* once a room is entered the tap is spent: back on the home, the usual Up next leads again */

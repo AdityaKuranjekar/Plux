@@ -595,7 +595,7 @@ def handle(w: World, t: Turn) -> dict:
         facts["strongest"], facts["needs_work"] = strong, weak
         tmpl = ("Strongest so far: " + ", ".join(f"`{r['topic']}`" for r in strong) + ". Needs work: "
                 + ", ".join(f"`{r['topic']}`" for r in weak) + ".") if strong else \
-            "I don't have checked evidence on you yet. Answer one block in Practise and I'll tell you."
+            "I don't have checked evidence on you yet. Answer one block in Practice and I'll tell you."
         actions = [{"type": "open", "label": "Open What you know", "target": "you"}]
     elif i == "is_ready":
         r = ctx["readiness"]
@@ -650,7 +650,7 @@ def handle(w: World, t: Turn) -> dict:
             tid = retrieve.find_skill(retrieve.graphs_for(w.profile(t.sid)), query, qv=turn_graph_qv(t, query))
         if tid is None:
             return reply("words", "That's outside what I have on file for your courses, so I won't guess. "
-                         "Ask about a topic in your week, or open Practise for a hint on the question.",
+                         "Ask about a topic in your week, or open Practice for a hint on the question.",
                          intent="outside_kb")
         gs = retrieve.graphs_for(w.profile(t.sid))  # A3: R3 reads, per graph
         ps = retrieval_port.passages(w.profile(t.sid), t.text, 3, prefer=retrieval_port.item_notes(t.item_id),

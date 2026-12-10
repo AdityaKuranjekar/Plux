@@ -4,6 +4,7 @@
  */
 import type { By, Day, ProofState, SessKind, Term, Version } from './data'
 import { SET } from '@/base/cards/set'
+import { cardById } from '@/base/cards/topicArt'
 import type { Detail } from '@/base/cards'
 import { setCards, type RawModelTopic } from '@/riffs/cards/v2/live'
 
@@ -172,7 +173,7 @@ export const evidenceWords = (t: Pick<RawTopic, 'evidence_source' | 'claim_level
   return cap(/^you said$/i.test(e) && t.claim_level ? `${e} ${t.claim_level}` : e)
 }
 const asCard = (t: RawTopic, extra: Partial<LiveCardData> = {}): LiveCardData => ({
-  id: t.card!, card: t.card!, t: SET.find((k) => k.id === t.card)?.name ?? t.name ?? t.topic, topic: t.name ?? t.topic, topicId: t.topic, state: t.state, forGoal: !!t.for_goal,
+  id: t.card!, card: t.card!, t: cardById(t.card)?.name ?? t.name ?? t.topic, topic: t.name ?? t.topic, topicId: t.topic, state: t.state, forGoal: !!t.for_goal,
   evidence: evidenceWords(t),
   checks: t.progress?.checks_needed ? [t.progress.checks ?? 0, t.progress.checks_needed] : undefined, ...extra,
 })
@@ -188,7 +189,7 @@ const setByName = (name?: string) => (name ? SET.find((k) => k.name.toLowerCase(
  * outside steps (their skill card by area: a founder's trail reads as founding work) woven with this week's plan blocks that
  * feed a card. A card is never drawn blank: a topic with no card is a task card with its kind's art, or left off.
  */
-export function liveCardTrail(blocks: RawBlock[] | undefined, topics: RawTopic[] | undefined, days?: RawPlanDays, step?: RawStep, outside?: RawOutside[], max = 6): { cards: LiveCardData[]; here: number } {
+export function liveCardTrail(blocks: RawBlock[] | undefined, topics: RawTopic[] | undefined, days?: RawPlanDays, step?: RawStep, outside?: RawOutside[], max = 8): { cards: LiveCardData[]; here: number } {
   const by = new Map((topics ?? []).map((t) => [t.topic, t]))
   const seen = new Set<string>()
   /* here: the step Tonight shows */
@@ -198,7 +199,7 @@ export function liveCardTrail(blocks: RawBlock[] | undefined, topics: RawTopic[]
     const cid = (blocks ?? []).find((b) => b.topic === step.topic)?.card_id
     const t = m && cid ? { ...m, card: cid } : m
     const name = step.topic_name ?? t?.name ?? step.topic
-    here = t?.card ? asCard(t, { t: SET.find((k) => k.id === t.card)?.name ?? name, topic: name, minutes: step.minutes, when: dayOf(days, step.topic) })
+    here = t?.card ? asCard(t, { t: cardById(t.card)?.name ?? name, topic: name, minutes: step.minutes, when: dayOf(days, step.topic) })
       : { id: `step-${step.topic}`, t: name, topicId: step.topic, state: t?.state ?? 'not_started', task: 'step', minutes: step.minutes, checks: t?.progress?.checks_needed ? [t.progress.checks ?? 0, t.progress.checks_needed] : undefined, evidence: t ? evidenceWords(t) : undefined }
     if (here.card) seen.add(here.card)
   }
@@ -215,7 +216,8 @@ export function liveCardTrail(blocks: RawBlock[] | undefined, topics: RawTopic[]
   for (const b of blocks ?? []) {
     const m = b.topic ? by.get(b.topic) : undefined
     const t = m && b.card_id ? { ...m, card: b.card_id } : m
-    if (!t?.card || seen.has(t.card) || b.topic === step?.topic) continue
+    /* a block already done this week leaves the trail: the trail is for what's still ahead (product lead, 11 Dec) */
+    if (!t?.card || seen.has(t.card) || b.topic === step?.topic || b.done) continue
     seen.add(t.card)
     week.push(asCard(t, { minutes: b.minutes, done: !!b.done, topic: b.topic_name ?? t.name ?? t.topic, when: dayOf(days, t.topic) }))
   }
@@ -229,7 +231,8 @@ export function liveCardTrail(blocks: RawBlock[] | undefined, topics: RawTopic[]
     const cur = held.get(t.card)
     if (!cur || RANK[t.state] > RANK[cur.state]) held.set(t.card, t)
   }
-  const behind = [...held.values()].sort((a, b) => RANK[b.state] - RANK[a.state]).slice(0, 2).map((t) => asCard(t, { done: true }))
+  /* one held card behind you, so the trail shows where you stand without filling up with what's done (11 Dec) */
+  const behind = [...held.values()].sort((a, b) => RANK[b.state] - RANK[a.state]).slice(0, 1).map((t) => asCard(t, { done: true }))
   const shown = new Set(behind.map((c) => c.card))
   const front = here ? [here, ...ahead.filter((c) => !c.card || !shown.has(c.card))] : ahead.filter((c) => !c.card || !shown.has(c.card))
   const cards = [...behind, ...front].slice(0, max)

@@ -377,8 +377,16 @@ def open_pack(sid: str, tier: str) -> dict:
 @router.get("/deck")
 def get_deck(sid: str) -> dict:
     """The Daily Deck is `challenges.daily` (same flag, same draw), with each card's topic named for the screen."""
+    from prototype.api import card_ids
+    from prototype.api.engine import world
+
     deck = challenges.daily(sid)
-    return {**deck, "cards": [{**c, "topic_name": topic_name(c["topic"])} for c in deck["cards"]]}
+    # each card's skill card (or the topic's own creature), for its face on Today's wheel: a goal topic the student's
+    # model doesn't list would otherwise draw only its kind's emblem (11 Dec)
+    member = card_ids.membership(getattr(world(), "c2l", {}) or {})
+    return {**deck, "cards": [{**c, "topic_name": topic_name(c["topic"]),
+                               "card": card_ids.card_or_art(c["topic"], topic_name(c["topic"]), member)}
+                              for c in deck["cards"]]}
 
 
 @router.post("/deck/answer")

@@ -30,7 +30,7 @@ DAYS = 14
 EVENING = 5.0 / 24
 SKIPPED = 2  # evenings missed in the two weeks
 PER_DAY = 1  # topics answered on a studied evening
-MAX_ANSWERS = 8  # answers in the two weeks (each one re-plans, as the route does), on evenings spread over both weeks
+MAX_ANSWERS = 5  # answers in the two weeks, each re-planning as the route does, on evenings spread over both weeks (8 until 11 Dec: fewer solved before the demo; the history test needs 5)
 PER_TOPIC = 2  # answers per topic in the two weeks: below what proves a topic
 
 # One line each student typed in their Notebook about the topic they are working on.

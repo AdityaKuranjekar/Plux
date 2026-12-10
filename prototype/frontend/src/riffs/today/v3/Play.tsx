@@ -13,6 +13,7 @@ import { CONTINUITY, GOT_IN_WAY, KIND, NEXT_GAP, SLIPS, TIMES, WEEK, WHY_EFFECT,
 import { act, altsOf, boardHref, dayDone, dealt, left, liveOn, onBoard, proofDays, stepNone, stepOf, today } from './state'
 import { isStored, isUnsent, notebook } from '@/mvp/notebook'
 import { goPlace } from '@/base/placeNav'
+import { arenaPractice, boardLearn } from '@/live/href'
 import MathText from '@/base/MathText'
 import { liveLine, noStepWords } from './live'
 import { reloadStep } from './api'
@@ -107,19 +108,24 @@ function useStepView(why: boolean, setWhy: (b: boolean) => void, alts: boolean, 
     const n = left(s)
     return { title: st.title, subKey: 'done', sub: <><b>Done.</b> {n} {n === 1 ? 'card' : 'cards'} left in today’s deck.</>, lead, meta, primary: { label: 'Next card', onClick: () => act.next() } }
   }
+  /* the other place for this topic, beside the main button (11 Dec, product lead): Learn on the Board when the main
+     button practises in the Arena, Practice in the Arena when it opens a drawn Board lesson */
+  const other = st.topic ? (onBoard(st.topic)
+    ? <button className="td-link" onClick={() => void goPlace(arenaPractice(st.topic!, 'today'))}>Practice in the Arena</button>
+    : <button className="td-link" onClick={() => void goPlace(boardLearn(st.topic!, 'today', st.title))}>Learn on the Board</button>) : null
   if (s.started) {
     const done = () => { act.finish(); if (!liveOn(s)) toast('+1 proof-day', { description: `${proofDays(today)} of ${WEEK.target} this week.` }) }
     /* an Arena step (no drawn lesson): coming back, the button opens the Arena again; I'm done is the quiet link (10 Dec) */
     if (st.topic && !onBoard(st.topic)) {
       return { title: st.title, subKey: 'run-arena', sub: `In the Arena, ${st.min} min. Come back when it’s done.`, lead, meta,
-        primary: { label: `Practise · ${st.min} min`, onClick: () => void goPlace(boardHref(st.topic)) },
-        secondary: <><button className="td-link" onClick={done}>I’m done</button><button className="td-link" onClick={() => (today.started = false)}>Stop</button></> }
+        primary: { label: `Practice · ${st.min} min`, onClick: () => void goPlace(boardHref(st.topic)) },
+        secondary: <>{other}<button className="td-link" onClick={done}>I’m done</button><button className="td-link" onClick={() => (today.started = false)}>Stop</button></> }
     }
     return { title: st.title, subKey: 'run', sub: `On the Board, ${st.min} min. Come back when it’s done.`, lead, meta,
       primary: { label: 'I’m done', onClick: done },
       secondary: <button className="td-link" onClick={() => (today.started = false)}>Stop</button> }
   }
-  return { title: st.title, subKey: `idle-${s.scenario}`, sub: liveOn(s) ? st.line || liveLine(s.live.today) : CONTINUITY[s.scenario], lead, meta, primary: { label: `${st.topic && !onBoard(st.topic) ? 'Practise' : 'Start'} · ${st.min} min`, onClick: () => { act.start(); if (liveOn(s) || st.topic) void goPlace(boardHref(st.topic)) } } }
+  return { title: st.title, subKey: `idle-${s.scenario}`, sub: liveOn(s) ? st.line || liveLine(s.live.today) : CONTINUITY[s.scenario], lead, meta, primary: { label: `${st.topic && !onBoard(st.topic) ? 'Practice' : 'Start'} · ${st.min} min`, onClick: () => { act.start(); if (liveOn(s) || st.topic) void goPlace(boardHref(st.topic)) } }, secondary: other }
 }
 
 /* ── a card ── */

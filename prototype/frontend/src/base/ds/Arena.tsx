@@ -350,7 +350,7 @@ export function RubricReport({ title, criteria, onPractise }: { title: string; c
       <footer className="an-report-foot">
         <span className="an-meta">Counts as practice, capped, never proof alone</span>
         <button type="button" className="pill small accent" disabled={pending > 0} onClick={onPractise}>
-          {weakest ? `Practise ${weakest.name.toLowerCase()}` : 'Practise again'}
+          {weakest ? `Practice ${weakest.name.toLowerCase()}` : 'Practice again'}
         </button>
       </footer>
     </section>

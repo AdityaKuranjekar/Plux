@@ -4,6 +4,8 @@
  * Paper stock, never the skill card's dark stock, and never foil. Each kind has its own frame (a ticket for a check-in, an envelope
  * for an insider card, the Board's slate for teach-back, a ruled page for a recap) and its own clay emblem, which lifts off the card
  * as it tilts. The skill it serves shows only as that skill's coin in the corner, so a task never borrows a skill's art.
+ * One exception (product lead, 11 Dec): Today's wheel passes `art`, the topic's creature, so the loop shows the week's topics,
+ * each on its kind's field, instead of the same few emblems.
  */
 import type { CSSProperties, ReactNode } from 'react'
 import FoilCard from './FoilCard'
@@ -49,14 +51,14 @@ function Over({ t, size }: { t: Task; size: TaskSize }) {
  * field in its kind's colour with light rays from the middle, its clay emblem big and lifting off as the card tilts, the kind on a
  * band across the top and the title big at the bottom. The skill it serves is its creature, small, under the title. No foil, ever.
  */
-export function TaskCard({ t, size = 'full', w, onOpen, still, children }: { t: Task; size?: TaskSize; w: number; onOpen?: () => void; still?: boolean; children?: ReactNode }) {
+export function TaskCard({ t, size = 'full', w, onOpen, still, art, children }: { t: Task; size?: TaskSize; w: number; onOpen?: () => void; still?: boolean; art?: string; children?: ReactNode }) {
   const full = size === 'full'
   const right = t.note ?? (t.mins ? `${t.mins} min` : '')
   return (
     <div className={`kt-hold k-${t.kind} s-${size}${t.family ? ` f-${t.family} has-fam` : ''}`} style={{ '--w': `${w}px`, ...(t.family ? { '--fam': `url(${familyArt(t.family)})` } : {}) } as CSSProperties}>
       <FoilCard
         foil={false}
-        pop={kindArt(t.kind)}
+        pop={art ?? kindArt(t.kind)}
         width={w}
         radius={Math.max(9, Math.round(w * 0.12))}
         tiltMax={still ? 0 : full ? 14 : 10}

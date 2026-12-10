@@ -11,7 +11,7 @@ import Icon from '@/base/Icon'
 import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { goPlace } from '@/base/placeNav'
-import { boardPlace } from '@/live/href'
+import { boardCard, boardLearn, boardPlace } from '@/live/href'
 import { cx } from '@/base/cx'
 import SaveToNotebook from '@/base/SaveToNotebook'
 import { NOW, PROOF_WORD, SHARED, SKIPS, STEP, stop, TIMES } from './data'
@@ -21,6 +21,9 @@ import { reloadStep } from './api'
 /** The Board, on a card's lesson (#board/<card>), as Today's Start opens it. */
 /* only a topic the Board draws a lesson for opens the Board; any other practises in the Arena (live/href boardPlace) */
 const board = (card?: string) => void goPlace(boardPlace(card, 'plan'))
+/* Learn on the Board beside every Practice (11 Dec, product lead): the Board's start screen with this topic in gold */
+const learn = (t: string, name?: string) => void goPlace(boardLearn(t, 'plan', name))
+const startWord = (t?: string | null) => (t && !boardCard(t) ? 'Practice' : 'Start')
 import { curveV, faceH, Head, LiveCard, TrailCard, useWidth, type Pt } from './parts'
 import { liveCardTrail, type LiveCardData, type RawOutside, type RawTopic } from './live'
 import PlanList from './List'
@@ -225,7 +228,7 @@ export function LiveTrail() {
               style={p.x > w / 2 ? { right: w - (p.x - cw / 2 - (isHere ? 28 : 20)), top: p.y } : { left: p.x + cw / 2 + (isHere ? 28 : 20), top: p.y }}>
               <span className="pl-tnote-name" data-tip={c.evidence}><b>{c.t}</b><span className={cx('pl-proof', c.state)}>{liveWord(c)}</span></span>
               {liveLine(c, isHere)}
-              {isHere && c.topicId && <div className="pl-tnote-acts"><button type="button" className="pill small" onClick={() => board(c.topicId)}>{c.state === 'proven' ? 'Keep it fresh' : 'Check it'}{c.minutes ? ` · ${c.minutes} min` : ''}</button></div>}
+              {isHere && c.topicId && <div className="pl-tnote-acts"><button type="button" className="pill small" onClick={() => board(c.topicId)}>{c.state === 'proven' ? 'Keep it fresh' : 'Check it'}{c.minutes ? ` · ${c.minutes} min` : ''}</button><button type="button" className="pill small ghosted" onClick={() => learn(c.topicId!, c.t)}>Learn on the Board</button></div>}
             </div>
           </div>
         )
@@ -292,8 +295,9 @@ function Tonight() {
           <SegmentedControlIndicator className="ui-seg-ind" />
           {TIMES.map((m) => <SegmentedControlItem key={m} value={String(m)} className="ui-seg-item">{m} min</SegmentedControlItem>)}
         </SegmentedControl>
-        <button type="button" className="pill matte accent pl-start" onClick={() => board(st.card)}>Start · {plan.mins} min</button>
+        <button type="button" className="pill matte accent pl-start" onClick={() => board(st.card)}>{startWord(st.card)} · {plan.mins} min</button>
       </div>
+      {st.card && <div className="pl-step-acts"><button type="button" className="pill ghosted pl-start" onClick={() => learn(st.card!, st.t)}>Learn on the Board</button></div>}
     </aside>
   )
 }
@@ -375,8 +379,9 @@ function LiveTonight({ step }: { step: { topic?: string; topic_name?: string; re
           <SegmentedControlIndicator className="ui-seg-ind" />
           {TIMES.map((m) => <SegmentedControlItem key={m} value={String(m)} className="ui-seg-item">{m} min</SegmentedControlItem>)}
         </SegmentedControl>
-        {step && <button type="button" className="pill matte accent pl-start" onClick={() => board(step.topic)}>Start · {step.minutes} min</button>}
+        {step && <button type="button" className="pill matte accent pl-start" onClick={() => board(step.topic)}>{startWord(step.topic)} · {step.minutes} min</button>}
       </div>
+      {step?.topic && <div className="pl-step-acts"><button type="button" className="pill ghosted pl-start" onClick={() => learn(step.topic!, step.topic_name ?? undefined)}>Learn on the Board</button></div>}
       {step?.topic_name && (step.why || step.reason_words) && <div className="pl-step-acts"><SaveToNotebook item={{ source: `plan-step-${step.topic_name}`, skill: step.topic_name, kind: 'text', author: 'verbatim', text: `${step.topic_name}: ${step.why || step.reason_words}`, from: `Plan · why ${step.topic_name} is next` }} /></div>}
     </aside>
   )

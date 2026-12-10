@@ -170,7 +170,7 @@ export default function JourneyTree() {
               </small>
             </div>
             <a href={boardHref(sel.id)} className="pill small dark">
-              {sel.proof === 'fading' ? 'Review' : sel.proof === 'new' ? 'Start' : 'Practise'}
+              {sel.proof === 'fading' ? 'Review' : sel.proof === 'new' ? 'Start' : 'Practice'}
             </a>
           </aside>
         ) : short ? (

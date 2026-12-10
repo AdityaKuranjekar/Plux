@@ -303,7 +303,7 @@ export default function MapScreen() {
                       </small>
                     </div>
                     <a href={boardHref(sel.id)} className="pill small paper">
-                      {sel.state === 'new' ? 'Start' : 'Practise'}
+                      {sel.state === 'new' ? 'Start' : 'Practice'}
                     </a>
                   </aside>
                 ) : (

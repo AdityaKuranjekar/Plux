@@ -45,7 +45,7 @@ describe('v2 Arena routes', () => {
     expect(await screen.findByText('Your record didn’t load.')).toBeTruthy()
   })
 
-  it('Practise on Plan lands on the home: the topic alone in Up next, picked and gold, and no room opens by itself', async () => {
+  it('Practice on Plan lands on the home: the topic alone in Up next, picked and gold, and no room opens by itself', async () => {
     const urls: string[] = []
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input)

@@ -9,7 +9,7 @@ import type { Card, Kind, Pack, Step, Tier, Todo, WeekCard, WeekDay } from './da
 export type RawBlock = { topic?: string; topic_name?: string; reason?: string; reason_words?: string; why?: string; minutes?: number; assessed?: number; checks_left?: number | null }
 export type RawChange = { version: number; initial?: boolean; trigger_words?: string; inserted?: string[] }
 export type RawToday = { step?: RawBlock | null; alternatives?: RawBlock[]; holiday_off?: boolean; exam_week?: boolean; calendar_reminders?: { kind?: string; message?: string }[]; week_minutes?: number; blocks_open?: number; blocks_total?: number; status?: string; changes?: RawChange[] }
-export type RawDeckCard = { question_id: string; topic: string; topic_name?: string; kind: 'recall' | 'chocolate' | 'practice'; format?: string; text?: string; stem?: string | null; options?: string[] | null }
+export type RawDeckCard = { question_id: string; topic: string; topic_name?: string; card?: string | null; kind: 'recall' | 'chocolate' | 'practice'; format?: string; text?: string; stem?: string | null; options?: string[] | null }
 export type RawDeck = { day?: number; status?: string; cards?: RawDeckCard[]; results?: { question_id: string; correct: boolean }[] }
 export type RawTodoCard = { id: number; kind?: string; status?: string; title?: string; action?: string; minutes?: number; by?: string; why?: { goal?: string; card?: string }; source?: { label?: string; citation?: string }; check?: string }
 export type RawTodos = { status?: string; coming_up?: RawTodoCard[] }
@@ -122,7 +122,7 @@ export const todoTitle = (action: string) => action.replace(/[,;(\s–—-]*\b(?
 export function adaptTodos(raw: RawTodos | undefined): Todo[] {
   if (raw?.status !== 'ready') return []
   return (raw.coming_up ?? []).map((c) => ({
-    id: `td-${c.id}`, liveId: c.id, liveStatus: c.status, type: TODO_TYPE[c.kind ?? ''] ?? 'plux', kind: cap(c.kind ?? 'To do'), t: todoTitle(c.action ?? c.title ?? 'A step outside'),
+    id: `td-${c.id}`, liveId: c.id, liveStatus: c.status, type: TODO_TYPE[c.kind ?? ''] ?? 'plux', kind: c.kind === 'practise' ? 'Practice' : cap(c.kind ?? 'To do'), t: todoTitle(c.action ?? c.title ?? 'A step outside'),
     path: [c.why?.goal, c.why?.card].filter((x): x is string => !!x), source: c.source?.citation ?? c.source?.label ?? 'Your plan',
     where: `Anywhere, ${c.minutes ?? 20} min`, when: c.by ? `By ${dayWords(c.by)}` : 'This week', check: `A 2-minute check on ${c.why?.card ?? 'it'}`,
   }))

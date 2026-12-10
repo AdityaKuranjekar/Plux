@@ -100,7 +100,7 @@ export default function SkillCard({ skill, big, proof, note, style }: { skill: S
             </span>
           )}
           <a href={boardHref(skill.id)} className="pill small dark sc-go">
-            {shown === 'fading' ? 'Review' : shown === 'new' ? 'Start' : 'Practise'}
+            {shown === 'fading' ? 'Review' : shown === 'new' ? 'Start' : 'Practice'}
           </a>
         </span>
       )}

@@ -390,10 +390,15 @@ def _plan_skills(sid: str, limit: int = 12) -> list[str]:
 
     w = world()
     out: list[str] = []
+    outside: list[str] = []
     try:
-        step = (views.today(w, sid, 30) or {}).get("step") or {}
+        today = views.today(w, sid, 30) or {}
+        step = today.get("step") or {}
         if step.get("topic"):
             out.append(step["topic"])
+        # the goal's outside steps: their return check (OUT-04) is asked here, from the knowledge graph's own questions
+        # (core_loop_runtime._kg_extra); the loop skips one with no questions (11 Dec, product lead)
+        outside = [o["skill"] for o in today.get("outside") or [] if o.get("skill")]
     except Exception:  # noqa: BLE001 - no step is a normal state (a holiday, everything done)
         log.debug("arena plan desk: no step for %s", sid, exc_info=True)
     try:
@@ -402,7 +407,7 @@ def _plan_skills(sid: str, limit: int = 12) -> list[str]:
                 out.append(b["topic"])
     except Exception:  # noqa: BLE001 - a student with no plan yet gets no plan desk, never a 500
         log.warning("arena plan desk: no week for %s", sid, exc_info=True)
-    return out[:limit]
+    return out[:limit] + [s for s in outside if s not in out]
 
 
 def _practice(room: str, sid: str | None = None) -> dict:

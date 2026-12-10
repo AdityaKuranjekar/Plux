@@ -85,7 +85,8 @@ export async function loadToday(minutes = 30, sample: { step: Step; cards: Card[
     calendar: { exams: liveExams(calendar.data), reminders: calendar.data.reminders ?? [], days: calendar.data.days ?? [], on: calendar.live },
     log: planLog.data.entries ?? [],
     /** topic id → the skill card it feeds (/model `card`), so a live card shows its own skill, never the sample persona's */
-    cards: Object.fromEntries((model.data.topics ?? []).filter((t) => t.card).map((t) => [t.topic, t.card as string])) as Record<string, string>,
+    /* a deck card's own card first (a goal topic the model doesn't list), the model's where it has one */
+    cards: Object.fromEntries([...(deck.data.cards ?? []).filter((c) => c.card).map((c) => [c.topic, c.card as string]), ...(model.data.topics ?? []).filter((t) => t.card).map((t) => [t.topic, t.card as string])]) as Record<string, string>,
     /** this term's courses and the topics they feed, for a card-less topic's subject (base/cards/family.ts) */
     courses: [...sessionCourses(days.data), ...(term?.semesters?.[0]?.courses ?? [])],
     live: today.live || nudges.live || proposals.live || options.live || deck.live || todos.live || packs.live || days.live,

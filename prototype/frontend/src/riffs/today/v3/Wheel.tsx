@@ -12,7 +12,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
-import { TaskCard, type FamilyKey, type SetCard, type TaskKind } from '@/base/cards'
+import { TaskCard, skillArt, type FamilyKey, type SetCard, type TaskKind } from '@/base/cards'
 import { AGENT_AT, BURST, FAN_AT, drive, MARK_N, T, T_GO_SETTLE, T_HIT, T_LAND, easeInOut, easeOut, spinEase, spring, stage, stageNow } from './stage'
 
 /** `when` marks this week's other days: past ones are done (or missed), coming ones are ahead. Only today's are picked. */
@@ -53,7 +53,7 @@ export function caption(it: WheelItem) {
 function Face({ it }: { it: WheelItem; still?: boolean }) {
   return (
     <span className="td-face">
-      <TaskCard t={{ kind: it.kind, title: it.title, skill: it.skill, optional: it.optional, family: it.family }} size="mini" w={CARD_W} still />
+      <TaskCard t={{ kind: it.kind, title: it.title, skill: it.skill, optional: it.optional, family: it.family }} size="mini" w={CARD_W} still art={it.skill?.art ? skillArt(it.skill) : undefined} />
     </span>
   )
 }

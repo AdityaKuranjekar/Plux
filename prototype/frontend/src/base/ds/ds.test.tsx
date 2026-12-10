@@ -41,7 +41,7 @@ describe('every part renders every state', () => {
   it('report: split gradings say they do not count; the action waits for grading', () => {
     const c = (grades: (number | null)[]) => ({ name: 'x', grades, quote: 'q', why: 'w' })
     expect(html(<RubricReport title="t" criteria={[c([1, 3, 4])]} />)).toContain('No score')
-    expect(html(<RubricReport title="t" criteria={[c([3, null, null])]} />)).toMatch(/disabled=""[^>]*>Practise/)
+    expect(html(<RubricReport title="t" criteria={[c([3, null, null])]} />)).toMatch(/disabled=""[^>]*>Practice/)
     expect(html(<RubricReport title="t" criteria={[c([3, 3, 3])]} />)).toContain('never proof alone')
   })
   it('character, results, notebook, diff, states', () => {

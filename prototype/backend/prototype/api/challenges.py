@@ -78,6 +78,8 @@ def _new_cards(w, sid, day, goal_id, unavailable):
     def rank(qid):
         return sha256(f"{sid}:{day}:{qid}".encode()).digest()
 
+    fmt = {}
+
     def graded(topic_list):
         found = {}
         for topic in topic_list:
@@ -88,17 +90,23 @@ def _new_cards(w, sid, day, goal_id, unavailable):
                 key = None if qid in unavailable else kg_read.key_for(qid)
                 if key and key[0].gradable:
                     found.setdefault(qid, {})[topic] = key[1]["difficulty"] or 0
+                    fmt[qid] = key[0].format
         return found
 
+    def order(qids):
+        # multiple choice first: Today's deck draws only those (today/v3 adaptDeck), so a typed answer would leave a
+        # gap in tonight's five (11 Dec); the hash keeps the order stable within each kind
+        return sorted(qids, key=lambda q: (fmt.get(q) != "mcq", rank(q)))
+
     candidates = graded(sorted(topics))
-    ordered = sorted(candidates, key=rank)
+    ordered = order(candidates)
     if len(candidates) < MIN_CARDS:
         # the goal's own topics can't fill a deck (an outside-study goal): deal from the graded topics in this
         # week's plan, today's first, after any goal cards
         week = [t for t in plan_topics(w, sid) if t not in topics]
         extra = {qid: by for qid, by in graded(week).items() if qid not in candidates}
         candidates.update(extra)
-        ordered += sorted(extra, key=rank)
+        ordered += order(extra)
     first_topic = {qid: next(iter(candidates[qid])) for qid in ordered}
     picks = {}
     for topic in due:

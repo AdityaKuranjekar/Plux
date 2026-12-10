@@ -112,7 +112,7 @@ function cardFoot(id: string) {
   if (s.headStart) return <button type="button" className="pill ghosted" onClick={() => toast('Arrays is back on the trail', { description: 'A 5-minute review, Sunday', action: { label: 'Undo', onAction: () => toast('Arrays is off the trail again') } })}>Put it back on the trail</button>
   if (s.noCheck) return null
   return <>
-    <button type="button" className="pill accent" onClick={() => toast(`Opens the Board: ${s.t}`, { description: '10 min' })}>Practise</button>
+    <button type="button" className="pill accent" onClick={() => toast(`Opens the Board: ${s.t}`, { description: '10 min' })}>Practice</button>
     {s.state !== 'not_started' && <button type="button" className="pill ghosted" onClick={() => toast(`A 3-question check on ${s.t}`, { description: '2 min' })}>Check it · 2 min</button>}
   </>
 }

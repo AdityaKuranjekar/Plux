@@ -153,7 +153,7 @@ export function ExamPaper() {
     <div className={cx('p-exam', `v-${variant.toLowerCase()}`)} data-req="EXM-03 R-199">
       <GlassTabs className="p-exam-pick" aria-label="Which paper" size="sm" options={PAPERS.map((x) => ({ value: x.id, label: `${x.short} ${x.kind}` }))} value={id} onValueChange={setId} />
       {asks.gated ? (
-        <EmptyState scene="results" title="Not enough papers yet" action={<a className="pill small" href="#arena">Practise in the Arena</a>}>
+        <EmptyState scene="results" title="Not enough papers yet" action={<a className="pill small" href="#arena">Practice in the Arena</a>}>
           We have too few dated {p.short} papers to count topics yet. Counts show from three.
         </EmptyState>
       ) : (
