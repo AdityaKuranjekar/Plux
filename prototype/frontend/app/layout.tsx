@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import PlaceNav from './PlaceNav'
+import Presenter from '@/demo/Presenter'
 import PlacePeek from '@/base/peek/PlacePeek'
 import PlaceKeep from './PlaceKeep'
 import FallbackBadge from '@/api/FallbackBadge'
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </div>
         <StudentGate />
         <PlaceNav />
+        <Presenter />
         <PlacePeek />
         <FallbackBadge />
       </body>

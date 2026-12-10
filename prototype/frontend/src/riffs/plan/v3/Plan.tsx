@@ -165,7 +165,7 @@ function Rail({ go }: { go: (to: Dist) => void }) {
       <ul className="lu-rail pl-dists" style={{ '--at': i, '--n': dists().length, '--rail-row': `${ROW}px` } as CSSProperties} data-dir={dir}>
         {dists().map((d, k) => (
           <li key={d.id}>
-            <button type="button" className={cx('pl-dist', k === i && 'on', k < i && 'past')} aria-current={k === i ? 'page' : undefined} onClick={() => go(d.id)}>
+            <button type="button" data-demo={`plan-dist-${d.id}`} className={cx('pl-dist', k === i && 'on', k < i && 'past')} aria-current={k === i ? 'page' : undefined} onClick={() => go(d.id)}>
               <b>{d.word}</b><span>{whenOf(d)}</span>
             </button>
           </li>
@@ -173,7 +173,7 @@ function Rail({ go }: { go: (to: Dist) => void }) {
       </ul>
       <div className="pl-off" aria-label="Off the trail">
         {OFF.filter((o) => !(hideUnbuilt && o.k === 'cards' && !plan.live?.model.live)).map((o) => (
-          <button key={o.k} type="button" className={cx('pl-offb', plan.sheet?.k === o.k && 'on')} onClick={() => act.open({ k: o.k })}>
+          <button key={o.k} type="button" data-demo={`plan-off-${o.k}`} className={cx('pl-offb', plan.sheet?.k === o.k && 'on')} onClick={() => act.open({ k: o.k })}>
             <Icon name={o.icon} size={17} />{o.word}{offFact(o.k)}
           </button>
         ))}

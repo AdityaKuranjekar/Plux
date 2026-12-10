@@ -11,6 +11,7 @@ import Sky from '@/base/Sky'
 import { Pack, PackLayers, PROOFS, PROOF_WORD, SkillCard, TaskCard, skill, topicFamily, type Course, type Proof, type Task, type Tier } from '@/base/cards'
 import { get, liveOr, sid, strictLive } from '@/api/client'
 import LoadError from '@/api/LoadError'
+import { JUST_PROVEN_KEY, JUST_PROVEN_MS } from '@/mvp/ProvenReveal'
 import { GROUP_WORD, leadCard, setCards, stateWord, type OwnCard, type RawModelTopic, type RawPack, type SetGroup } from './live'
 import '@/base/base.css'
 import '@/base/ui.css'
@@ -58,7 +59,14 @@ function LiveCards() {
       .then((wk) => setCourses((wk?.days ?? []).flatMap((d) => (d.sessions ?? []).filter((x) => x.course || x.course_code).map((x) => ({ code: x.course_code, name: x.course, feeds: [x.t, ...(x.card ? [x.card] : [])] })))))
   }, [])
   const cards = data?.cards ?? []
-  const hero = cards.find((c) => c.id === pick) ?? (leadCard(cards) as SetGroup | undefined)
+  /* a topic proven on an answer screen in the last half hour (ProvenNow stamps it): its card leads the page */
+  const fresh = (() => {
+    try {
+      const j = JSON.parse(sessionStorage.getItem(JUST_PROVEN_KEY) ?? 'null') as { topic?: string; at?: number } | null
+      return j?.topic && Date.now() - (j.at ?? 0) < JUST_PROVEN_MS ? cards.find((c) => c.topics.some((t) => t.id === j.topic) && (c.proof === 'proven' || c.proof === 'advanced')) : undefined
+    } catch { return undefined }
+  })()
+  const hero = cards.find((c) => c.id === pick) ?? fresh ?? (leadCard(cards) as SetGroup | undefined)
   const loose = data?.loose ?? []
   const row = cards.filter((c) => c.group !== 'other').slice(0, 7)
   const proven = cards.filter((c) => c.proof === 'proven' || c.proof === 'advanced').length
@@ -70,10 +78,10 @@ function LiveCards() {
       {!data && <p className="c2-cap" role="status">Loading your cards</p>}
       {data && <>
         <section className="c2-top">
-          <div className="c2-hero">
+          <div className="c2-hero" data-demo="card-hero" data-card={hero?.id} data-proof={hero?.proof}>
             {hero ? <>
               <SkillCard key={hero.id} c={hero.card} proof={hero.proof} w={320} detail={hero.detail} />
-              <p className="c2-cap">{hero.group === 'outside' ? 'Outside your courses. ' : ''}Click the card to turn it over</p>
+              <p className="c2-cap">{hero === fresh ? 'Proven just now. ' : ''}{hero.group === 'outside' ? 'Outside your courses. ' : ''}Click the card to turn it over</p>
             </> : <p className="c2-cap">No cards yet. They come with your first plan.</p>}
           </div>
           <div>
@@ -95,7 +103,7 @@ function LiveCards() {
             <h2>{GROUP_WORD[g]} <span>{list.length} {list.length === 1 ? 'card' : 'cards'}</span></h2>
             <div className="c2-deck">
               {list.map((c, i) => (
-                <div key={`${c.id}-${i}`} className="c2-own">
+                <div key={`${c.id}-${i}`} className="c2-own" data-card={c.id} data-proof={c.proof}>
                   <SkillCard c={c.card} proof={c.proof} size="deck" w={200} still detail={c.detail} />
                   <span><b>{c.topics.length === 1 && c.topics[0]!.t !== c.t ? c.topics[0]!.t : c.t}</b>{stateWord(c, PROOF_WORD[c.proof])}{c.topics.length > 1 ? ` · ${c.topics.length} topics` : ''}{g === 'outside' ? ' · outside your courses' : ''}</span>
                 </div>

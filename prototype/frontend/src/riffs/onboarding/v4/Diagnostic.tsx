@@ -109,6 +109,8 @@ export default function Diagnostic({ view, onAnswer, onContinue }: { view: DiagV
               ref={i === 0 ? first : undefined}
               type="button"
               className="v2-tile"
+              data-demo="diag-opt"
+              data-opt={o}
               aria-pressed={format === 'msq' ? multi.includes(o) : undefined}
               data-picked={(format === 'msq' ? multi.includes(o) : picked === o) || undefined}
               data-dim={(format !== 'msq' && picked && picked !== o) || undefined}

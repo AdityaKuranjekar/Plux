@@ -160,7 +160,7 @@ function Live({ goal, levels, room, minutes, first, onLeave }: { o: Opponent; go
         </div>
       </header>
 
-      <section className="ar1-q" key={q.id} aria-labelledby="ar1-qtext">
+      <section className="ar1-q" key={q.id} data-demo="mock-q" data-at={at} aria-labelledby="ar1-qtext">
         <p className="ar1-q-meta">Question {at + 1} of {qs.length} · {q.skill}</p>
         <h2 id="ar1-qtext" style={{ whiteSpace: 'pre-line' }}><MathText text={q.q} /></h2>
         {q.format === 'numeric' ? (
@@ -195,8 +195,8 @@ function Live({ goal, levels, room, minutes, first, onLeave }: { o: Opponent; go
           <span className="ar1-grow" />
           {at > 0 && <button type="button" className="pill small ghosted" onClick={() => setAt(at - 1)}>Back</button>}
           {last
-            ? <button ref={submitKey} type="button" className="pill matte accent" disabled={sending} onClick={submit}>{sending ? 'Marking…' : failed ? 'Try again' : `Submit ${qs.filter((x) => given(answers[x.id])).length} of ${qs.length}`}</button>
-            : <button type="button" className="pill matte" onClick={() => setAt(at + 1)}>Next <kbd className="ui-kbd">↵</kbd></button>}
+            ? <button ref={submitKey} type="button" data-demo="mock-submit" className="pill matte accent" disabled={sending} onClick={submit}>{sending ? 'Marking…' : failed ? 'Try again' : `Submit ${qs.filter((x) => given(answers[x.id])).length} of ${qs.length}`}</button>
+            : <button type="button" data-demo="mock-next" className="pill matte" onClick={() => setAt(at + 1)}>Next <kbd className="ui-kbd">↵</kbd></button>}
         </footer>
       </section>
     </main>
@@ -214,7 +214,7 @@ function Result({ qs, grades, isPaper, goal, levels, answers, flags, onLeave }: 
   useTrack(notebook)
   const unsave = (id: string) => { void unkeep(id) }
   return (
-    <main className="ar1-room is-end">
+    <main className="ar1-room is-end" data-demo="mock-result">
       <section className="ar1-end">
         <h1>{head}</h1>
         <Verdict marks={qs.map((q) => !m.wrong.includes(q.id))} labels={qs.map((q) => q.skill)} />

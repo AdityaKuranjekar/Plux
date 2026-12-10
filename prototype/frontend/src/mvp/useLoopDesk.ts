@@ -53,6 +53,8 @@ export function useLoopDesk(room: string, desk: LoopDesk) {
   const [attempts, setAttempts] = useState<string[]>([])
   const [solo, setSolo] = useState<{ alone: number; tried: number } | null>(null)
   const [phase, setPhase] = useState<LoopPhase>('asking')
+  /** Topics this desk has just proven (the answer's `proven_now`): the screen plays the card reveal for the first. */
+  const [proven, setProven] = useState<{ id: string; name: string }[]>([])
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   const seconds = useActiveSeconds(q?.attempt_id)
@@ -148,6 +150,7 @@ export function useLoopDesk(room: string, desk: LoopDesk) {
         if (typeof given === 'number') setTried((t) => [...t, given])
       } else {
         setRes(r)
+        if (r.proven_now?.length) setProven((p) => [...p, ...r.proven_now!.filter((t) => !p.some((x) => x.id === t.id))])
         setLog((l) => [...l, { ok: r.correct === true && !retried, hints: rung, shown: false, topic: r.topic, mode: r.mode, question: q?.question?.text, answer: said(r) }])
         setAttempts((a) => [...a, attempt])
       }
@@ -217,5 +220,6 @@ export function useLoopDesk(room: string, desk: LoopDesk) {
     phase, q, qu, fmt, options, given, canCheck, choose, type, tried, retried, retrying, res, shown, ok, right, answerText, verdict,
     rung, texts, confirmish, busy, err, log, solo, last, position: Math.min(desk.n, log.length + (res ? 0 : 1)), total: desk.n,
     check, reveal, openRung, next, retry,
+    proven, clearProven: () => setProven([]),
   }
 }

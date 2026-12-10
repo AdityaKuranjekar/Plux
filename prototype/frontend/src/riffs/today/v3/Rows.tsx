@@ -108,7 +108,7 @@ function TodoRow({ t }: { t: Todo }) {
   return (
     <Row id={t.id} icon={t.type === 'campus' ? 'megaphone' : t.kind === 'Read' || t.kind === 'Learn' ? 'book' : 'code'} tint={t.type === 'campus' ? 'var(--c-pis)' : 'var(--c-lav)'}
       title={t.t} meta={<>{t.kind} · {t.when}{minutes ? ` · ${minutes}` : ''}</>} status={status} dim={st === 'skipped'}
-      quick={st === 'open' && <button className="td-t-add" aria-label={`Add ${t.t} to your plan`} onClick={add}><Icon name="plus" size={16} /></button>}
+      quick={st === 'open' && <button className="td-t-add" data-demo="todo-add" aria-label={`Add ${t.t} to your plan`} onClick={add}><Icon name="plus" size={16} /></button>}
       kicker={TYPE_WORD[t.type]} heading={`${t.kind}: ${t.t}`} foot={foot}>
       <ol className="td-crumbs" aria-label="Where it sits in your goal">{t.path.map((p) => <li key={p}>{p}</li>)}</ol>
       <dl className="td-facts">

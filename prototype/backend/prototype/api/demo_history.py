@@ -8,6 +8,8 @@ routes call do the work:
   * checks: CoreLoop's practice routes (core_loop_runtime.next_question / answer) on that day's placed sessions,
     a few evenings skipped. No topic gets more than two answers, so nothing is newly proven, and topics the onboarding
     diagnostic or a claim already speaks for are left alone (their /model states stay as seeded);
+  * one topic (NEAR_PROOF) is practised on its Arena desk until the loop's next question is the certifying check,
+    which is left open: that student is one right answer from proving it (the only topic the history brings that close);
   * Arena: rounds on the student's own track through arena's routes (graded by code, no model).
 The Notebook and Arena rows those routes write carry the database's time; each is then dated the replayed evening it
 belongs to (20:10 India time), so nothing kept or played is dated after the student's today.
@@ -237,6 +239,49 @@ def checks(w, sid: str) -> dict:
     return out
 
 
+# ---------------------------------------------------------------------------------------------- one answer from proof
+
+# The topic a walk-through student is one right answer from proving, and the Arena desk that asks on it. The loop's own
+# routes carry the questions (practice, then one certifying check on a question the student has not seen), so the
+# history answers on the desk until the loop says the certifying check is next, and stops there: the check stays open,
+# and the desk shows it. Proof is then one right answer away, the way the engine itself counts it.
+NEAR_PROOF = {"N01": ("trees_properties", "trees")}
+NEAR_PROOF_MAX = 6  # a safety cap: practice answers before the loop asks to certify (two, when the history is as measured)
+NEAR_PROOF_DAYS = (10, 12)  # the evenings it is practised on (spread, the last two before the demo date)
+
+
+def near_proof(w, sid: str) -> dict:
+    """Right answers on the student's near-proof topic until the loop's next question is the certifying check, which
+    is left open. No model calls. Returns the topic, the answers given and the open question (None if not reached)."""
+    from fastapi import HTTPException
+
+    from prototype.api import core_loop_runtime as cl
+
+    topic, room = NEAR_PROOF[sid]
+    out = {"topic": topic, "answers": 0, "open_question": None, "open_mode": None}
+    for k in range(NEAR_PROOF_MAX):
+        day = NEAR_PROOF_DAYS[min(k, len(NEAR_PROOF_DAYS) - 1)]
+        w.set_clock(sid, day + EVENING)
+        try:
+            q = cl.next_question(sid, topic, room)
+        except HTTPException:
+            break
+        if not q.get("attempt_id") or not q.get("question"):
+            break
+        if q.get("mode") != cl.clcore.PRACTICE:  # the certifying check: leave it open for the screen
+            out["open_question"], out["open_mode"] = q["question"]["question_id"], q["mode"]
+            break
+        pair = _responses(q["question"]["question_id"])
+        if pair is None:
+            break
+        res = cl.answer(sid, q["attempt_id"], cl.AttemptAnswer(response=pair[0], seconds=50 + _h(sid, topic, k) % 40,
+                                                               session=f"evening-{sid}-{day}"))
+        if not res.get("recorded"):
+            break
+        out["answers"] += 1
+    return out
+
+
 # ---------------------------------------------------------------------------------------------- Arena
 
 def arena_rounds(w, sid: str) -> list[dict]:
@@ -322,6 +367,13 @@ def replay(sid: str) -> dict:
     kept = notebook_items(w, sid)
     t1 = time.monotonic()
     did = checks(w, sid)
+    near: dict = {}
+    if sid in NEAR_PROOF:
+        try:
+            near = near_proof(w, sid)
+            log.info("demo history: %s near proof %s", sid, near)
+        except Exception:  # noqa: BLE001  (the rest of the history stands without it)
+            log.warning("demo history: near-proof practice for %s failed", sid, exc_info=True)
     t2 = time.monotonic()
     w.set_clock(sid, DAYS - 1 + EVENING)
     try:
@@ -333,7 +385,7 @@ def replay(sid: str) -> dict:
     w.set_clock(sid, float(DAYS))
     t3 = time.monotonic()
     return {"notebook": kept, "answers": did["answers"], "right": did["right"], "days": did["days"],
-            "arena": len(rounds), "seconds": {"notebook": round(t1 - t0, 1), "checks": round(t2 - t1, 1),
+            "arena": len(rounds), "near_proof": near, "seconds": {"notebook": round(t1 - t0, 1), "checks": round(t2 - t1, 1),
                                               "arena": round(t3 - t2, 1)}}
 
 

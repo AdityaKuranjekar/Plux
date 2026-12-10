@@ -74,7 +74,7 @@ function Person({ c, on, onPick }: { c: DemoCard; on: boolean; onPick: (id: stri
   const { programme, goal } = labelParts(c.label)
   return (
     <li className={cx('adm-person', on && 'on')}>
-      <button type="button" className="adm-person-pick" aria-pressed={on} onClick={() => onPick(c.id)}>
+      <button type="button" data-demo={`person-${c.id}`} className="adm-person-pick" aria-pressed={on} onClick={() => onPick(c.id)}>
         <b>{c.id}</b>
         <span>{c.label ? <>{goal ?? '—'}<small>{programme}</small></> : 'Loading…'}</span>
       </button>

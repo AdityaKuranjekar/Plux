@@ -138,7 +138,7 @@ def questions_for(graph: str, skill: str, difficulty: tuple[int, int] = (0, 10),
                  AND (NOT %s OR (
                    q.format IN ('mcq', 'msq', 'numeric')
                    AND q.trust IN ('machine-checked', 'person-checked', 'calibrated')
-                   AND q.bank_version = (SELECT max(version) FROM bank_releases)
+                   AND q.bank_version IS NOT DISTINCT FROM (SELECT max(version) FROM bank_releases)
                    AND EXISTS (SELECT 1 FROM kg_edges e WHERE e.src = q.id AND e.type = 'tests' AND e.dst = m.skill)
                    AND NOT EXISTS (SELECT 1 FROM p1_retired_questions retired WHERE retired.question_id = q.id)
                  ))

@@ -22,6 +22,7 @@ import { checkAnswer, finishDesk, hintText, loadDesk, type ApiCheck, type ApiQue
 import { ApiError } from '@/api/client'
 import { LOOP_MODE_LINE, fetchLoopDesk, type LoopDesk } from '@/mvp/arenaApi'
 import { useLoopDesk } from '@/mvp/useLoopDesk'
+import { ProvenNow } from '@/mvp/ProvenReveal'
 import { Loading, Notice } from './Wait'
 
 type Try = { pick: number | null; rung: number; shown: boolean; ok: boolean }
@@ -119,6 +120,7 @@ function LoopPractice({ room, desk, onLeave }: { o: Opponent; room: string; desk
   const lead = d.verdict
   return (
     <main className="ar1-room">
+      {d.proven[0] && <ProvenNow key={d.proven[0].id} topic={d.proven[0]} onClose={d.clearProven} />}
       <header className="ar1-bar">
         <button type="button" className="pill small ghosted" onClick={() => { onLeave(); toast('Left the desk. A desk is saved when you finish it.') }}>
           <Icon name="arrow" size={14} style={{ rotate: '180deg' }} /> Leave
@@ -161,7 +163,7 @@ function LoopPractice({ room, desk, onLeave }: { o: Opponent; room: string; desk
               {lead && <p role="status"><b>{lead}</b></p>}
               <div className="ar1-end-acts">
                 {d.confirmish && <button type="button" className="pill matte" disabled={d.busy} onClick={() => void d.reveal()}>Show me</button>}
-                <button type="button" className="pill matte accent" disabled={!d.canCheck || d.busy} onClick={() => void d.check()}>{d.retrying ? 'Check again' : 'Check'}</button>
+                <button type="button" className="pill matte accent" data-demo="desk-check" disabled={!d.canCheck || d.busy} onClick={() => void d.check()}>{d.retrying ? 'Check again' : 'Check'}</button>
               </div>
             </div>
           )}
@@ -173,7 +175,7 @@ function LoopPractice({ room, desk, onLeave }: { o: Opponent; room: string; desk
           {d.res && (
             <div className="ar1-said" role="status">
               <p><b>{lead}</b> <MathText text={d.res.solution} /></p>
-              <button type="button" className={d.last ? 'pill matte accent' : 'pill matte'} onClick={d.next}>
+              <button type="button" className={d.last ? 'pill matte accent' : 'pill matte'} data-demo="desk-next" onClick={d.next}>
                 {d.last ? 'Finish' : 'Next question'} <kbd className="ui-kbd">↵</kbd>
               </button>
             </div>

@@ -83,7 +83,7 @@ export function Cases({ sid, before, onSaved }: { sid: string; before: Snapshot;
       <div className="adm-cases-body">
         <nav className="adm-case-list" aria-label="Adobe’s eight cases">
           {CASES.map((c) => (
-            <button key={c.id} type="button" className={cx('adm-case-item', open === c.id && 'on')} aria-pressed={open === c.id} onClick={() => pick(c.id)}>
+            <button key={c.id} type="button" data-demo={`case-${c.id}`} className={cx('adm-case-item', open === c.id && 'on')} aria-pressed={open === c.id} onClick={() => pick(c.id)}>
               <span className="adm-case-n"><span className="tw:sr-only">Case </span>{c.n}</span>
               <span className="adm-case-t">{c.title}</span>
               <span className="adm-case-now">{now[c.id]}</span>
@@ -129,9 +129,9 @@ function NumCase({ label, hint, unit, min, max, step, init, busy, onSave }: { la
       <form className="adm-stage-row" onSubmit={(e) => { e.preventDefault(); if (!bad && !busy) onSave(num) }}>
         <label className="ui-field adm-num">
           <span className="ui-label">New value{unit ? ` (${unit})` : ''}</span>
-          <input className="ui-input" type="number" min={min} max={max} step={step} value={v} aria-label={label} aria-invalid={v !== '' && bad} onChange={(e) => setV(e.target.value)} />
+          <input className="ui-input" data-demo="case-input" type="number" min={min} max={max} step={step} value={v} aria-label={label} aria-invalid={v !== '' && bad} onChange={(e) => setV(e.target.value)} />
         </label>
-        <button type="submit" className="pill small accent" disabled={busy || bad}>{busy ? 'Saving…' : 'Save'}</button>
+        <button type="submit" data-demo="case-go" className="pill small accent" disabled={busy || bad}>{busy ? 'Saving…' : 'Save'}</button>
       </form>
       {v !== '' && bad && <p className="ui-error">Use a number from {min} to {max}.</p>}
     </Stage>
@@ -229,9 +229,9 @@ function BlockedCase({ busy, onTry }: { busy: boolean; onTry: (v: number) => voi
       <form className="adm-stage-row" onSubmit={(e) => { e.preventDefault(); if (v !== '' && !busy) onTry(Number(v)) }}>
         <label className="ui-field adm-num">
           <span className="ui-label">Remaining credits</span>
-          <input className="ui-input" type="number" min={0} max={200} value={v} aria-label="Remaining credits" onChange={(e) => setV(e.target.value)} />
+          <input className="ui-input" data-demo="case-input" type="number" min={0} max={200} value={v} aria-label="Remaining credits" onChange={(e) => setV(e.target.value)} />
         </label>
-        <button type="submit" className="pill small accent" disabled={busy || v === ''}>{busy ? 'Trying…' : 'Try it'}</button>
+        <button type="submit" data-demo="case-go" className="pill small accent" disabled={busy || v === ''}>{busy ? 'Trying…' : 'Try it'}</button>
       </form>
     </Stage>
   )
