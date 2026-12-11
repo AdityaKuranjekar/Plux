@@ -72,8 +72,8 @@ import CanvasRoom from './studio/Canvas'
 import PadRoom from './studio/Pad'
 import PitchRoom from './studio/Pitch'
 import { GOALS, OFFERS, ROOMS, STUDIO, type GoalId } from './data'
-import { studentToday } from '@/api/student-clock'
-import { axesLive, loadCards, loadHome, loadSemester, playedOf, roomSkills, roomWhy, type ApiHome, type CardEv } from './api'
+import { axesLive, playedOf, roomSkills, roomWhy, type ApiHome, type CardEv } from './api'
+import { cachedRecord, readRecord } from './record'
 import { Loading, Notice, fresh } from './Wait'
 
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
@@ -434,15 +434,16 @@ export default function Arena() {
   const hash = useHash()
   /* NB-06: the notebook is closed during rapid fire and the GATE and Quant checks */
   useEffect(() => { const r = hash === 'arena/rapid' ? 'rapid-fire' : /^arena\/(gate|quant)/.test(hash) ? 'check' : null; if (r) { lockNotebook(r); return unlockNotebook } }, [hash])
-  /* the record, read from the server each time the page is the home (and once on a direct link into a room) */
-  const [home, setHome] = useState<ApiHome | null>(null)
+  /* the record, read from the server each time the page is the home (and once on a direct link into a room). The last
+     one read shows at once and the fresh one replaces it (record.ts), so the page doesn't sit on "Reading your record". */
+  const [home, setHome] = useState<ApiHome | null>(() => cachedRecord())
   const [failed, setFailed] = useState(false)
   const [pickedGoal, setPickedGoal] = useState<GoalId | null>(null)
   const room = hash.startsWith('arena/')
   const read = () => {
     setFailed(false)
-    Promise.all([loadHome(), loadCards().catch(() => ({})), loadSemester().catch(() => ({ goalName: null, courses: [] })), studentToday().catch(() => undefined)])
-      .then(([h, cards, sem, today]) => { noteHit('arena record'); fresh.levels = null; setHome({ ...h, cards, ...sem, today }) }).catch(() => { noteMiss('arena record'); setFailed(true) })
+    readRecord()
+      .then((h) => { noteHit('arena record'); fresh.levels = null; setHome(h) }).catch(() => { noteMiss('arena record'); if (!cachedRecord()) setFailed(true) })
   }
   useEffect(read, [room])
   const goal: GoalId = pickedGoal ?? home?.goal ?? 'backend'

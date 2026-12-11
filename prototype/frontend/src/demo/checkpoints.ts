@@ -1,9 +1,12 @@
 /**
- * The checkpoints of the 5-minute demo, for student N01 (demo-script.md). Next runs one checkpoint's steps and stops;
- * the presenter says the `say` line. Selectors are the data-demo hooks on the real buttons where there is one.
+ * The checkpoints of the 5-minute demo, for student N01 (inter-iit/demo-script-v3.md, Vinay's walkthrough of 11 Dec).
+ * Enter runs one checkpoint's steps and stops; the presenter says the `say` line. Each title carries its target time.
+ * Order: onboarding, Today, Plan, Arena practice, mastery, Studio, Notebook, You, close.
+ * Selectors are the data-demo hooks where there is one. Steps marked `optional` are skipped, not stalled on, when
+ * the thing isn't on screen (a pack not ready yet, a sheet hidden in the demo build).
  */
 import type { Checkpoint, Step } from './types'
-import { mastery } from './checkpoints/mastery'
+import { mastery, tearTurnKeep } from './checkpoints/mastery'
 
 const SID = 'N01'
 
@@ -15,108 +18,262 @@ const opt = (v: string) => ({ click: `[data-demo="diag-opt"][data-opt="${v}"]` }
 // the replay plays every onboarding step first, so the first question can take over a minute to come up
 const prove = (v: string, timeout = 30000): Step[] => [{ wait: `[data-demo="diag-opt"][data-opt="${v}"]`, timeout }, { pause: 900 }, opt(v)]
 
-const admin = `/mvp?sid=${SID}#admin`
+const admin = '/mvp#admin'
+const arena = '/arena'
+/** A Studio or Arena room: the Arena reads its room from a hash change, so land on the Arena first, then open it. */
+const room = (hash: string, sel: string, stay = 3500): Step[] => [{ go: `${arena}#${hash}` }, { wait: sel, timeout: 20000 }, { pause: stay }]
+const openAdmin: Step[] = [
+  { go: admin, reload: true },
+  { wait: `[data-demo="person-${SID}"]`, timeout: 20000 },
+  { click: `[data-demo="person-${SID}"]` },
+]
+/** One of Plan's four zoom levels. */
+const dist = (d: 'today' | 'week' | 'semester' | 'degree', stay: number): Step[] => [{ click: `[data-demo="plan-dist-${d}"]` }, { pause: stay }]
+/** One of Plan's side sheets: open it, let it be read, close it. */
+const sheet = (sel: string, stay: number, text?: string): Step[] => [{ click: sel, text, optional: true }, { pause: stay }, { key: 'Escape' }, { pause: 500 }]
 
 export const checkpoints: Checkpoint[] = [
   {
     id: 'onboarding',
-    title: 'Onboarding: prove it',
-    say: 'This is N01. Mechanical engineering, third semester, and they want to be a software engineer. Plux doesn’t hand them a form. It reads their record, then asks them to prove one thing: programming. Three questions, three right. That’s now on their record, and the plan has already moved.',
-    point: ['The chat filling itself in from N01\'s record', 'The pass card on the right: Mechanical, sem 3, software engineer', 'The three C questions, each answered right', '“Proven” and “That’s on your record now”'],
+    title: 'Onboarding · 0:00 to 1:15',
+    say: 'Okay, so let’s go through the onboarding. This is N01, mechanical, third semester, and wants to be a software engineer. They’re confident in programming, so they prove it. Three questions, three right, and Plux records it. Then the goal, the branch, the courses they’ve done, and the CGPA. They pick the warm voice. (let it play) And now Plux builds the plan.',
+    point: ['Prove it: 3 of 3', 'Goal, branch, courses, CGPA', 'Warm voice (let it play)', 'Build the plan: the steps tick off'],
     steps: [
-      { go: `/onboarding?sid=${SID}&autopilot=${SID}` },
-      ...prove(PROVE_PICKS[0]!, 120000),
+      // /demo opens here, on the name box; the run types N01 as the name and sends it, which starts N01's replay
+      { go: '/onboarding' },
+      { wait: 'form.v2-composer:not([data-off]) #v2-say', timeout: 30000 },
+      { pause: 500 },
+      { type: '#v2-say', text: SID },
+      { pause: 600 },
+      { click: '.v4-hero-key' },
+      ...prove(PROVE_PICKS[0]!, 150000),
       ...prove(PROVE_PICKS[1]!),
       ...prove(PROVE_PICKS[2]!),
-      // the results show, then the flow sweeps into Today by itself
+      // the results show, then the plan is built and the flow sweeps into Today by itself
       { wait: '.td-page', timeout: 90000 },
     ],
   },
   {
     id: 'today',
-    title: 'Today: a to-do',
-    say: 'This is their evening. One next step, picked for their goal. Things outside study show up here too, like this reading. Add it, and it’s on the plan.',
-    point: ['Tonight\'s one step (the big title)', '“Waiting on you”: the reading to-do', 'Add to plan, then “On plan”'],
+    title: 'Today · 1:15 to 1:35',
+    say: 'So this is Today. Tonight’s step comes in two sizes, 5 minutes or 30, whatever time they have. Scroll down. Waiting on you: one tap and it’s on the plan. And This week shows how far they’ve got.',
+    point: ['5 min / 30 min', 'Waiting on you: + Add to plan', 'This week'],
     steps: [
-      { go: `/today?sid=${SID}` },
-      { wait: '.td-t' },
+      { go: '/today' },
+      { wait: '.td-t', timeout: 15000 },
+      { pause: 600 },
+      { hover: '.td-time .ui-seg-item', text: '5 min', optional: true },
       { pause: 800 },
-      { click: '[data-demo="todo-add"]' },
-      { pause: 1200 },
-    ],
-  },
-  {
-    id: 'plan-week',
-    title: 'Plan: this week, History',
-    say: 'The week is about eight hours, because that’s what they gave us. And here’s History. Every change says why it happened, including the proof they just gave.',
-    point: ['The week\'s hours (about 8 h)', 'The day columns', 'History: “From your answers”'],
-    steps: [
-      { go: `/plan?sid=${SID}&d=week` },
-      { click: '[data-demo="plan-dist-week"]' }, // Plan keeps the last view, so pick This week
-      { wait: '[data-demo="plan-off-history"]', timeout: 15000 },
-      { pause: 2500 },
-      { click: '[data-demo="plan-off-history"]' },
+      { hover: '.td-time .ui-seg-item', text: '30 min', optional: true },
+      { pause: 1000 },
+      { hover: '#td-wait' }, // scrolls down to Waiting on you
+      { pause: 700 },
+      { click: '[data-demo="todo-add"]', optional: true },
+      { pause: 1000 },
+      { hover: '#td-week' },
       { pause: 1500 },
     ],
   },
   {
-    id: 'plan-degree',
-    title: 'Plan: semester, degree',
-    say: 'Zoom out. Every semester to graduation, built toward software engineering. The degree view knows their CGPA, and what they need each semester to get there.',
-    point: ['Semester view: courses by semester', 'Degree view: CGPA per semester, the cup at the end', '“0% ready, 1 of 307 topics proven”'],
+    id: 'plan',
+    title: 'Plan · 1:35 to 2:00',
+    say: 'Now the plan page. The plan for today. Zoom out to the week, what to do each day. Out again to the semester, and the whole degree, with the goal. And History: how the plan started, and how it changed with what they did.',
+    point: ['Today', 'Week', 'Semester', 'Degree: the goal', 'History'],
     steps: [
-      { go: `/plan?sid=${SID}&d=semester` },
-      { click: '[data-demo="plan-dist-semester"]' },
-      { pause: 2500 },
-      { click: '[data-demo="plan-dist-degree"]' },
-      { pause: 1500 },
+      { go: '/plan' },
+      { wait: '[data-demo="plan-dist-today"]', timeout: 15000 },
+      ...dist('today', 1800),
+      ...dist('week', 2500),
+      ...dist('semester', 1800),
+      ...dist('degree', 1800),
+      ...sheet('[data-demo="plan-off-history"]', 3000),
     ],
   },
   {
     id: 'arena',
-    title: 'Arena',
-    say: 'The Arena is practice under pressure. Mock tests, interviews, desks. It remembers how they did. Last week’s OS paper went badly, so it’s back on the list.',
-    point: ['“Who do you want to face?” and the list on the left', 'Played 2, the history ticker', 'The ring with Problem solving, Speed and the rest'],
-    steps: [{ go: `/arena?sid=${SID}` }, { pause: 2500 }],
+    title: 'Arena, Practice: your plan · 2:00 to 2:30',
+    say: 'So this is the Arena, where they practise for the role itself. Practice: your plan, questions picked from what they still need. Say they’re stuck: there’s a hint, another hint, and then the answer, with the working, and the right option marked. And they’re back in the Arena.',
+    point: ['The roles and Up next', 'Practice: your plan', 'Hint, hint', 'The answer: working, right option marked', 'Back to the Arena'],
+    steps: [
+      { go: arena },
+      { pause: 2200 },
+      { go: `${arena}#arena/practice/plan` },
+      { wait: '.ar1-opts [data-row]', timeout: 30000 },
+      { pause: 1500 },
+      // stuck on it: a hint, another hint (both free, nothing counted yet)
+      { click: '.ak-deck', optional: true },
+      { pause: 1800 },
+      { click: '.ak-deck', optional: true },
+      { pause: 1800 },
+      // then the answer: the last slip (or "Show me", on a question with no slips) gives the answer with the working and
+      // marks the right option. Anchored on the app's own mark, so nothing depends on which question came up.
+      { click: '.ak-deck, .ar1-said button.pill.matte:not([data-demo])', optional: true },
+      { wait: '.ar1-opts [data-mark="right"]', timeout: 15000, optional: true },
+      { pause: 1000 },
+      { hover: '.ar1-opts [data-mark="right"]', optional: true },
+      { pause: 2200 },
+      // wrap up and back to the Arena
+      { click: 'button.pill.small.ghosted', text: 'Leave', optional: true },
+      { pause: 600 },
+      { go: arena },
+      { pause: 1500 },
+    ],
   },
   mastery,
   {
-    id: 'notebook',
-    title: 'Notebook',
-    say: 'Everything they learn lands in their own notebook, grouped by when.',
-    point: ['The notes grouped “Last week” / “Before that”'],
-    steps: [{ go: `/notebook?sid=${SID}` }, { wait: '.mv-topnav a.on', timeout: 15000 }],
+    id: 'studio',
+    title: 'Studio: mental maths, the canvas · 3:00 to 3:25',
+    say: 'And the Arena studio. A mental maths sprint, for speed on the basics. And the design canvas, where they fix a real screen. The body text is too faint to read, so they pick a darker grey, and code measures it: that one passes. The other fixes aren’t done yet, so they keep fixing.',
+    point: ['Mental maths sprint', 'Canvas: body text too faint, pick the darker grey', 'Hand it in: one passes, Keep fixing'],
+    steps: [
+      { go: arena },
+      { pause: 800 },
+      ...room('arena/studio/game', '.gm1-room', 3000),
+      { go: arena },
+      { pause: 600 },
+      // the canvas opens on the body text, too faint to read: pick the darker grey (7 : 1), then hand it in
+      ...room('arena/studio/canvas', '.ar1-room button.pill', 1000),
+      { click: 'button', text: '#595959', optional: true },
+      { pause: 900 },
+      { click: '.ar1-room button.pill', text: 'Hand it in' },
+      { wait: 'button', text: 'Keep fixing', timeout: 20000 },
+      { pause: 2500 },
+    ],
   },
   {
-    id: 'admin-cgpa',
-    title: 'Admin: CGPA crosses the line',
-    say: 'Now the admin side. This is how we tested Adobe’s eight cases. Their CGPA goes from 7.4 to 7.6. They cross the 7.5 line, and a minor course joins the plan.',
-    point: ['The three demo students on the left', 'Case 3: CGPA 7.4 → 7.6', 'Then Plan: the semester that gains a minor course'],
+    id: 'notebook',
+    title: 'Notebook · 3:25 to 3:40',
+    say: 'Now the Notebook. It keeps every mistake: the question, what they said last time, the right answer, and the worked solution. And a one-page note for the exam, ready to download.',
+    point: ['A mistake: last answer, right answer', 'Worked solution', 'One-page note'],
     steps: [
-      { go: admin },
-      { wait: `[data-demo="person-${SID}"]`, timeout: 20000 },
-      { click: `[data-demo="person-${SID}"]` },
-      { click: '[data-demo="case-cgpa"]' },
-      { pause: 800 },
-      { type: '[data-demo="case-input"]', text: '7.6' },
+      { go: '/notebook' },
+      { wait: '.mv-topnav a.on', timeout: 15000 },
+      { pause: 1200 },
+      { hover: '[aria-label="This notebook"]', optional: true },
+      { pause: 2500 },
+    ],
+  },
+  {
+    id: 'board',
+    title: 'Board · 3:40 to 4:05',
+    say: 'And this is the Board, where Plux teaches out loud. Say they pick Data structures, and search trees. Plux draws it as it explains, and they can stop it and ask anytime.',
+    point: ['Data structures', 'Search trees', 'The drawing, the voice'],
+    steps: [
+      { go: '/mvp#board', reload: true }, // a full load: /mvp reads its screen from the hash on arrival
+      { wait: 'button', text: 'Skip', timeout: 15000, optional: true },
       { pause: 600 },
+      { click: 'button', text: 'Skip', optional: true },
+      { wait: '.mv-cat-g', text: 'Data structures', timeout: 15000 },
+      { pause: 700 },
+      { click: '.mv-cat-g', text: 'Data structures' },
+      { pause: 900 },
+      { click: '.mv-cat-list a', text: 'Search trees' }, // opens #board/bst
+      // the diagram draws and Plux talks it through; leave once this step's voice is done (or after about 18 s)
+      { wait: '.spl[data-playing="true"]', timeout: 20000, optional: true },
+      { pause: 8000 },
+      { wait: '.spl[data-playing="false"]', timeout: 10000, optional: true },
+      { pause: 600 },
+    ],
+  },
+  {
+    id: 'admin',
+    title: 'Admin: three students, then the reset · 4:05 to 4:45',
+    say: 'So this is the admin side, where we tested Adobe’s cases on the three students. For N01, the CGPA goes from 7.4 to 7.6, and the plan changes with it. For C011, we cut the hours they can give each week. And for S037, we ask for something impossible, so Plux says no, names the rule, and shows the nearest plan that works. And here’s the reset, which puts everyone back.',
+    point: ['N01: CGPA 7.4 → 7.6', 'C011: hours a week cut', 'S037: an impossible limit, the refusal', 'Reset'],
+    steps: [
+      ...openAdmin,
+      { pause: 1200 },
+      // N01: CGPA
+      { click: '[data-demo="case-cgpa"]' },
+      { pause: 600 },
+      { type: '[data-demo="case-input"]', text: '7.6' },
+      { pause: 400 },
       { click: '[data-demo="case-go"]' },
       { wait: '.adm-out', timeout: 20000 },
       { pause: 2500 },
-      { go: `/plan?sid=${SID}&d=semester` },
-      { click: '[data-demo="plan-dist-semester"]' },
+      // C011: hours
+      { click: '[data-demo="person-C011"]' },
+      { pause: 1200 },
+      { click: '[data-demo="case-hours"]' },
+      { pause: 600 },
+      { type: '[data-demo="case-input"]', text: '4' },
+      { pause: 400 },
+      { click: '[data-demo="case-go"]' },
+      { wait: '.adm-out', timeout: 20000 },
+      { pause: 2500 },
+      // S037: a limit no plan can meet
+      { click: '[data-demo="person-S037"]' },
+      { pause: 1200 },
+      { click: '[data-demo="case-blocked"]' },
+      { pause: 600 },
+      { type: '[data-demo="case-input"]', text: '0' },
+      { pause: 400 },
+      { click: '[data-demo="case-go"]' },
+      { wait: '.adm-blocked', timeout: 20000, optional: true },
+      { pause: 2500 },
+      // the reset: shown, not pressed
+      { hover: '.adm-reset button', optional: true },
       { pause: 1500 },
     ],
   },
   {
-    id: 'admin-blocked',
-    title: 'Admin: an impossible edit',
-    say: 'And if someone asks for something impossible, Plux refuses, names the rule, and shows the closest plan that works.',
-    point: ['Case 8: “A limit the plan can’t meet”', 'The refusal: the rule it names', '“Nearest that works”'],
+    id: 'close',
+    title: 'Close · 4:45 to 5:00',
+    say: 'So that’s Plux. It starts from the student, makes them prove it, and keeps the plan honest. Ask us to show you anything.',
+    point: ['Your closing line, no clicking'],
+    steps: [{ pause: 200 }],
+  },
+]
+
+/** Ready but not in the run: cut to fit 5 minutes, for a judge who asks. */
+export const spare: Checkpoint[] = [
+  {
+    id: 'you',
+    title: 'You',
+    say: 'And this is the You page, their ID card on Plux: progress, a heat map, every proof with its date, and what they can teach but haven’t proven yet.',
+    point: ['ID card', 'Heat map, proofs', 'Can teach, not proven'],
+    steps: [{ go: '/you' }, { wait: '.mv-topnav a.on', timeout: 15000 }, { pause: 2500 }],
+  },
+  {
+    id: 'today-pack',
+    title: 'Today: open a pack',
+    say: 'And here’s a pack. Open it, tear it off, turn it over, and keep it.',
+    point: ['Open, tear, turn, keep'],
+    steps: [{ go: '/today' }, { wait: '.td-t', timeout: 15000 }, { click: '.td-sock-btn' }, ...tearTurnKeep()],
+  },
+  {
+    id: 'studio-more',
+    title: 'Studio: sprint and sheet',
+    say: 'A mental maths sprint, and a sheet: is this customer worth it?',
+    point: ['Sprint', 'Sheet'],
+    steps: [{ go: arena }, { pause: 800 }, ...room('arena/studio/game', '.gm1-room', 3000), ...room('arena/studio/sheet', '.sh1-room', 3000)],
+  },
+  {
+    id: 'goal-switch',
+    title: 'Goal switch, by the agent',
+    say: 'Now let’s say N01 changes their mind and wants to build a startup. They just tell Plux. Plux suggests the switch, and nothing changes until they approve.',
+    point: ['The message going in', 'The “Switch your goal” card', 'Approve'],
     steps: [
-      { go: admin },
-      { wait: `[data-demo="person-${SID}"]`, timeout: 20000 },
-      { click: `[data-demo="person-${SID}"]` },
+      { go: '/plan' },
+      { click: '[data-demo="plan-dist-semester"]' },
+      { pause: 800 },
+      { ask: 'I have decided I want to build my own startup instead of becoming a software engineer. Can you switch my goal to founder?' },
+      { wait: '.cht-proposal[aria-label="Switch your goal"]', timeout: 40000 },
+      { pause: 1500 },
+      { click: '.cht-proposal .pill.accent', text: 'Approve' },
+      { wait: '.cht-steps-done', timeout: 20000 },
+      { pause: 1500 },
+      { key: 'Escape' },
+    ],
+  },
+  {
+    id: 'admin-refusal',
+    title: 'Admin: an impossible edit (refusal)',
+    say: 'And this is the admin side, where we tested all of Adobe’s cases. And if something can’t work… Plux says no, names the rule, and shows the nearest plan that works.',
+    point: ['The eight cases', 'Case 8', 'The refusal'],
+    steps: [
+      ...openAdmin,
+      { pause: 2000 },
       { click: '[data-demo="case-blocked"]' },
       { pause: 800 },
       { type: '[data-demo="case-input"]', text: '0' },
@@ -124,12 +281,5 @@ export const checkpoints: Checkpoint[] = [
       { click: '[data-demo="case-go"]' },
       { wait: '.adm-blocked', timeout: 20000 },
     ],
-  },
-  {
-    id: 'close',
-    title: 'Back to Today',
-    say: 'One student, one evening. It knew them, made them prove it, adapted when things changed, and said no when it had to. That’s Plux.',
-    point: ['Today again', 'Your closing line, no clicking'],
-    steps: [{ go: `/today?sid=${SID}` }, { wait: '.td-page', timeout: 15000 }],
   },
 ]

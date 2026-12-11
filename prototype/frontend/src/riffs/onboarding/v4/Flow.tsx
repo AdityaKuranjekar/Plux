@@ -43,6 +43,8 @@ import {
    flashed brown. Pin the app's default before the first paint. */
 theme.paletteId = 'Chalkboard'
 import Loader from './Loader'
+import { inRun, presenting } from '@/demo/cursor'
+import { pilotHand } from './pilotHand'
 import MatchCard from './MatchCard'
 import { closestSeat, type Match as MatchFound } from './match'
 import { demoLocked } from '@/api/demoStudents'
@@ -68,7 +70,14 @@ const wait = sleep
 const ABORT = Symbol('rewound')
 type Logged = { v: unknown; said?: string }
 /* How long an autopilot answer's card stays up before it's answered, so each step can be seen. */
-const PILOT_MS = 1100
+const PILOT_MS = 1300
+/* The voice card stays up until the warm sample (about 4 s) has been heard. */
+const PILOT_VOICE_MS = 4600
+/* Autopilot only: Plux "types" a little longer and leaves a beat after each line, so the replay reads like a person. */
+const PILOT_TYPING = 0.9
+const PILOT_BEAT_MS = 280
+/* Autopilot only: each "building the plan" line stays up long enough to read (a live finish holds the last line anyway). */
+const PILOT_LOAD_MS = 900
 /** Plux "types" for about as long as reading the line takes, clamped so it never drags. */
 const typingFor = (s: string) => (reduced() ? 80 : Math.min(1100, Math.max(420, s.length * 16)))
 
@@ -167,7 +176,17 @@ export default function Flow() {
     const a = pilot.current?.[step.current]
     if (!a) return
     const r = runRef.current
-    setTimeout(() => { if (r === runRef.current) answer(a) }, reduced() ? 150 : PILOT_MS)
+    const ms = reduced() ? 150 : step.current === 'voice' ? PILOT_VOICE_MS : PILOT_MS
+    /* presenter mode (11 Dec): the drawn pointer fills the card in like a student (ticks, picks, typing; pilotHand.ts),
+       then presses its button, and the answer lands as soon as the hand is done */
+    if (presenting() && inRun()) {
+      setTimeout(() => {
+        if (r !== runRef.current) return
+        void pilotHand(step.current, a).then(() => setTimeout(() => { if (r === runRef.current) answer(a) }, 120))
+      }, Math.max(0, ms - 1100))
+      return
+    }
+    setTimeout(() => { if (r === runRef.current) answer(a) }, ms)
   }
   const msgsNow = useRef<Msg[]>([])
   msgsNow.current = msgs
@@ -229,12 +248,13 @@ export default function Flow() {
   const say = useCallback(async (text: string) => {
     const r = runRef.current
     if (quick()) return setMsgs((m) => [...m, { id: id(), from: 'plux', text, at: Date.now() }])
+    const piloted = !!pilot.current && !reduced()
     setTyping(true)
-    await wait(typingFor(text))
+    await wait(piloted ? typingFor(text) * PILOT_TYPING : typingFor(text))
     alive(r)
     setTyping(false)
     setMsgs((m) => [...m, { id: id(), from: 'plux', text, at: Date.now() }])
-    await wait(reduced() ? 0 : 160)
+    await wait(reduced() ? 0 : piloted ? PILOT_BEAT_MS : 160)
     alive(r)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -723,7 +743,7 @@ export default function Flow() {
     await say(t('voiceAsk'))
     step.current = 'voice'
     p.current.voice = await ask<string>((done) => (
-      <Voice onHear={() => guide.current?.feel('right')} onDone={(v) => done(v, t('voiceGo'))} />
+      <Voice auto={pilot.current?.voice?.v as string | undefined} onHear={() => guide.current?.feel('right')} onDone={(v) => done(v, t('voiceGo'))} />
     ))
     await save('voice', { voice: p.current.voice })
 
@@ -974,7 +994,7 @@ export default function Flow() {
           composer={{ ...composer, onSend }}
           renderCard={(m) => (m.card ? cards.current.get(m.card)?.() : null)}
           aside={face.name ? <Pass face={face} roam={false} /> : null}
-          tail={match ? <MatchCard found={match.found} onOk={match.ok} /> : loadSteps && <Loader steps={loadSteps} hold={loadHold} onDone={() => loaded.current?.()} />}
+          tail={match ? <MatchCard found={match.found} onOk={match.ok} /> : loadSteps && <Loader steps={loadSteps} hold={loadHold} stepMs={pilotSid.current && !reduced() ? PILOT_LOAD_MS : undefined} onDone={() => loaded.current?.()} />}
           onEdit={stage === 'talk' && mode === 'split' && !diag && !loadSteps && !match ? rewind : undefined}
         />
       )}

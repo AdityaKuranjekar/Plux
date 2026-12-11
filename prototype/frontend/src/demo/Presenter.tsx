@@ -3,12 +3,15 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { checkpoints } from './checkpoints'
 import { attachNotes, focusNotes, isNotesWindow, NOTES_NAME, notesOpen, updateNotes } from './notes'
 import { runCheckpoint } from './runner'
+import { showCursor } from './cursor'
+import { armRecorder } from './recorder'
 
 /**
  * Presenter mode for the live demo. Off unless the address has ?present=1 (then remembered for the tab). The screen is
- * shared and recorded, so the control is a tiny pill at the bottom right (more visible on hover). Next runs the next
- * checkpoint's steps on the real screens and stops; PageDown / PageUp (a slide clicker) do Next / Back. Shift+H hides the
- * pill, Shift+N opens the speaker notes window. It binds no other key (the app uses /, Space, arrows, Enter and A to D).
+ * shared and recorded, so nothing shows on screen by default (Shift+H brings back a tiny control pill for rehearsals).
+ * Enter runs the next checkpoint's steps on the real screens and stops; PageDown / PageUp (a slide clicker) do Next /
+ * Back. Enter is taken only while the run lasts: after the last checkpoint, and inside a text field, it is the app's again.
+ * Shift+N opens the speaker notes window. A checkpoint with `fallbackFor` runs only if that checkpoint stalled.
  * See demo-presentation-plan.md.
  */
 const FLAG = 'plux.present'
@@ -18,6 +21,7 @@ const HIDE = 'plux.present.hide'
 const NOTES = 'plux.present.notes' // the notes window was open, so a full page load tries to reconnect to it
 const T0 = 'plux.present.t0' // when checkpoint 1 started
 const T1 = 'plux.present.t1' // when the current checkpoint started
+const STALLED = 'plux.present.stalled' // ids of checkpoints that stalled this run, so their fallback runs
 const TOP = 2147483647
 
 const store = {
@@ -30,9 +34,23 @@ const readTime = (k: string) => {
   return Number.isFinite(n) && n > 0 ? n : null
 }
 
+const stalledIds = (): string[] => {
+  try {
+    const v = JSON.parse(store.get(STALLED) ?? '[]')
+    return Array.isArray(v) ? v : []
+  } catch {
+    return []
+  }
+}
+
+/** Reads the Arena record ahead of time, so the Arena opens on it with no "Reading your record" wait (record.ts). */
+const warmArena = () => { void import('@/riffs/arena/v2/record').then((m) => m.warmRecord(), () => {}) }
+
 type Status = { kind: 'ready' } | { kind: 'running'; step: number; of: number } | { kind: 'stalled'; hint: string }
 
 const typing = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName))
+/* Enter in an empty field (the onboarding name box has focus from the start) has nothing to send, so it is Next. */
+const filled = (t: EventTarget | null) => typing(t) && ((t as HTMLInputElement).value ?? (t as HTMLElement).textContent ?? '').trim() !== ''
 
 const panel: CSSProperties = {
   background: 'rgba(14,16,24,.88)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,.14)',
@@ -57,14 +75,26 @@ export default function Presenter() {
 
   useEffect(() => {
     if (new URLSearchParams(location.search).get('present') === '1') store.set(FLAG, '1')
+    try { if (localStorage.getItem('plux.pin')) store.set(FLAG, '1') } catch { /* storage blocked */ } // pinned by /demo
     if (store.get(FLAG) !== '1') return
     const saved = store.get(AT)
     const n = saved === null ? NaN : Number(saved) // Number(null) is 0: a fresh tab would skip the first checkpoint
     if (Number.isInteger(n) && n >= 0 && n < checkpoints.length) { atRef.current = n; setAt(n) }
     t0.current = readTime(T0)
     t1.current = readTime(T1)
-    setHidden(store.get(HIDE) === '1')
+    setHidden(store.get(HIDE) !== '0') // hidden unless Shift+H showed it in this tab
     setOn(true)
+    showCursor() // the drawn pointer is on screen for the whole demo, not only while a click runs
+    /* no keyboard focus rings while presenting: Enter drives the demo, so every focus looks like a keyboard one and the
+       browser ringed things like a pack as it came up (11 Dec) */
+    if (!document.getElementById('plux-present-norings')) {
+      const st = document.createElement('style')
+      st.id = 'plux-present-norings'
+      st.textContent = ':focus-visible, :focus-visible::after, :focus-visible::before { outline: none !important; }'
+      document.head.appendChild(st)
+    }
+    armRecorder() // Shift+R records the presenter's own hand (recorder.ts)
+    warmArena()
   }, [])
 
   /** Sends the current state to the notes window, if it is open. Reads refs only, so it never changes. */
@@ -86,8 +116,17 @@ export default function Presenter() {
     if (on) push()
   }, [on, at, status, push])
 
-  const run = useCallback(async (i: number, from = 0) => {
-    if (busy.current || i < 0 || i >= checkpoints.length) return
+  const run = useCallback(async (start: number, from = 0, dir: 1 | -1 = 1) => {
+    if (busy.current || start < 0 || start >= checkpoints.length) return
+    if (start === 0 && from === 0) store.del(STALLED) // a new run from the top forgets the last rehearsal's stalls
+    /* a fallback stop runs only when the stop it covers for stalled; otherwise step over it */
+    let i = start
+    const skip = (k: number) => {
+      const cover = checkpoints[k]?.fallbackFor
+      return from === 0 && !!cover && !stalledIds().includes(cover)
+    }
+    while (i >= 0 && i < checkpoints.length && skip(i)) i += dir
+    if (i < 0 || i >= checkpoints.length) return
     const stop = new AbortController()
     busy.current = stop
     atRef.current = i
@@ -102,12 +141,15 @@ export default function Presenter() {
     }
     const cp = checkpoints[i]!
     setStatus({ kind: 'running', step: from, of: cp.steps.length })
+    warmArena() // the record can change on any stop (a proof, a goal switch): keep the Arena's copy fresh
     const r = await runCheckpoint(cp, stop.signal, (step, of) => {
       store.set(RUN, JSON.stringify({ i, step, t: Date.now() }))
       setStatus({ kind: 'running', step, of })
     }, from)
     store.del(RUN)
     busy.current = null
+    const ids = stalledIds().filter((x) => x !== cp.id)
+    store.set(STALLED, JSON.stringify(r.ok ? ids : [...ids, cp.id]))
     setStatus(r.ok ? { kind: 'ready' } : { kind: 'stalled', hint: r.hint })
   }, [])
 
@@ -126,9 +168,10 @@ export default function Presenter() {
   }, [on, run])
 
   const next = useCallback(() => void run(Math.min(atRef.current + 1, checkpoints.length - 1)), [run])
-  const back = useCallback(() => void run(Math.max(atRef.current - 1, 0)), [run])
+  const back = useCallback(() => void run(Math.max(atRef.current - 1, 0), 0, -1), [run])
   const restart = useCallback(() => {
     const now = Date.now()
+    store.del(STALLED)
     t0.current = now
     t1.current = now
     store.set(T0, String(now))
@@ -168,6 +211,40 @@ export default function Presenter() {
         else back()
         return
       }
+      /* 11 Dec: on the onboarding name screen, Enter (box empty, or N01 typed by hand) always starts the demo from
+         checkpoint 1, whatever the last rehearsal left: the run types N01 and the replay takes it from there. */
+      const hero = document.querySelector<HTMLTextAreaElement>('.v2-talk[data-mode="hero"] #v2-say')
+      const splash = !document.querySelector('.v2-talk') // still on the splash: the name box comes next
+      const starting = busy.current && atRef.current === 0
+      /* Shift+Enter is Next everywhere, even with the cursor in a text box (11 Dec) */
+      const shiftEnter = e.key === 'Enter' && e.shiftKey && e.isTrusted && !e.ctrlKey && !e.metaKey && !e.altKey
+      if (e.key === 'Enter' && e.isTrusted && !e.ctrlKey && !e.metaKey && !e.altKey && !starting
+        && location.pathname.startsWith('/onboarding') && (splash || (hero && (shiftEnter || /^(n01)?$/i.test(hero.value.trim()))))) {
+        e.preventDefault()
+        e.stopPropagation()
+        if (e.repeat) return
+        /* a run left over from a rehearsal (waiting on something that will never come) is dropped first */
+        busy.current?.abort()
+        let tries = 0
+        const go = () => { if (!busy.current) void run(0); else if (++tries < 40) setTimeout(go, 100) }
+        go()
+        return
+      }
+      if (shiftEnter) {
+        e.preventDefault()
+        e.stopPropagation()
+        if (!e.repeat && !starting) next()
+        return
+      }
+      /* Enter = Next while the run lasts. A script-sent Enter (the runner's own key steps) and Enter in a text field
+         pass through; after the last checkpoint Enter belongs to the app again, for the judges' questions. */
+      if (e.key === 'Enter' && e.isTrusted && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && !filled(e.target)
+        && !(atRef.current >= checkpoints.length - 1 && statusRef.current.kind !== 'running')) {
+        e.preventDefault()
+        e.stopPropagation()
+        if (!e.repeat) next()
+        return
+      }
       if (!e.shiftKey || e.ctrlKey || e.metaKey || e.altKey || e.repeat || typing(e.target)) return
       if (e.code === 'KeyH') { e.preventDefault(); setHidden((h) => !h); setHover(false); setMenu(false) }
       else if (e.code === 'KeyN') { e.preventDefault(); openNotes() }
@@ -175,7 +252,7 @@ export default function Presenter() {
     // capture phase: an open sheet traps keys and makes this control inert, but a clicker's Page Down still gets through
     addEventListener('keydown', onKey, true)
     return () => removeEventListener('keydown', onKey, true)
-  }, [on, next, back, openNotes])
+  }, [on, next, back, openNotes, run])
 
   if (!on || hidden) return null
   const running = status.kind === 'running'
@@ -201,7 +278,6 @@ export default function Presenter() {
       )}
       <div style={{ ...panel, height: 26, display: 'flex', alignItems: 'center', gap: 4, padding: '0 9px', borderRadius: 13, opacity: hover ? 0.95 : 0.35, transition: 'opacity .2s' }}>
         <i aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 8, background: dot, marginRight: 3, animation: running ? 'plux-pulse 1s ease-in-out infinite' : 'none' }} />
-        <span style={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{at + 1}/{checkpoints.length}</span>
         {hover && (
           <>
             <button type="button" {...noFocus} style={quiet} disabled={running || at <= 0} onClick={back}>Back</button>

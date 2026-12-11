@@ -10,10 +10,34 @@ import { DEMO_STUDENTS, demoLocked, isDemoStudent } from './demoStudents'
 export const DEFAULT_SID = 'S028'
 const fallbackSid = () => (demoLocked() ? DEMO_STUDENTS[0] : DEFAULT_SID)
 
+/* Demo pin (11 Dec): one student for the whole live demo. Opening /demo (or any address with ?present=1) pins N01 in
+   this browser; from then on every student page shows N01, whatever the URL says or whoever onboarding or the admin
+   console picked last, so the top bar's plain links (/today, /plan, /mvp#board…) always land on N01. Onboarding and
+   the admin console still honour an explicit ?sid=. /demo?off removes the pin. */
+export const PIN_KEY = 'plux.pin'
+export const PIN_SID = 'N01'
+export function pinnedSid(): string | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const q = new URLSearchParams(window.location.search)
+    if (q.get('present') === '1' && !localStorage.getItem(PIN_KEY)) localStorage.setItem(PIN_KEY, PIN_SID)
+    const pin = localStorage.getItem(PIN_KEY)
+    if (!pin) return null
+    const own = /^\/(onboarding|admin)/.test(window.location.pathname) || /^#(admin|studio|todo|lab)/.test(window.location.hash)
+    if (own && q.get('sid')) return null // a page that picks students on purpose, with one named in the address
+    if (localStorage.getItem('plux.sid') !== pin) localStorage.setItem('plux.sid', pin)
+    return pin
+  } catch {
+    return null
+  }
+}
+
 /** The student id: ?sid=… in the URL, else the last one used, else the dev default. GAP: no real sign-in yet.
  *  Demo build: a ?sid= outside the demo students is not remembered, so dropping it from the URL comes back. */
 export function sid(): string {
   if (typeof window === 'undefined') return fallbackSid()
+  const pin = pinnedSid()
+  if (pin) return pin
   const fromUrl = new URLSearchParams(window.location.search).get('sid')
   try {
     if (fromUrl && (!demoLocked() || isDemoStudent(fromUrl))) localStorage.setItem('plux.sid', fromUrl)
@@ -29,6 +53,8 @@ export function sid(): string {
  *  Demo build: nobody picked means the first demo student, never a sample persona. */
 export function chosenSid(): string | null {
   if (typeof window === 'undefined') return null
+  const pin = pinnedSid()
+  if (pin) return pin
   const fromUrl = new URLSearchParams(window.location.search).get('sid')
   let picked: string | null
   try { picked = fromUrl ?? localStorage.getItem('plux.sid') } catch { picked = fromUrl }

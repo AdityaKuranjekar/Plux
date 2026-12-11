@@ -7,6 +7,7 @@
  * The test-out runs on its own onboarding draft (pilotDraft), which is never finished, so those answers stay on the
  * draft and never reach the student's record or scores. The replay asks each student the same questions every time.
  */
+import { inRun, presenting } from '@/demo/cursor'
 import { get } from '@/api/client'
 import { saveStep, startDraft } from './api'
 import { DEMO_STUDENTS } from '@/api/demoStudents'
@@ -19,6 +20,10 @@ export interface PilotRow { id: string; programme?: string | null; semester?: nu
 /** The hero chip that starts it, and the student a chip's words name (null when they aren't a chip). */
 export const pilotChip = (sid: string) => `Replay ${sid}’s answers`
 export function pilotOf(text: string): string | null {
+  /* live demo (11 Dec): a demo student's coded id typed as the name (N01) starts their replay, but only while a
+     presenter checkpoint runs; typed by hand it's just a name */
+  const id = text.trim().toUpperCase()
+  if ((inRun() || presenting()) && (DEMO_STUDENTS as readonly string[]).includes(id)) return id
   const m = text.match(/^Replay (\w+)’s answers$/)
   return m && (DEMO_STUDENTS as readonly string[]).includes(m[1]!) ? m[1]! : null
 }

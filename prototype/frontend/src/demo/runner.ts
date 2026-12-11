@@ -4,10 +4,13 @@
  * was and what to do by hand, then the run stops.
  */
 import { goPlace } from '@/base/placeNav'
-import { clickLike, runEnd, runStart } from './cursor'
+import { openAgent } from '@/agent/agent'
+import { clickLike, hoverLike, pointAt, runEnd, runStart, typeLike } from './cursor'
 import type { Checkpoint, Step } from './types'
 
 export const WAIT_MS = 8000
+/** How long an optional step looks before it is skipped. */
+const OPTIONAL_MS = 2500
 const POLL_MS = 100
 
 export type RunResult = { ok: true } | { ok: false; at: number; hint: string }
@@ -42,32 +45,17 @@ async function until<T>(look: () => T | null, ms: number, stop: AbortSignal): Pr
   }
 }
 
-/** Types `text` one character at a time (55 to 140 ms each, a little longer after a space). */
-async function typeSlowly(el: HTMLInputElement | HTMLTextAreaElement, text: string, stop: AbortSignal): Promise<boolean> {
-  if (el.value) setValue(el, '')
-  let typed = ''
-  await sleep(180)
-  for (const ch of text) {
-    if (stop.aborted || !el.isConnected) return false
-    typed += ch
-    setValue(el, typed)
-    await sleep(55 + Math.random() * 85 + (ch === ' ' ? 60 : 0))
-  }
-  return true
-}
-
-/** Sets an input's value the way React hears it (its own setter), then tells it. */
-function setValue(el: HTMLInputElement | HTMLTextAreaElement, text: string) {
-  const proto = el instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype
-  Object.getOwnPropertyDescriptor(proto, 'value')?.set?.call(el, text)
-  el.dispatchEvent(new Event('input', { bubbles: true }))
-}
+/** Types like a person: the hand model's typing (cursor.ts typeLike, numbers in style.ts). */
+const typeSlowly = (el: HTMLInputElement | HTMLTextAreaElement, text: string, stop: AbortSignal) => typeLike(el, text, stop)
 
 /** With the current ?sid= and present=1 carried over, so a route change keeps the student and the mode. */
 function keep(href: string) {
   const to = new URL(href, location.href)
   const here = new URLSearchParams(location.search)
-  for (const k of ['sid', 'present']) {
+  /* plain links on stage (11 Dec): with the /demo pin every page is N01 already, so ?sid= isn't carried */
+  let pinned = false
+  try { pinned = !!localStorage.getItem('plux.pin') } catch { /* storage blocked */ }
+  for (const k of pinned ? ['present'] : ['sid', 'present']) {
     const v = here.get(k)
     if (v && !to.searchParams.has(k)) to.searchParams.set(k, v)
   }
@@ -79,25 +67,84 @@ export function handHint(s: Step): string {
   if ('go' in s) return `open ${s.go}`
   if ('wait' in s) return `wait for ${s.wait}`
   if ('click' in s) return `click ${s.text ? `"${s.text}"` : s.click}`
+  if ('hover' in s) return `point at ${s.text ? `"${s.text}"` : s.hover}`
   if ('type' in s) return `type "${s.text}" into ${s.type}`
   if ('pause' in s) return `wait ${s.pause} ms`
+  if ('ask' in s) return `ask Plux "${s.ask}"`
+  if ('select' in s) return `pick "${s.value}" in ${s.select}`
+  if ('pickAnswer' in s) return `pick the option the answer names`
   return `press ${s.key}${s.sel ? ` on ${s.sel}` : ''}`
+}
+
+const SEND = '.ag-side .cht-key[aria-label="Send"]'
+
+/** Before a route change: if the top nav has a tab for where we're going, the pointer goes and taps it, so the room
+ *  sees a hand change page. The route change itself is still goPlace (it keeps ?sid= and the exact view). A room
+ *  inside the Arena (#arena/...) has no tab, so nothing is tapped. */
+async function navTap(href: string, stop: AbortSignal) {
+  const to = new URL(href, location.href)
+  if (to.hash.startsWith('#arena/')) return
+  const page = to.hash ? to.hash.slice(1).split('/')[0]! : ''
+  const tab = [...document.querySelectorAll<HTMLAnchorElement>('.mv-topnav a[href]')].find((a) => {
+    const u = new URL(a.getAttribute('href') ?? '', location.href)
+    if (page) return u.hash.slice(1).split('/')[0] === page || u.pathname === `/${page}`
+    return u.pathname === to.pathname
+  })
+  if (tab && visible(tab)) await pointAt(tab, true, stop)
+}
+
+/** Opens the Plux chat, types the message and presses Send, as a student would. */
+async function askPlux(text: string, stop: AbortSignal): Promise<boolean> {
+  openAgent()
+  const field = await until(() => find('#ag-input'), WAIT_MS, stop)
+  if (!field || !(field instanceof HTMLTextAreaElement)) return false
+  await clickLike(field, stop)
+  if (stop.aborted) return false
+  field.focus()
+  if (!(await typeSlowly(field, text, stop))) return false
+  await sleep(350)
+  const send = await until(() => find(SEND, undefined, true), WAIT_MS, stop)
+  if (!send) return false
+  await clickLike(send, stop)
+  return !stop.aborted
+}
+
+/** Picks an option in a <select> the way React hears it. */
+function pick(el: HTMLSelectElement, value: string) {
+  Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')?.set?.call(el, value)
+  el.dispatchEvent(new Event('change', { bubbles: true }))
 }
 
 async function doStep(s: Step, stop: AbortSignal): Promise<boolean> {
   if ('go' in s) {
+    await navTap(s.go, stop)
+    if (stop.aborted) return false
+    if (s.reload && new URL(keep(s.go), location.href).href !== location.href) {
+      location.assign(keep(s.go)) // the page reloads; Presenter picks the run up after this step
+      await sleep(15000)
+      return false
+    }
     await goPlace(keep(s.go))
     return true
   }
-  if ('wait' in s) return !!(await until(() => find(s.wait), s.timeout ?? WAIT_MS, stop))
+  if ('wait' in s) {
+    const got = !!(await until(() => find(s.wait, s.text), s.optional ? Math.min(s.timeout ?? OPTIONAL_MS, OPTIONAL_MS * 4) : s.timeout ?? WAIT_MS, stop))
+    return got || (!!s.optional && !stop.aborted)
+  }
   if ('pause' in s) {
     await sleep(s.pause)
     return true
   }
   if ('click' in s) {
-    const el = await until(() => find(s.click, s.text, true), WAIT_MS, stop)
-    if (!el) return false
+    const el = await until(() => find(s.click, s.text, true), s.optional ? OPTIONAL_MS : WAIT_MS, stop)
+    if (!el) return !!s.optional && !stop.aborted
     await clickLike(el, stop)
+    return !stop.aborted
+  }
+  if ('hover' in s) {
+    const el = await until(() => find(s.hover, s.text), s.optional ? OPTIONAL_MS : WAIT_MS, stop)
+    if (!el) return !!s.optional && !stop.aborted
+    await hoverLike(el, stop)
     return !stop.aborted
   }
   if ('type' in s) {
@@ -107,6 +154,31 @@ async function doStep(s: Step, stop: AbortSignal): Promise<boolean> {
     if (stop.aborted) return false
     el.focus()
     return typeSlowly(el, s.text, stop)
+  }
+  if ('ask' in s) return askPlux(s.ask, stop)
+  if ('pickAnswer' in s) {
+    /* the option whose words the revealed answer shares most (the answer slip quotes it, or works to it) */
+    const words = (t: string) => new Set(t.toLowerCase().replace(/[^a-z0-9.]+/g, ' ').split(' ').filter((w) => w.length > 1))
+    const said = words(document.querySelector(s.from)?.textContent ?? '')
+    const rows = [...document.querySelectorAll<HTMLElement>(s.pickAnswer)].filter(visible)
+    let best: HTMLElement | null = null
+    let score = -1
+    for (const r of rows) {
+      const w = [...words(r.textContent ?? '')]
+      const k = w.length ? w.filter((x) => said.has(x)).length / w.length : 0
+      if (k > score) { score = k; best = r }
+    }
+    if (!best) return !!s.optional && !stop.aborted
+    await clickLike(best, stop)
+    return !stop.aborted
+  }
+  if ('select' in s) {
+    const el = await until(() => find(s.select, undefined, true), WAIT_MS, stop)
+    if (!el || !(el instanceof HTMLSelectElement) || ![...el.options].some((o) => o.value === s.value)) return false
+    await clickLike(el, stop)
+    if (stop.aborted) return false
+    pick(el, s.value)
+    return true
   }
   const el = s.sel ? await until(() => find(s.sel!), WAIT_MS, stop) : document.activeElement ?? document.body
   if (!el) return false

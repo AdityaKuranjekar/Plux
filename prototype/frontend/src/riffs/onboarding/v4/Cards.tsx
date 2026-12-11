@@ -6,7 +6,7 @@
  * `.pill.accent`; picks are `.pill.small`, `.picked` when on; quiet is `.pill.ghost`), and ui-sdk's segmented
  * control, checkbox and meter styled in ui.css. In-page things are flat: the card is stock with a hairline.
  */
-import { useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack } from '@ui-sdk/react/progress'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
@@ -17,6 +17,8 @@ import { RollingNumber } from '@/base/motion/RollingNumber'
 import { t } from './copy'
 import { ACCEPT, problem, ready, type EditRow } from './transcript'
 import { TranscriptReview } from './TranscriptReview'
+import { playVoiceSample } from './voiceSample'
+import { pointAt, presenting } from '@/demo/cursor'
 import { HOUR_LABELS, HOURS_MAX, HOURS_MIN, fracHour, hourFrac, snapHour, GOALS, LEARN_BY, NOT_SURE, PROGRAMMES, TEACHABLE, VOICES, isOddTerm, pastCores, resultWords, type Goal, type Programme, type SubjectResult } from './script'
 
 const i = (n: number) => ({ '--i': n }) as CSSProperties
@@ -337,13 +339,31 @@ export function Time({ onDone }: { onDone: (hours: number, session: number, lear
 }
 
 /** Picking a voice plays it: Plux says the same win both ways, so the choice is heard, not described. */
-export function Voice({ onDone, onHear }: { onDone: (v: string) => void; onHear: (v: string) => void }) {
+export function Voice({ onDone, onHear, auto }: { onDone: (v: string) => void; onHear: (v: string) => void; auto?: string }) {
   const [v, setV] = useState<string | null>(null)
+  const hear = (id: string) => {
+    setV(id)
+    playVoiceSample(id)
+    onHear(id)
+  }
+  /* autopilot: the replayed student's voice is picked on screen, and heard, before the card takes the answer. In
+     presenter mode the drawn pointer goes and taps it first. */
+  useEffect(() => {
+    if (!auto) return
+    let gone = false
+    const timer = setTimeout(() => {
+      const b = document.querySelector<HTMLElement>(`.v2-voice[data-voice="${auto}"]`)
+      const tap = b && presenting() ? pointAt(b, true) : Promise.resolve()
+      void tap.then(() => { if (!gone) hear(auto) })
+    }, 350)
+    return () => { gone = true; clearTimeout(timer) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [auto])
   return (
     <Card label="Voice">
       <div className="v2-voices">
         {VOICES.map((x, n) => (
-          <button key={x.id} type="button" className={cx('v2-voice', { picked: v === x.id })} style={i(n)} aria-pressed={v === x.id} onClick={() => (setV(x.id), onHear(x.id))}>
+          <button key={x.id} type="button" data-voice={x.id} className={cx('v2-voice', { picked: v === x.id })} style={i(n)} aria-pressed={v === x.id} onClick={() => hear(x.id)}>
             <span className="v2-voice-name">{x.name}</span>
             <span className="v2-voice-say">{x.sample}</span>
           </button>
