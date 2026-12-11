@@ -9,14 +9,11 @@ Say it your way. Hit the **key words** and point at the things listed. The full 
 | 2 Today | Tonight's one step · the reading to-do · Add to plan → "On plan" | **one next step** · outside study too · one tap |
 | 3 Plan: whole road | Semester view · Degree view, CGPA per semester | **till graduation** · towards software engineering · knows their CGPA |
 | 4 Plan: this week | ~8 h for the week · History "From your answers" | **what they told us** · every change says **why** |
-| 5 Arena | "Who do you want to face?" · Played 2 · the skill ring | **practise under pressure** · it remembers |
-| 5b Mastery | Trees desk · right answer → Check · card turns over · Cards, foiled | **proof, not a tick box** · here it is in their deck |
-| 6 Mental maths | The sprint, the score | **quick games** · speed on the basics |
-| 7 Board | Data structures → Search trees · the tree draws, Plux asks "where does 7 go?" · then it moves to Admin | **Plux teaches out loud** · it starts at once |
-| 8 Goal switch | The message · "Switch your goal" card · Approve | **they change their minds** · nothing changes **until they approve** |
-| 9 Plan again | Semester view, now founder · this week | **same student, new road** |
-| 10 Studio | Sheet · Canvas · Talk (angel pitch) | **the Arena follows the goal** |
-| 11 Admin | 3 demo students, 8 cases · case 8 refusal, "Nearest that works" | **every case Adobe set** · **says no**, names the rule, **nearest plan** |
+| 5 Arena | Trees: one question · pick, Check · the answer and working · the card toast → tear, turn, keep · back to the Arena | **proof, not a tick box** · the card is theirs |
+| 6 Studio | Bottom of the Arena · mental maths sprint · design canvas: pick the darker grey, Hand it in · Back to Arena | **speed on the basics** · **code measures the fix** |
+| 7 Notebook | Top bar: Notebook · Download my notebook · a mistake → worked solution | **every mistake kept** · one-page note |
+| 8 Board | Top bar: Board · Data structures → Search trees · the tree draws, Plux asks "where does 7 go?" · then it moves to Admin | **Plux teaches out loud** · it starts at once |
+| 9 Admin | N01: CGPA 7.4 → 7.6 · C011: hours cut · S037: an impossible ask, the refusal · Reset | **Adobe's cases** · **says no**, names the rule, **nearest plan** |
 | Close | — | "So that's Plux. Ask us to show you anything." |
 
 **Pauses:** two seconds after the warm voice, after "Proven", and after the refusal.

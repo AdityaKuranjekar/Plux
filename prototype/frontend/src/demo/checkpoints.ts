@@ -1,12 +1,12 @@
 /**
  * The checkpoints of the 5-minute demo, for student N01 (inter-iit/demo-script-v3.md, Vinay's walkthrough of 11 Dec).
  * Enter runs one checkpoint's steps and stops; the presenter says the `say` line. Each title carries its target time.
- * Order: onboarding, Today, Plan, Arena practice, mastery, Studio, Notebook, You, close.
+ * Order: onboarding, Today, Plan, Arena (trees proven, the card), Studio, Notebook, Board, Admin, close.
  * Selectors are the data-demo hooks where there is one. Steps marked `optional` are skipped, not stalled on, when
  * the thing isn't on screen (a pack not ready yet, a sheet hidden in the demo build).
  */
 import type { Checkpoint, Step } from './types'
-import { mastery, tearTurnKeep } from './checkpoints/mastery'
+import { RIGHT_OPTION, tearTurnKeep } from './checkpoints/mastery'
 
 const SID = 'N01'
 
@@ -91,78 +91,98 @@ export const checkpoints: Checkpoint[] = [
   },
   {
     id: 'arena',
-    title: 'Arena, Practice: your plan · 2:00 to 2:30',
-    say: 'So this is the Arena, where they practise for the role itself. Practice: your plan, questions picked from what they still need. Say they’re stuck: there’s a hint, another hint, and then the answer, with the working, and the right option marked. And they’re back in the Arena.',
-    point: ['The roles and Up next', 'Practice: your plan', 'Hint, hint', 'The answer: working, right option marked', 'Back to the Arena'],
+    title: 'Arena: the last check on trees, the card · 2:00 to 2:45',
+    say: 'So this is the Arena, where they practise for the role itself. Trees is one question away from proven. They pick the answer and check it, and there’s the answer with the working. That makes it proven, so they’ve got a new card: tap it, tear the pack, turn the card over, and keep it. And back to the Arena.',
+    point: ['The Arena', 'Trees: one question from proof', 'Pick, Check: the answer and the working', '“You’ve got a new card”: tear, turn, keep', 'Back to the Arena'],
     steps: [
+      // one visit (11 Dec): land on the Arena, open the trees desk, answer its one certifying question. N01's history
+      // leaves trees one right answer from proof (checkpoints/mastery.ts), so the answer is anchored by position.
+      // No hints here: a hinted answer is logged as hinted and might not prove it.
       { go: arena },
       { pause: 2200 },
-      { go: `${arena}#arena/practice/plan` },
+      { go: `${arena}#arena/practice/trees` },
       { wait: '.ar1-opts [data-row]', timeout: 30000 },
-      { pause: 1500 },
-      // stuck on it: a hint, another hint (both free, nothing counted yet)
-      { click: '.ak-deck', optional: true },
       { pause: 1800 },
-      { click: '.ak-deck', optional: true },
-      { pause: 1800 },
-      // then the answer: the last slip (or "Show me", on a question with no slips) gives the answer with the working and
-      // marks the right option. Anchored on the app's own mark, so nothing depends on which question came up.
-      { click: '.ak-deck, .ar1-said button.pill.matte:not([data-demo])', optional: true },
+      { click: `.ar1-opts [data-row]:nth-child(${RIGHT_OPTION})` },
+      { pause: 800 },
+      { click: '[data-demo="desk-check"]' },
+      // the answer shows: the right option marked, the working under it
       { wait: '.ar1-opts [data-mark="right"]', timeout: 15000, optional: true },
-      { pause: 1000 },
-      { hover: '.ar1-opts [data-mark="right"]', optional: true },
       { pause: 2200 },
-      // wrap up and back to the Arena
+      // proven: the toast says a new card came in; tap it, and the pack opens (tear, turn, keep)
+      { wait: '[data-demo="proven-open"]', timeout: 20000 },
+      { pause: 1200 },
+      { click: '[data-demo="proven-open"]' },
+      ...tearTurnKeep(),
+      // back on the question that was answered, then the back button to the Arena
+      { pause: 1800 },
+      { click: 'button.pill.small.ghosted', text: 'Back to Arena', optional: true },
       { click: 'button.pill.small.ghosted', text: 'Leave', optional: true },
-      { pause: 600 },
-      { go: arena },
-      { pause: 1500 },
+      { wait: '.ar1-studio', timeout: 15000 },
+      { pause: 1200 },
     ],
   },
-  mastery,
   {
     id: 'studio',
-    title: 'Studio: mental maths, the canvas · 3:00 to 3:25',
-    say: 'And the Arena studio. A mental maths sprint, for speed on the basics. And the design canvas, where they fix a real screen. The body text is too faint to read, so they pick a darker grey, and code measures it: that one passes. The other fixes aren’t done yet, so they keep fixing.',
-    point: ['Mental maths sprint', 'Canvas: body text too faint, pick the darker grey', 'Hand it in: one passes, Keep fixing'],
+    title: 'Studio: mental maths, the design canvas · 2:45 to 3:25',
+    say: 'And at the bottom, the Studio. A mental maths sprint, for speed on the basics. And the design canvas, where they fix a real screen. The body text is too faint to read, so they pick a darker grey, and code measures it: that one passes. The other fixes aren’t done yet, so they keep fixing.',
+    point: ['Studio, at the bottom', 'Mental maths sprint', 'Canvas: body text too faint, pick the darker grey', 'Hand it in: one passes, Keep fixing'],
     steps: [
+      // from the Arena the last stop ended on: down to the Studio strip, the mental maths tile
+      { hover: '.ar1-studio', optional: true },
+      { pause: 1500 },
+      { click: '.ar1-tool[href="#arena/studio/game"]' },
+      { wait: '.gm1-room', timeout: 20000 },
+      { pause: 5000 },
       { go: arena },
-      { pause: 800 },
-      ...room('arena/studio/game', '.gm1-room', 3000),
-      { go: arena },
-      { pause: 600 },
-      // the canvas opens on the body text, too faint to read: pick the darker grey (7 : 1), then hand it in
-      ...room('arena/studio/canvas', '.ar1-room button.pill', 1000),
+      { wait: '.ar1-studio', timeout: 15000 },
+      { pause: 1000 },
+      // then the design tile: the canvas opens on the body text, too faint to read; pick the darker grey (7 : 1)
+      { hover: '.ar1-studio', optional: true },
+      { pause: 1200 },
+      { click: '.ar1-tool[href="#arena/studio/canvas"]' },
+      { wait: '.ar1-room button.pill', timeout: 20000 },
+      { pause: 2500 },
       { click: 'button', text: '#595959', optional: true },
-      { pause: 900 },
+      { pause: 1500 },
       { click: '.ar1-room button.pill', text: 'Hand it in' },
       { wait: 'button', text: 'Keep fixing', timeout: 20000 },
-      { pause: 2500 },
+      { pause: 3000 },
+      // done with the canvas: its own Back to Arena button
+      { click: 'button.pill.small.ghosted', text: 'Back to Arena' },
+      { wait: '.ar1-studio', timeout: 15000 },
+      { pause: 800 },
     ],
   },
   {
     id: 'notebook',
-    title: 'Notebook · 3:25 to 3:40',
-    say: 'Now the Notebook. It keeps every mistake: the question, what they said last time, the right answer, and the worked solution. And a one-page note for the exam, ready to download.',
-    point: ['A mistake: last answer, right answer', 'Worked solution', 'One-page note'],
+    title: 'Notebook · 3:25 to 3:45',
+    say: 'Now the Notebook. Everything they kept is here, and a one-page note for the exam, ready to download. It keeps every mistake: open one, and there’s the question, a try-again, and the worked solution.',
+    point: ['Download my notebook', 'A mistake', 'Try it again, the worked solution'],
     steps: [
       // the Board's opening line, made now so it plays the moment the tree is drawn (the backend's _open_line says
       // "Okay, <lesson>. <its first question>"; this is its spoken form)
       { warm: 'Okay, BST search and insert. Where does seven go?' },
-      { go: '/notebook' },
-      { wait: '.mv-topnav a.on', timeout: 15000 },
-      { pause: 1200 },
-      { hover: '[aria-label="This notebook"]', optional: true },
-      { pause: 2500 },
+      { go: '/notebook' }, // the cursor taps Notebook in the top bar
+      { wait: 'button.an-log-row', timeout: 15000 },
+      { pause: 1500 },
+      { hover: 'button.pill', text: 'Download my notebook', optional: true },
+      { pause: 2000 },
+      // a mistake: the reader opens on it, then its worked solution
+      { click: 'button.an-log-row', text: 'Mistake', optional: true },
+      { wait: 'button', text: 'Worked solution', timeout: 10000, optional: true },
+      { pause: 2000 },
+      { click: 'button', text: 'Worked solution', optional: true },
+      { pause: 4000 },
     ],
   },
   {
     id: 'board',
-    title: 'Board · 3:40 to 3:55',
+    title: 'Board · 3:45 to 4:00',
     say: 'And this is the Board, where Plux teaches out loud. They pick Data structures, then search trees, and Plux draws the tree and asks them straight away.',
     point: ['Data structures', 'Search trees', 'The tree, the voice'],
     steps: [
-      { go: '/mvp#board', reload: true }, // a full load: /mvp reads its screen from the hash on arrival
+      { go: '/mvp#board', reload: true }, // the cursor taps Board in the top bar; a full load, as /mvp reads its screen from the hash on arrival
       { wait: 'button', text: 'Skip', timeout: 15000, optional: true },
       { pause: 500 },
       { click: 'button', text: 'Skip', optional: true },

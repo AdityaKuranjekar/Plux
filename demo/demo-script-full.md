@@ -1,7 +1,7 @@
 # Plux live demo: the script (5 minutes, after the 7-minute pitch)
 
 Student: **N01** the whole way (mechanical, third semester, wants to be a software engineer). Codes only, no names.
-App: `plux-demo` from `demo-presentation/`, web http://127.0.0.1:3200, API 8201. Start at `http://127.0.0.1:3200/today?sid=N01&present=1` and press Enter once for each part (10 Enters). Shift+N opens the notes window with these lines and a clock. Or start at `http://127.0.0.1:3200/demo` (onboarding name box, N01 locked for every page). While a stop runs the trackpad is locked out; press Q to take the mouse yourself.
+App: `plux-demo` from `demo-presentation/`, web http://127.0.0.1:3200, API 8201. Start at `http://127.0.0.1:3200/today?sid=N01&present=1` and press Enter once for each part (9 Enters). Shift+N opens the notes window with these lines and a clock. Or start at `http://127.0.0.1:3200/demo` (onboarding name box, N01 locked for every page). While a stop runs the trackpad is locked out; press Q to take the mouse yourself.
 
 Built from Vinay's walkthrough (11 Dec), cut to fit 5 minutes, with Board and a short Admin part added. Lines are short and in his way of talking.
 
@@ -24,31 +24,27 @@ Built from Vinay's walkthrough (11 Dec), cut to fit 5 minutes, with Board and a 
 - "Now the plan page. The plan for today. Zoom out to the week, what to do each day. Out again to the semester, and the whole degree, with the goal and the CPI runway."
 - "And History: how the plan started, and how it changed with what they did."
 
-### Enter 4 · Arena, Practice: your plan (1:50 to 2:15)
-- "Now the Arena, where they practise for the role itself: engineer, quant, founder."
-- "Practice: your plan. Questions picked from their own mastery. They answer and check. And if it's wrong, there's a hint, another hint, and then the answer."
+### Enter 4 · Arena: trees proven, the card (2:00 to 2:45)
+- "So this is the Arena, where they practise for the role itself. Trees is one question away from proven."
+- "They pick the answer and check it, and there's the answer with the working." (pause) "That makes it proven, so they've got a new card: tap it, tear the pack, turn the card over, and keep it. And back to the Arena."
 
-### Enter 5 · Mastery (2:15 to 2:45)
-- "And this is the last check on trees..." (card turns, pause) "...proven. That's how a skill counts."
-- "They tear the pack, turn the card over, and keep it. And a short summary of how they answered."
+### Enter 5 · Studio: mental maths, the design canvas (2:45 to 3:25)
+- "And at the bottom, the Studio. A mental maths sprint, for speed on the basics."
+- "And the design canvas, where they fix a real screen. The body text is too faint to read, so they pick a darker grey, and code measures it: that one passes. The other fixes aren't done yet, so they keep fixing." (It goes back to the Arena by itself.)
 
-### Enter 6 · Studio, the canvas (2:45 to 3:10)
-- "And the Arena studio: a mental maths sprint, a sheet, and a canvas."
-- "On the canvas they fix a screen and hand it in. The button is big enough, pass. The text contrast isn't, so keep fixing."
+### Enter 6 · Notebook (3:25 to 3:45)
+- "Now the Notebook. Everything they kept is here, and a one-page note for the exam, ready to download."
+- "It keeps every mistake: open one, and there's the question, a try-again, and the worked solution."
 
-### Enter 7 · Notebook (3:10 to 3:30)
-- "Now the Notebook. It keeps every mistake: the question, what they said last time, the right answer, and the worked solution. And a one-page note for the exam, ready to download."
-
-### Enter 8 · Board (3:40 to 3:55)
+### Enter 7 · Board (3:45 to 4:00)
 - "And this is the Board, where Plux teaches out loud. They pick Data structures, then search trees, and Plux draws the tree and asks them straight away."
-- (It picks Data structures, then Search trees, plays Plux's first line, then moves to Admin by itself with N01 open.)
+- (It taps Board in the top bar, picks Data structures, then Search trees, plays Plux's first line, then moves to Admin by itself with N01 open.)
 
-### Enter 9 · Admin, a quick skim (4:00 to 4:45)
-- "And this is the admin side. The students, and Adobe's cases: hours, electives, CGPA, offerings, a score, the goal, a limit."
-- "Let's make one edit: cut their hours from 8 to 4. Plux rebuilds the plan, and here's what changed."
-- "And on the plan page, the week is now half the size."
+### Enter 8 · Admin: three students, then the reset (4:00 to 4:45)
+- "So this is the admin side, where we tested Adobe's cases on the three students. For N01, the CGPA goes from 7.4 to 7.6, and the plan changes with it."
+- "For C011, we cut the hours they can give each week. And for S037, we ask for something impossible, so Plux says no, names the rule, and shows the nearest plan that works. And here's the reset, which puts everyone back."
 
-### Enter 10 · Close (4:45 to 5:00)
+### Enter 9 · Close (4:45 to 5:00)
 - "So that's Plux. It starts from the student, makes them prove it, and keeps the plan honest. Ask us to show you anything."
 
 ---

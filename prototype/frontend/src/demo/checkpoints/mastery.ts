@@ -9,7 +9,7 @@ import type { Checkpoint, Step } from '../types'
  * different question open, the answer to this step is wrong and the run stops at the reveal wait.
  * Then the proof opens its pack: tear, turn the card over, keep it; then the desk's summary.
  */
-const RIGHT_OPTION = 2 // nth-child (1-based): option B, the sum over r-element subsets Z of det(P_Z)det(Q_Z)
+export const RIGHT_OPTION = 2 // nth-child (1-based): option B, the sum over r-element subsets Z of det(P_Z)det(Q_Z)
 
 /** A pack on screen: tear it (a click on the pack plays the tear, the keyboard's way), turn the card over, keep it. */
 export const tearTurnKeep = (optional = false): Step[] => [
