@@ -3,7 +3,7 @@
 Student: **N01** the whole way (mechanical, third semester, wants to be a software engineer). Codes only, no names.
 App: `plux-demo` from `demo-presentation/`, web http://127.0.0.1:3200, API 8201. Start at `http://127.0.0.1:3200/today?sid=N01&present=1` and press Enter once for each part (9 Enters). Shift+N opens the notes window with these lines and a clock. Or start at `http://127.0.0.1:3200/demo` (onboarding name box, N01 locked for every page). While a stop runs the trackpad is locked out; press Q to take the mouse yourself.
 
-Built from Vinay's walkthrough (11 Dec), cut to fit 5 minutes, with Board and a short Admin part added. Lines are short and in his way of talking.
+Built from the team walkthrough (11 Dec), cut to fit 5 minutes, with Board and a short Admin part added. Lines are short and conversational.
 
 ---
 

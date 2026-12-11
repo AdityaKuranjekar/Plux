@@ -1,5 +1,5 @@
 /**
- * The checkpoints of the 5-minute demo, for student N01 (inter-iit/demo-script-v3.md, Vinay's walkthrough of 11 Dec).
+ * The checkpoints of the 5-minute demo, for student N01 (inter-iit/demo-script-v3.md, the team walkthrough of 11 Dec).
  * Enter runs one checkpoint's steps and stops; the presenter says the `say` line. Each title carries its target time.
  * Order: onboarding, Today, Plan, Arena (trees proven, the card), Studio, Notebook, Board, Admin, close.
  * Selectors are the data-demo hooks where there is one. Steps marked `optional` are skipped, not stalled on, when
