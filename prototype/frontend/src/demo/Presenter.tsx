@@ -64,6 +64,15 @@ export default function Presenter() {
   const [on, setOn] = useState(false)
   const [at, setAt] = useState(-1) // the checkpoint last run; -1 = none yet
   const [started, setStarted] = useState(false) // a checkpoint ran in this page view (hides the team code)
+  const [sound, setSound] = useState<'idle' | 'playing' | 'done' | 'failed'>('idle') // the name screen's audio check
+  const checkSound = useCallback((e: { currentTarget: HTMLElement }) => {
+    e.currentTarget.blur() // Enter must start the demo, not press this again
+    const a = new Audio('/assets/voice/warm.mp3') // the warm voice clip, the same one onboarding plays
+    setSound('playing')
+    a.onended = () => setSound('done')
+    a.onerror = () => setSound('failed')
+    void a.play().catch(() => setSound('failed'))
+  }, [])
   const [status, setStatus] = useState<Status>({ kind: 'ready' })
   const [hidden, setHidden] = useState(false)
   const [hover, setHover] = useState(false)
@@ -259,10 +268,21 @@ export default function Presenter() {
   /* The team code, bottom right on the onboarding name screen before the demo starts (like the deck's cover); the
   first Enter runs a checkpoint and it goes (a saved stop from an earlier run doesn't hide it). Shown even when the pill is hidden. */
   const teamCode = on && !started && typeof location !== 'undefined' && location.pathname.startsWith('/onboarding') ? (
+    <>
+    <button type="button" data-demo-soundcheck="" onClick={checkSound} onMouseDown={(e) => e.preventDefault()}
+      style={{ position: 'fixed', top: 24, right: 28, zIndex: TOP - 1, display: 'flex', alignItems: 'center', gap: 8, height: 34, padding: '0 14px', borderRadius: 17, border: '1px solid rgba(255,255,255,.16)', background: 'rgba(20,24,28,.55)', backdropFilter: 'blur(8px)', color: sound === 'failed' ? '#ffb4a8' : 'rgba(255,255,255,.82)', font: '600 13px/1 system-ui, sans-serif', cursor: 'pointer', outline: 'none' }}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5z" />
+        {sound === 'playing' ? <><path d="M15.5 8.5a5 5 0 0 1 0 7" style={{ animation: 'plux-pulse 1s ease-in-out infinite' }} /><path d="M18.5 5.5a9 9 0 0 1 0 13" style={{ animation: 'plux-pulse 1s ease-in-out .3s infinite' }} /></> : <path d="M15.5 8.5a5 5 0 0 1 0 7" />}
+      </svg>
+      {sound === 'playing' ? 'Playing…' : sound === 'done' ? 'Sound OK · again' : sound === 'failed' ? 'No sound · try again' : 'Audio check'}
+    </button>
     <div data-demo-teamcode="" aria-label="Team code 5709" style={{ position: 'fixed', right: 40, bottom: 32, zIndex: TOP - 1, textAlign: 'right', pointerEvents: 'none', lineHeight: 1 }}>
       <div style={{ fontSize: 15, fontWeight: 700, letterSpacing: '.16em', color: 'rgba(255,255,255,.62)', marginBottom: 7 }}>TEAM CODE</div>
       <div style={{ fontSize: 46, fontWeight: 800, letterSpacing: '.01em', color: '#e3b46a' }}>5709</div>
     </div>
+    <style>{'@keyframes plux-pulse{0%,100%{opacity:1}50%{opacity:.3}}'}</style>
+    </>
   ) : null
   if (!on) return null
   if (hidden) return teamCode
