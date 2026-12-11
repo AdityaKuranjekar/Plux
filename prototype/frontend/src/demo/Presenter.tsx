@@ -254,12 +254,23 @@ export default function Presenter() {
     return () => removeEventListener('keydown', onKey, true)
   }, [on, next, back, openNotes, run])
 
-  if (!on || hidden) return null
+  /* The team code, bottom right on the onboarding name screen before the demo starts (like the deck's cover); the
+  first Enter runs a checkpoint, `at` leaves -1 and it goes. Shown even when the pill is hidden. */
+  const teamCode = on && at < 0 && typeof location !== 'undefined' && location.pathname.startsWith('/onboarding') ? (
+    <div data-demo-teamcode="" aria-label="Team code 5709" style={{ position: 'fixed', right: 32, bottom: 26, zIndex: TOP - 1, textAlign: 'right', pointerEvents: 'none', lineHeight: 1 }}>
+      <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.16em', color: 'rgba(255,255,255,.62)', marginBottom: 5 }}>TEAM CODE</div>
+      <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: '.01em', color: '#e3b46a' }}>5709</div>
+    </div>
+  ) : null
+  if (!on) return null
+  if (hidden) return teamCode
   const running = status.kind === 'running'
   const stalled = status.kind === 'stalled'
   const dot = running ? '#f5a524' : stalled ? '#ef4444' : '#4ade80'
 
   return (
+    <>
+    {teamCode}
     <div data-demo-presenter="" data-state={status.kind} data-at={at} data-hint={stalled ? status.hint : undefined} aria-label="Presenter" style={{ position: 'fixed', right: 12, bottom: 12, zIndex: TOP, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}
       onMouseEnter={() => setHover(true)} onMouseLeave={() => { setHover(false); setMenu(false) }}>
       <style>{'@keyframes plux-pulse{0%,100%{opacity:1}50%{opacity:.3}}'}</style>
@@ -288,5 +299,6 @@ export default function Presenter() {
         )}
       </div>
     </div>
+    </>
   )
 }
