@@ -70,6 +70,7 @@ export function handHint(s: Step): string {
   if ('hover' in s) return `point at ${s.text ? `"${s.text}"` : s.hover}`
   if ('type' in s) return `type "${s.text}" into ${s.type}`
   if ('pause' in s) return `wait ${s.pause} ms`
+  if ('warm' in s) return 'nothing (a voice warm-up)'
   if ('ask' in s) return `ask Plux "${s.ask}"`
   if ('select' in s) return `pick "${s.value}" in ${s.select}`
   if ('pickAnswer' in s) return `pick the option the answer names`
@@ -120,7 +121,10 @@ async function doStep(s: Step, stop: AbortSignal): Promise<boolean> {
     await navTap(s.go, stop)
     if (stop.aborted) return false
     if (s.reload && new URL(keep(s.go), location.href).href !== location.href) {
-      location.assign(keep(s.go)) // the page reloads; Presenter picks the run up after this step
+      const to = new URL(keep(s.go), location.href)
+      const hashOnly = to.pathname === location.pathname && to.search === location.search
+      location.assign(to.href) // the page reloads; Presenter picks the run up after this step
+      if (hashOnly) location.reload() // only the hash changed (/mvp#board → /mvp#admin): no load on its own, so force one
       await sleep(15000)
       return false
     }
@@ -133,6 +137,14 @@ async function doStep(s: Step, stop: AbortSignal): Promise<boolean> {
   }
   if ('pause' in s) {
     await sleep(s.pause)
+    return true
+  }
+  if ('warm' in s) {
+    // Admin > Speech lab's say: the voice container keeps what it makes, so the Board's line later plays from its cache.
+    // The body is read to the end (the container caches only a finished line); never awaited, never fails the run.
+    void fetch('/api/admin/speech/say', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ engine: 'supertonic', text: s.warm }) })
+      .then((r) => r.arrayBuffer())
+      .catch(() => {})
     return true
   }
   if ('click' in s) {

@@ -7,6 +7,7 @@ export type Step =
   // `optional`: if it isn't there (or isn't ready) within OPTIONAL_MS the step is skipped instead of stalling the run
   | { type: string; text: string } // type text into an input/textarea (native setter + input event)
   | { pause: number } // ms
+  | { warm: string } // make this spoken line's server voice now (fire and forget), so a later screen says it at once
   | { key: string; sel?: string } // dispatch a keydown (e.g. 'a'..'d' for answers)
   | { ask: string } // open the Plux chat, type the message into it and send it, the way a student would
   | { select: string; value: string } // pick an option in a <select> (native setter + change event)

@@ -39,9 +39,9 @@ Built from Vinay's walkthrough (11 Dec), cut to fit 5 minutes, with Board and a 
 ### Enter 7 · Notebook (3:10 to 3:30)
 - "Now the Notebook. It keeps every mistake: the question, what they said last time, the right answer, and the worked solution. And a one-page note for the exam, ready to download."
 
-### Enter 8 · Board (3:30 to 4:00)
-- "And this is the Board, where Plux teaches. It draws and explains while it talks, and they can stop it and ask."
-- (Board isn't finished yet; this line will change once Vinay sends his Board inputs.)
+### Enter 8 · Board (3:40 to 3:55)
+- "And this is the Board, where Plux teaches out loud. They pick Data structures, then search trees, and Plux draws the tree and asks them straight away."
+- (It picks Data structures, then Search trees, plays Plux's first line, then moves to Admin by itself with N01 open.)
 
 ### Enter 9 · Admin, a quick skim (4:00 to 4:45)
 - "And this is the admin side. The students, and Adobe's cases: hours, electives, CGPA, offerings, a score, the goal, a limit."
@@ -75,7 +75,7 @@ Built from Vinay's walkthrough (11 Dec), cut to fit 5 minutes, with Board and a 
 | 5 | Mastery | Trees proven, pack torn, card turned, kept, summary | 0:30 | Works after a reset | The wow moment: keep the pause |
 | 6 | Studio | Canvas: fix, hand in, pass / not pass | 0:25 | Works | Most visual room |
 | 7 | Notebook | Mistakes, last answer, right answer, worked solution, one-page note | 0:20 | Works with history loaded | Check N01 has a mistake to show |
-| 8 | Board | Plux teaching on the board | 0:30 | **Not done yet** | Vinay to send inputs; to-do and voice still to find there |
+| 8 | Board | Data structures → Search trees, the tree and Plux's first line, then on to Admin | 0:15 | Works (headless, 11 Dec): line plays as the tree appears | The line is made ahead during the Notebook stop |
 | 9 | Admin | The cases, one edit (hours 8 to 4), what changed, the smaller week | 0:45 | **Not done yet** (skim only) | This is our "plan adapts" proof now |
 | - | You, goal switch, refusal | Spares | - | Ready | Team call: does You deserve 15 s over Notebook? |
 

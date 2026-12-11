@@ -819,6 +819,7 @@ class Turn:
         self._pick_lock = threading.Lock()
         self.held: tuple[str, Lesson] | None = None  # an outline lesson waiting for the reply
         self.released = False
+        self.opened = False  # the card's lesson spoke its opening line this turn (_open_line)
         self.gate = _Gate(self, req.text, lev.MAX_SPOKEN_SENTENCES if req.voice else None)
 
     def audio_pending(self, d: int) -> None:
@@ -902,10 +903,12 @@ class Turn:
                     self._lesson(named, "named")
                 pick_f = pool.submit(self._ground_pick, ground_f, gtext)  # never holds the reply back
             out = agent_f.result()
+            # 11 Dec: a card's lesson already spoke its opening line (_open_line); a canned fallback isn't said over it
+            quiet = self.opened and (out is None or out.fallback_used)
             reply = " ".join(out.sentences) if out is not None else "I couldn't answer that just now. Ask me again."
-            reply = " ".join(self.gate.settle([s for s in (out.sentences if out is not None else [reply])
-                                               if s.strip()]))
-            if not reply.strip():  # the model only called a tool (it opened a lesson): never leave the student in silence
+            reply = "" if quiet else " ".join(self.gate.settle([s for s in (out.sentences if out is not None
+                                                                            else [reply]) if s.strip()]))
+            if not reply.strip() and not quiet:  # the model only called a tool (it opened a lesson): never leave the student in silence
                 opened = self.picked or any(c.get("name") == "open_lesson" for c in (getattr(out, "calls", None) or []))
                 reply = ("Here it is on the Board. Start with the question there." if opened
                          else "I couldn't answer that just now. Ask me again.")
@@ -1102,9 +1105,33 @@ class Turn:
         self.emit("scene_start", session_id=session_id, skill_id=skill, title=scene.title, source=source,
                   beats=len(scene.beats))
         send_beats(self.chan, self, self.id, session_id, lesson, voice=self.req.voice)
+        if why == "card":
+            self._open_line(scene, skill)
         ahead = warm(skill, own=card is None)
         if ahead:
             self.emit("tool", name="make_ahead", args={"skill": skill}, result_summary=f"writing {', '.join(ahead)}")
+
+    def _open_line(self, scene: CompiledScene, skill: str) -> None:
+        """11 Dec: a card opened a lesson whose first beat asks something and says nothing. Plux says the topic and that
+        question at once, from the lesson itself, so the Board speaks with its drawing instead of waiting for the
+        model's reply (which can take seconds, or fall back)."""
+        if not scene.beats:
+            return
+        cmds = scene.beats[0].payload.get("commands", [])
+        if any(c.get("command") == "board_say" for c in cmds):
+            return
+        ask = next((str(c.get("prompt") or "").strip() for c in cmds if c.get("command") == "board_ask"), "")
+        if not ask:
+            return
+        name = _name(skill).strip() or scene.title.strip()
+        if len(name) > 1 and name[1].islower():
+            name = name[0].lower() + name[1:]
+        line = f"Okay, {name}. {ask}"
+        try:
+            self.chan.say(self, self.id, self.conv_id, line, voice=self.req.voice)
+            self.opened = True
+        except ValueError:
+            log.info("board: opening line skipped")
 
 
 def _has_check(scene: CompiledScene) -> bool:

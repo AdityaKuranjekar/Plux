@@ -12,7 +12,7 @@ Say it your way. Hit the **key words** and point at the things listed. The full 
 | 5 Arena | "Who do you want to face?" · Played 2 · the skill ring | **practise under pressure** · it remembers |
 | 5b Mastery | Trees desk · right answer → Check · card turns over · Cards, foiled | **proof, not a tick box** · here it is in their deck |
 | 6 Mental maths | The sprint, the score | **quick games** · speed on the basics |
-| 7 Board | The board, what Plux draws | **Plux teaches** · stop it and ask |
+| 7 Board | Data structures → Search trees · the tree draws, Plux asks "where does 7 go?" · then it moves to Admin | **Plux teaches out loud** · it starts at once |
 | 8 Goal switch | The message · "Switch your goal" card · Approve | **they change their minds** · nothing changes **until they approve** |
 | 9 Plan again | Semester view, now founder · this week | **same student, new road** |
 | 10 Studio | Sheet · Canvas · Talk (angel pitch) | **the Arena follows the goal** |

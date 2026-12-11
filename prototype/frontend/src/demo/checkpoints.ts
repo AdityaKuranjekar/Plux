@@ -146,6 +146,9 @@ export const checkpoints: Checkpoint[] = [
     say: 'Now the Notebook. It keeps every mistake: the question, what they said last time, the right answer, and the worked solution. And a one-page note for the exam, ready to download.',
     point: ['A mistake: last answer, right answer', 'Worked solution', 'One-page note'],
     steps: [
+      // the Board's opening line, made now so it plays the moment the tree is drawn (the backend's _open_line says
+      // "Okay, <lesson>. <its first question>"; this is its spoken form)
+      { warm: 'Okay, BST search and insert. Where does seven go?' },
       { go: '/notebook' },
       { wait: '.mv-topnav a.on', timeout: 15000 },
       { pause: 1200 },
@@ -155,24 +158,23 @@ export const checkpoints: Checkpoint[] = [
   },
   {
     id: 'board',
-    title: 'Board · 3:40 to 4:05',
-    say: 'And this is the Board, where Plux teaches out loud. Say they pick Data structures, and search trees. Plux draws it as it explains, and they can stop it and ask anytime.',
-    point: ['Data structures', 'Search trees', 'The drawing, the voice'],
+    title: 'Board · 3:40 to 3:55',
+    say: 'And this is the Board, where Plux teaches out loud. They pick Data structures, then search trees, and Plux draws the tree and asks them straight away.',
+    point: ['Data structures', 'Search trees', 'The tree, the voice'],
     steps: [
       { go: '/mvp#board', reload: true }, // a full load: /mvp reads its screen from the hash on arrival
       { wait: 'button', text: 'Skip', timeout: 15000, optional: true },
-      { pause: 600 },
+      { pause: 500 },
       { click: 'button', text: 'Skip', optional: true },
       { wait: '.mv-cat-g', text: 'Data structures', timeout: 15000 },
-      { pause: 700 },
+      { pause: 500 },
       { click: '.mv-cat-g', text: 'Data structures' },
-      { pause: 900 },
+      { pause: 700 },
       { click: '.mv-cat-list a', text: 'Search trees' }, // opens #board/bst
-      // the diagram draws and Plux talks it through; leave once this step's voice is done (or after about 18 s)
-      { wait: '.spl[data-playing="true"]', timeout: 20000, optional: true },
-      { pause: 8000 },
-      { wait: '.spl[data-playing="false"]', timeout: 10000, optional: true },
-      { pause: 600 },
+      // the tree draws and Plux says the opening line ("Okay, BST search and insert. Where does 7 go?", about 3 s)
+      // straight away; then straight on to Admin, with N01 open
+      { pause: 4800 },
+      ...openAdmin,
     ],
   },
   {
