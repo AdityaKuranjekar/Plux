@@ -67,11 +67,27 @@ export default function Presenter() {
   const [sound, setSound] = useState<'idle' | 'playing' | 'done' | 'failed'>('idle') // the name screen's audio check
   const checkSound = useCallback((e: { currentTarget: HTMLElement }) => {
     e.currentTarget.blur() // Enter must start the demo, not press this again
-    const a = new Audio('/assets/voice/warm.mp3') // the warm voice clip, the same one onboarding plays
-    setSound('playing')
-    a.onended = () => setSound('done')
-    a.onerror = () => setSound('failed')
-    void a.play().catch(() => setSound('failed'))
+    // a short instrumental chime made in the browser (three soft notes, C E G, then the octave): no voice, no file
+    try {
+      const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+      const ctx = new Ctx()
+      const t0 = ctx.currentTime + 0.05
+      const notes = [523.25, 659.25, 783.99, 1046.5]
+      notes.forEach((f, i) => {
+        const at = t0 + i * 0.22
+        const o = ctx.createOscillator(), g = ctx.createGain()
+        o.type = 'triangle'
+        o.frequency.value = f
+        g.gain.setValueAtTime(0.0001, at)
+        g.gain.exponentialRampToValueAtTime(0.28, at + 0.02)
+        g.gain.exponentialRampToValueAtTime(0.0001, at + (i === notes.length - 1 ? 1.1 : 0.5))
+        o.connect(g).connect(ctx.destination)
+        o.start(at)
+        o.stop(at + 1.2)
+      })
+      setSound('playing')
+      void ctx.resume().then(() => setTimeout(() => { setSound('done'); void ctx.close() }, 1900)).catch(() => setSound('failed'))
+    } catch { setSound('failed') }
   }, [])
   const [status, setStatus] = useState<Status>({ kind: 'ready' })
   const [hidden, setHidden] = useState(false)
