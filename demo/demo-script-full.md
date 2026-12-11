@@ -38,7 +38,7 @@ Built from Vinay's walkthrough (11 Dec), cut to fit 5 minutes, with Board and a 
 
 ### Enter 7 · Board (3:45 to 4:00)
 - "And this is the Board, where Plux teaches out loud. They pick Data structures, then search trees, and Plux draws the tree and asks them straight away."
-- (It taps Board in the top bar, picks Data structures, then Search trees, plays Plux's first line, then moves to Admin by itself with N01 open.)
+- (It taps Board in the top bar, picks Data structures, then Search trees, and stops there while Plux talks. Press Enter when the voice is done: that opens Admin.)
 
 ### Enter 8 · Admin: three students, then the reset (4:00 to 4:45)
 - "So this is the admin side, where we tested Adobe's cases on the three students. For N01, the CGPA goes from 7.4 to 7.6, and the plan changes with it."

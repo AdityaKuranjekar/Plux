@@ -12,7 +12,7 @@ Say it your way. Hit the **key words** and point at the things listed. The full 
 | 5 Arena | Trees: one question · pick, Check · the answer and working · the card toast → tear, turn, keep · back to the Arena | **proof, not a tick box** · the card is theirs |
 | 6 Studio | Bottom of the Arena · mental maths sprint · design canvas: pick the darker grey, Hand it in · Back to Arena | **speed on the basics** · **code measures the fix** |
 | 7 Notebook | Top bar: Notebook · Download my notebook · a mistake → worked solution | **every mistake kept** · one-page note |
-| 8 Board | Top bar: Board · Data structures → Search trees · the tree draws, Plux asks "where does 7 go?" · then it moves to Admin | **Plux teaches out loud** · it starts at once |
+| 8 Board | Top bar: Board · Data structures → Search trees · the tree draws, Plux asks "where does 7 go?" · let the voice finish, then Enter for Admin | **Plux teaches out loud** · it starts at once |
 | 9 Admin | N01: CGPA 7.4 → 7.6 · C011: hours cut · S037: an impossible ask, the refusal · Reset | **Adobe's cases** · **says no**, names the rule, **nearest plan** |
 | Close | — | "So that's Plux. Ask us to show you anything." |
 

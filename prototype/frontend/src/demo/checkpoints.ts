@@ -191,10 +191,9 @@ export const checkpoints: Checkpoint[] = [
       { click: '.mv-cat-g', text: 'Data structures' },
       { pause: 700 },
       { click: '.mv-cat-list a', text: 'Search trees' }, // opens #board/bst
-      // the tree draws and Plux says the opening line ("Okay, BST search and insert. Where does 7 go?", about 3 s)
-      // straight away; then straight on to Admin, with N01 open
-      { pause: 4800 },
-      ...openAdmin,
+      // the tree draws and Plux says the opening line ("Okay, BST search and insert. Where does 7 go?") straight away.
+      // The stop ends here on the Board, so the voice plays out; the next Enter (Admin) opens the admin page.
+      { pause: 1500 },
     ],
   },
   {
