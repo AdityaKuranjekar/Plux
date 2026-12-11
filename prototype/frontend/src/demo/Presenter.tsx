@@ -63,6 +63,7 @@ const noFocus = { onMouseDown: (e: { preventDefault: () => void }) => e.preventD
 export default function Presenter() {
   const [on, setOn] = useState(false)
   const [at, setAt] = useState(-1) // the checkpoint last run; -1 = none yet
+  const [started, setStarted] = useState(false) // a checkpoint ran in this page view (hides the team code)
   const [status, setStatus] = useState<Status>({ kind: 'ready' })
   const [hidden, setHidden] = useState(false)
   const [hover, setHover] = useState(false)
@@ -131,6 +132,7 @@ export default function Presenter() {
     busy.current = stop
     atRef.current = i
     setAt(i)
+    setStarted(true)
     store.set(AT, String(i))
     setMenu(false)
     if (from === 0 || !t1.current) {
@@ -255,11 +257,11 @@ export default function Presenter() {
   }, [on, next, back, openNotes, run])
 
   /* The team code, bottom right on the onboarding name screen before the demo starts (like the deck's cover); the
-  first Enter runs a checkpoint, `at` leaves -1 and it goes. Shown even when the pill is hidden. */
-  const teamCode = on && at < 0 && typeof location !== 'undefined' && location.pathname.startsWith('/onboarding') ? (
-    <div data-demo-teamcode="" aria-label="Team code 5709" style={{ position: 'fixed', right: 32, bottom: 26, zIndex: TOP - 1, textAlign: 'right', pointerEvents: 'none', lineHeight: 1 }}>
-      <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.16em', color: 'rgba(255,255,255,.62)', marginBottom: 5 }}>TEAM CODE</div>
-      <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: '.01em', color: '#e3b46a' }}>5709</div>
+  first Enter runs a checkpoint and it goes (a saved stop from an earlier run doesn't hide it). Shown even when the pill is hidden. */
+  const teamCode = on && !started && typeof location !== 'undefined' && location.pathname.startsWith('/onboarding') ? (
+    <div data-demo-teamcode="" aria-label="Team code 5709" style={{ position: 'fixed', right: 40, bottom: 32, zIndex: TOP - 1, textAlign: 'right', pointerEvents: 'none', lineHeight: 1 }}>
+      <div style={{ fontSize: 15, fontWeight: 700, letterSpacing: '.16em', color: 'rgba(255,255,255,.62)', marginBottom: 7 }}>TEAM CODE</div>
+      <div style={{ fontSize: 46, fontWeight: 800, letterSpacing: '.01em', color: '#e3b46a' }}>5709</div>
     </div>
   ) : null
   if (!on) return null
