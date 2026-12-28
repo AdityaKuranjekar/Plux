@@ -1,0 +1,25 @@
+Plux
+Copyright 2026 The Plux team (Vinay, Chaitanya, Krish, Sarvesh, Pranjal Kukreja, Aditya)
+
+The team's own source code and documentation are licensed under the Apache
+License, Version 2.0 (see LICENSE).
+
+That licence does not cover the material below, which stays under its owners'
+terms.
+
+Bundled third-party code and fonts
+- frontend/src/bot, its translation layer and the gaze helpers: from bloub,
+  Copyright (c) 2026 Jérémy Perret, MIT. frontend/LICENSE is bloub's licence.
+- Card stack, tilt card, step player, ASCII wake and play mark: started as
+  Bencho components, MIT.
+- Virgil font: SIL Open Font License, see
+  frontend/src/base/fonts/Virgil-LICENSE.md.
+
+Course, question and knowledge-graph data
+- Records under seed_data/, kg/, bank/, data/, support_data/ and experiments/
+  come from many sources. Where a record has a "licence" field, that field
+  applies. Many are Creative Commons ShareAlike or NonCommercial.
+- Some records quote course notes and textbook slides whose owners have not
+  granted an open licence. No right to reuse or redistribute them is given here.
+
+Dependencies installed at build time keep their own licences.

@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for looking at Plux. The code is [proprietary](README.md#license), so please agree on a change with the team before you send one.
+Thanks for looking at Plux. The code is under the [Apache License 2.0](LICENSE), and anything you contribute is accepted under the same terms. For a larger change, open an issue first.
 
 ## Report a bug or suggest an idea
 
