@@ -678,14 +678,14 @@ Bug reports and ideas are welcome from anyone with access. [CONTRIBUTING.md](CON
 
 Six students built Plux in 30 days.
 
-| | What they worked on |
-| --- | --- |
-| **Vinay** | Tech lead. Architecture and the conversational tutor |
-| **Chaitanya** | Product lead. Product, design and the interface |
-| **Krish** | Knowledge graph and retrieval |
-| **Sarvesh** | Learning algorithms: planner, mastery and personalisation |
-| **Pranjal Kukreja** | Sources and course catalogue, then runtime and platform |
-| **Aditya** | Technical PM. Evaluations and knowledge-base quality |
+| Name | Role | Worked on | |
+| --- | --- | --- | --- |
+| **Chaitanya Jha** | Product lead | Product, design and the interface | [LinkedIn](https://www.linkedin.com/in/jha-chaitanya/) |
+| **Vinay Khedkar** | Tech lead | Architecture and the conversational tutor | [LinkedIn](https://www.linkedin.com/in/vinay-khedkar/) |
+| **Aditya Kuranjekar** | Technical PM | Evaluations and knowledge-base quality | [LinkedIn](https://www.linkedin.com/in/aditya-kuranjekar-ba572130b/) |
+| **Krish Goyal** | Engineer | Knowledge graph and retrieval | [LinkedIn](https://www.linkedin.com/in/krish-goyal-6a5362315/) |
+| **Sarvesh Malpani** | Engineer | Learning algorithms: planner, mastery and personalisation | [LinkedIn](https://www.linkedin.com/in/sarvesh-malpani/) |
+| **Nihar Ranjan Das** | Engineer | Sources and course catalogue, then runtime and platform | [LinkedIn](https://www.linkedin.com/in/nihar-ranjan-das-72b331341/) |
 
 ## Acknowledgements
 
