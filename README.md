@@ -534,3 +534,123 @@ The seed data holds 592 courses, 4,577 skills, 17,734 questions, 17,184 resource
 | Evaluation | Scripted suites, synthetic students, simulator and time machine | [`evals`](evals), [`timemachine.py`](prototype/api/timemachine.py) |
 
 </details>
+
+## Test and evaluate
+
+```sh
+python evals/tool_rounds/cost_report.py     # cost and latency tables, no model calls
+python -m evals.claims --check              # claim check on 580 sentences, no model calls
+python -m evals --quick                     # quick suites; needs the db service
+pytest prototype/api/tests                  # API tests; needs the db service
+```
+
+[`evals/README.md`](evals/README.md) lists every suite. For running parts of the app outside Docker, see section 5 of [`prototype/README.md`](prototype/README.md).
+
+<details>
+<summary><b>Repository guide</b></summary>
+
+| Path | What it holds |
+| --- | --- |
+| [`frontend/`](frontend) | The web app (Next.js) that Compose serves |
+| [`prototype/`](prototype) | `api/` (FastAPI), `tts/` (voice service), the Compose file, and `web/`, the earlier interface |
+| [`app/`](app) | Course planner, plan validator, free-text parsing, question generation |
+| [`experiments/`](experiments) | The live learning and planning engines, plus earlier prototypes |
+| [`kg/`](kg), [`kb/`](kb), [`pipeline/`](pipeline) | Course graph, search over notes, and the scripts that build them |
+| [`bank/`](bank) | Question generators and their output |
+| [`seed_data/`](seed_data) | Graph and vectors loaded at first start |
+| [`evals/`](evals) | Evaluation suites and synthetic students |
+| [`docs/`](docs) | Product definition, architecture, decisions, benchmarks |
+| [`report/`](report) | End-term report |
+
+</details>
+
+## How it was built
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/charts/activity-dark.svg">
+  <img src="docs/img/charts/activity-light.svg" alt="Heatmap of 3,212 commits by day and hour from 7 November to 6 December 2026" width="100%">
+</picture>
+
+The dates come from the commit history.
+
+| Date (2026) | What happened |
+| --- | --- |
+| 7 Nov | First commit |
+| 11 Nov | First constraint-solver planner that gives the same plan for the same input |
+| 15 Nov | Prototype 1: the planner, API and web app start together with `docker compose up` |
+| 17 Nov | Prototype 1.1: time machine, cost and speed reporting, first live cost and prompt-injection checks |
+| 2 Dec | The conversation agent, with typed tools and staged writes |
+| 3 Dec | Live run of 88 chat turns, the source of the cost figures above |
+| 5 Dec | The core learning loop becomes the live engine |
+| 6 Dec | Final engine (IRT, Bayesian proof rule, FSRS-7) and question bank v62. Tagged [`final-2026-12-06`](../../tree/final-2026-12-06) |
+| 29 Dec | This README, the benchmarks page and the cost report script. No product code changed |
+
+## What's next
+
+These come from the gaps in the [benchmarks](docs/BENCHMARKS.md#what-missed-its-bar), roughly in order of how much they matter:
+
+- [ ] Pilot with real students over a full term
+- [ ] Lower the false-proof rate, then re-run the simulator on the exact rule that ships
+- [ ] Get search past its bar of 72 of 86 questions
+- [ ] Accept correct open answers in unexpected words
+- [ ] Measure time to the first word, and behaviour with many students at once
+
+## Limits
+
+- All student profiles are synthetic. Plux hasn't been measured with real students over a term.
+- The false-proof rate comes from a simulator the team wrote. On real course data, whether a skill was truly known can only be judged from the student's later answers.
+- Open answers are graded by code against known phrasings, so a correct answer in unusual words can score too low.
+- Cost and chat speed come from 88 scripted turns on one model at one effort level.
+
+## FAQ
+
+<details>
+<summary><b>Does it work without an API key?</b></summary>
+
+Yes. Plans, practice, grading and reviews all run in code. Replies use template wording, and search falls back to word match.
+
+</details>
+
+<details>
+<summary><b>Can I use another model or a local one?</b></summary>
+
+Any provider LiteLLM supports can be set in `prototype/.env`. Plux was tuned and tested on `gpt-5.6-terra` only, so expect to re-check quality on anything else. If you change the embedding model, the shipped vectors no longer match and need rebuilding.
+
+</details>
+
+<details>
+<summary><b>Where does student data go?</b></summary>
+
+It stays in the PostgreSQL database on your machine. The only outside call is to the model provider you configure, and personal details are redacted before a message is sent.
+
+</details>
+
+<details>
+<summary><b>Why not let the model make the plan?</b></summary>
+
+A plan has to satisfy hard rules, and it has to come out the same every time. A solver can guarantee the first and be made to do the second, and it can also prove when no valid plan exists. [LLM or deterministic](docs/LLM_VS_DETERMINISTIC.md) goes through this choice feature by feature.
+
+</details>
+
+<details>
+<summary><b>Are these real students?</b></summary>
+
+No. Every profile in the repository is synthetic.
+
+</details>
+
+## Contributing
+
+Bug reports and ideas are welcome from anyone with access. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, checks and what makes a change easy to review.
+
+## Acknowledgements
+
+Plux was built for Adobe's problem statement at Inter IIT Tech Meet 15.0, *Personalised Learning Buddy for Students*. It relies on [OR-Tools](https://github.com/google/or-tools), [FSRS](https://github.com/open-spaced-repetition/free-spaced-repetition-scheduler), [LiteLLM](https://github.com/BerriAI/litellm), [pgvector](https://github.com/pgvector/pgvector), [FastAPI](https://github.com/fastapi/fastapi) and [Next.js](https://github.com/vercel/next.js), and on the [DBE-KT22](https://arxiv.org/abs/2208.12651) dataset for its real-student benchmarks.
+
+## License
+
+**Proprietary. All rights reserved. Not for public use.**
+
+This repository, including its code, data, question bank, designs and documents, is private work of the Plux team. Being able to view it here does not grant a licence. You may not copy, modify, distribute, publish, sell or train models on any part of it without the team's written permission.
+
+Third-party libraries, models and source material remain under their owners' own terms.
