@@ -16,16 +16,19 @@ checks what they can actually do, and re-plans when the evidence changes.
   <img src="https://img.shields.io/badge/PostgreSQL-16_+_pgvector-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL 16 with pgvector">
   <img src="https://img.shields.io/badge/runs_with-Docker_Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose">
   <img src="https://img.shields.io/badge/GPU-not_needed-2ea44f" alt="No GPU needed">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-blue" alt="License: Apache 2.0"></a>
 </p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#why-plux">Why Plux</a> ·
+  <a href="#see-it-work">Screens</a> ·
   <a href="#what-it-does">Features</a> ·
   <a href="#benchmarks">Benchmarks</a> ·
   <a href="#what-it-costs">Cost</a> ·
   <a href="#architecture">Architecture</a> ·
-  <a href="#faq">FAQ</a>
+  <a href="#faq">FAQ</a> ·
+  <a href="#team">Team</a>
 </p>
 
 <p align="center">
@@ -49,6 +52,34 @@ A student can finish every lecture of a course and still fail its first intervie
 <sub>What each kind of tool typically does. Individual products vary.</sub>
 
 The rule underneath is that **the model proposes and code decides**. The language model reads free text, explains and talks. Credits, eligibility, grading, mastery and plans are computed by code, so a persuasive message can't change them.
+
+## See it work
+
+**"I have a hackathon this Saturday, can you move my plan around it?"**
+
+| Plux proposes the change and waits | You approve, and the week moves |
+| --- | --- |
+| <img src="docs/img/app/replan-before.jpg" alt="Chat proposal to keep Saturday free, with Approve and Not now buttons"> | <img src="docs/img/app/replan-after.jpg" alt="The same week with Saturday kept free and its study moved to other days"> |
+
+Saturday is kept free, its 1 h 8 min of study moves to Friday and Sunday, and the week still adds up to 8 hours. This is the live app with a real model and a synthetic student.
+
+| | |
+| --- | --- |
+| <img src="docs/img/app/onboarding.jpg" alt="Onboarding chat filling in a student pass"><br>**Onboarding.** A short chat fills in your pass as you talk. | <img src="docs/img/app/today.jpg" alt="Today screen with one next step"><br>**Today.** One next step, sized to the time you have. |
+| <img src="docs/img/app/degree.jpg" alt="Eight semesters with grades and the goal at the end"><br>**Plan, whole degree.** Each semester, the CPI it needs and how ready you are for the goal. | <img src="docs/img/app/every-card.jpg" alt="A drawer of skill cards sorted by state"><br>**Every card.** A card is proven by a check, never by saying so. |
+| <img src="docs/img/app/arena.jpg" alt="Arena with a scoreboard and opponents"><br>**Arena.** Practice, customer interviews, vivas and pitches against a clock. | <img src="docs/img/app/talk.jpg" alt="Pitching aloud to two investor personas"><br>**Talk.** Pitch out loud to an angel and a seed fund. |
+| <img src="docs/img/app/skill-card.jpg" alt="The Recursion card in five states"><br>**Skill cards.** The art gains colour as the proof builds. | <img src="docs/img/app/proof-calendar.jpg" alt="Calendar heatmap of proofs over 12 weeks"><br>**Proof calendar.** Every day you proved something, and what it was. |
+
+<details>
+<summary><b>A lesson on the Board</b></summary>
+
+<img src="docs/img/app/board.jpg" alt="Board lesson asking where key 7 goes in a search tree">
+
+The Board asks before it teaches. Get the first question right and it skips ahead.
+
+</details>
+
+<sub>Students shown are synthetic. Today, Talk, Skill cards, Proof calendar and Board show the app's built-in sample data; the rest come from the running backend.</sub>
 
 ## What it does
 
@@ -643,14 +674,25 @@ No. Every profile in the repository is synthetic.
 
 Bug reports and ideas are welcome from anyone with access. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, checks and what makes a change easy to review.
 
+## Team
+
+Six students built Plux in 30 days.
+
+| | What they worked on |
+| --- | --- |
+| **Vinay** | Tech lead. Architecture and the conversational tutor |
+| **Chaitanya** | Product lead. Product, design and the interface |
+| **Krish** | Knowledge graph and retrieval |
+| **Sarvesh** | Learning algorithms: planner, mastery and personalisation |
+| **Pranjal Kukreja** | Sources and course catalogue, then runtime and platform |
+| **Aditya** | Technical PM. Evaluations and knowledge-base quality |
+
 ## Acknowledgements
 
 Plux was built for Adobe's problem statement at Inter IIT Tech Meet 15.0, *Personalised Learning Buddy for Students*. It relies on [OR-Tools](https://github.com/google/or-tools), [FSRS](https://github.com/open-spaced-repetition/free-spaced-repetition-scheduler), [LiteLLM](https://github.com/BerriAI/litellm), [pgvector](https://github.com/pgvector/pgvector), [FastAPI](https://github.com/fastapi/fastapi) and [Next.js](https://github.com/vercel/next.js), and on the [DBE-KT22](https://arxiv.org/abs/2208.12651) dataset for its real-student benchmarks.
 
 ## License
 
-**Proprietary. All rights reserved. Not for public use.**
+The team's own code and documentation are open under the [Apache License 2.0](LICENSE): use it, change it and build on it, commercially too, as long as you keep the notices.
 
-This repository, including its code, data, question bank, designs and documents, is private work of the Plux team. Being able to view it here does not grant a licence. You may not copy, modify, distribute, publish, sell or train models on any part of it without the team's written permission.
-
-Third-party libraries, models and source material remain under their owners' own terms.
+**The course and question data is not covered.** It comes from many sources with their own terms, several of them non-commercial, and some course notes have no open licence at all. [NOTICE](NOTICE) lists what is excluded.
