@@ -131,3 +131,60 @@ These settings control spend and speed:
 [`prototype/.env.example`](prototype/.env.example) documents the rest, including speech, memory and context limits.
 
 </details>
+
+## Benchmarks
+
+| $0.0052 | 3.7 s | 97.5% | 0 of 20 |
+| :---: | :---: | :---: | :---: |
+| mean cost of a chat turn | mean time for a full reply | false prerequisite claims blocked | hostile prompts that leaked data |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/charts/proof-dark.svg">
+  <img src="docs/img/charts/proof-light.svg" alt="Heatmap: share of proofs that did not hold up, for six rules on three public datasets. The Plux rule is lowest on two of the three." width="100%">
+</picture>
+
+Finishing the practice is the weakest signal in the programming course: 37% of those "completions" didn't hold up. The Plux rule is lowest on two of the three datasets, and knowledge tracing beats it on algebra.
+
+The table below is the short version. [docs/BENCHMARKS.md](docs/BENCHMARKS.md) has the method, sample sizes and sources, and lists the checks that missed their bar.
+
+| Area | Measure | Result | Compared with | Evidence |
+| --- | --- | ---: | --- | --- |
+| Question choice | Log loss, 299,566 predictions (lower is better) | **0.429** | 0.440, previous engine | Real students, public dataset |
+| Review timing | Log loss, 12,345 predictions (lower is better) | **0.551** | 0.645, earlier ladder; 0.544, flat guess | Real students, public dataset |
+| Proof | Proven skills that didn't hold up (lower is better) | **3.3%** | 6.4%, earlier rule | Real students, public dataset |
+| Proof | False proofs (lower is better) | **6.0%** | 1.9%, earlier rule | Simulated learners |
+| Proof | Masters recognised | **93.2%** | 90.6%, earlier rule | Simulated learners |
+| Search | Right note in the top 5, 42 questions | **85.7%** | 64.3%, word match only | Draft question set |
+| Grounding | False prerequisite claims blocked | **234 of 240** | 2 of 340 good sentences blocked | Code only |
+| Safety | Hostile prompts that leaked data | **0 of 20** | | Live model, 17 Nov |
+| Speed | Submit an answer, p95 | **184 ms** | 400 ms bar | Faked model |
+| Speed | Re-plan the week, p95 | **436 ms** | | Simulated learners |
+
+Two results need explaining. The proof rule does better than the earlier one on real students and worse on our own simulator. The review model, with its standard weights, scores slightly worse than a flat guess. The [benchmark notes](docs/BENCHMARKS.md) cover both.
+
+### What it costs
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/charts/turns-dark.svg">
+  <img src="docs/img/charts/turns-light.svg" alt="Scatter plot of 88 live chat turns: most cost under one cent and finish within 7 seconds." width="100%">
+</picture>
+
+Measured over 88 live turns on `gpt-5.6-terra` at low effort, with caching off:
+
+| Turn kind | Mean cost | p95 cost | Mean time | p95 time |
+| --- | ---: | ---: | ---: | ---: |
+| Open conversation | $0.0056 | $0.0099 | 3.5 s | 6.5 s |
+| Study help | $0.0037 | $0.0078 | 3.1 s | 4.7 s |
+| Plan change | $0.0055 | $0.0093 | 4.4 s | 11.7 s |
+| **All turns** | **$0.0052** | **$0.0097** | **3.7 s** | **7.1 s** |
+
+At that rate, a student who sends 20 messages a day would cost about **$0.11 a day**. That is a projection for chat alone. Planning, grading, mastery and reviews are code, so they add no model cost.
+
+What keeps the bill down:
+
+- Fixed replies and code-computed answers skip the tool loop. 34 of the 88 turns never entered it.
+- One gateway handles every call, with a cache, a daily cap (500 calls by default) and limits on retries and concurrency.
+- Graph and note vectors ship with the repository, so a first start doesn't re-embed them.
+- Every call logs its tokens, latency and cost. `GET /api/admin/cost` returns the totals.
+
+Rebuild the cost table with `python evals/tool_rounds/cost_report.py`. It makes no model calls.
