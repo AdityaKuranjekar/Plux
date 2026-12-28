@@ -60,3 +60,74 @@ The rule underneath is that **the model proposes and code decides**. The languag
 - 💬 **Talks, by text or voice.** Speech recognition runs in the browser and the voice runs on the CPU.
 - 🚫 **Says no properly.** If a request is impossible, Plux names the rule that blocks it and offers the nearest valid plan.
 - 🔌 **Works without a model.** With no API key, planning and grading carry on and replies use template wording.
+
+## Quick start
+
+You need Docker with Compose, and no GPU. The full history is about 2 GB, so use a shallow clone.
+
+```sh
+git clone --depth 1 <this repository's URL> plux
+cd plux
+cp prototype/.env.example prototype/.env    # add LLM_API_KEY, or leave it empty to look around
+docker compose up --build
+```
+
+Open **http://localhost:3000**. The first start builds the images and loads the seed data, so allow a few minutes.
+
+**Then try this:**
+
+1. Go through onboarding and pick a goal.
+2. Open **Plan** and ask why a course is there.
+3. Tell Plux you only have 5 hours this week, and see what it moves.
+4. Get a few answers wrong in **Arena**, then look at **Today** again.
+
+<details>
+<summary><b>Other addresses, and how to reset</b></summary>
+
+| What | Where |
+| --- | --- |
+| API docs | http://localhost:8001/docs |
+| Cost and speed report (JSON) | http://localhost:8001/api/admin/cost |
+| Database viewer | http://localhost:8080 (server `db`, user and password `funda`) |
+
+To restore the original seed data:
+
+```sh
+curl -X POST http://localhost:8001/api/admin/reset
+```
+
+The latest interface work, including the redesigned Board, is on the [`v2-final-demo`](../../tree/v2-final-demo) branch.
+
+</details>
+
+## Configuration
+
+Settings are read from `prototype/.env`. These are the ones the brief asks for, with the models Plux was tuned on as defaults:
+
+| Variable | Default |
+| --- | --- |
+| `LLM_MODEL` | `openrouter/openai/gpt-5.6-terra` |
+| `LLM_API_KEY` | empty; without it, replies use template wording |
+| `LLM_API_BASE` | empty; set it for Azure or a self-hosted endpoint |
+| `EMBEDDING_MODEL` | `openrouter/openai/text-embedding-3-large` |
+| `EMBEDDING_DIMENSIONS` | `768`, matching the vectors in `seed_data/` |
+
+Every model call goes through LiteLLM, so changing provider means changing settings, not code. For OpenAI directly, use `LLM_MODEL=openai/<model>` and `EMBEDDING_MODEL=openai/text-embedding-3-large`. For Azure, use `LLM_MODEL=azure/<deployment>` with `LLM_API_BASE`. The only outbound call is to that provider.
+
+<details>
+<summary><b>Settings that control spend and speed</b></summary>
+
+These settings control spend and speed:
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `LLM_REASONING_EFFORT` | `low` | Medium showed no measured gain on the four call types tested |
+| `LLM_MODEL_BY_CALL` | empty | Sends chosen call types to a cheaper model |
+| `LLM_CACHE` | `1` | Reuses identical answers where the call type allows it |
+| `LLM_DAILY_CAP` | `500` | Model calls a day |
+| `LLM_STUDENT_DAILY_CAP` | `0` (off) | Model calls a day for each student |
+| `LLM_CONCURRENCY` | `8` | Model calls at once |
+
+[`prototype/.env.example`](prototype/.env.example) documents the rest, including speech, memory and context limits.
+
+</details>
