@@ -5,9 +5,20 @@
 <h3 align="center">Learn anywhere, prove here.</h3>
 
 <p align="center">
-An AI learning buddy that plans a student's degree around their goal,<br>
-checks what they can actually do, and re-plans when the evidence changes.
+The AI learning buddy that doesn't take "I finished it" for an answer.<br>
+It plans your degree around your goal, checks what you can really do, and re-plans when life gets in the way.
 </p>
+
+<table align="center">
+  <tr>
+    <td align="center"><a href="https://www.linkedin.com/in/jha-chaitanya/"><b>Chaitanya Jha</b></a><br>Product Lead<br><sub>Product and design</sub></td>
+    <td align="center"><a href="https://www.linkedin.com/in/vinay-khedkar/"><b>Vinay Khedkar</b></a><br>Tech Lead<br><sub>Architecture and tutor</sub></td>
+    <td align="center"><a href="https://www.linkedin.com/in/aditya-kuranjekar-ba572130b/"><b>Aditya Kuranjekar</b></a><br>Tech-PM<br><sub>Evals and knowledge base</sub></td>
+    <td align="center"><a href="https://www.linkedin.com/in/krish-goyal-6a5362315/"><b>Krish Goyal</b></a><br>Tech-1<br><sub>Graph and retrieval</sub></td>
+    <td align="center"><a href="https://www.linkedin.com/in/sarvesh-malpani/"><b>Sarvesh&nbsp;Malpani</b></a><br>Tech-2<br><sub>Learning algorithms</sub></td>
+    <td align="center"><a href="https://www.linkedin.com/in/nihar-ranjan-das-72b331341/"><b>Nihar&nbsp;Ranjan&nbsp;Das</b></a><br>Tech-3<br><sub>Sources and platform</sub></td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
@@ -20,15 +31,13 @@ checks what they can actually do, and re-plans when the evidence changes.
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#why-plux">Why Plux</a> ·
-  <a href="#see-it-work">Screens</a> ·
+  <a href="#see-it-work">See it work</a> ·
   <a href="#what-it-does">Features</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#how-it-works">How it works</a> ·
   <a href="#benchmarks">Benchmarks</a> ·
   <a href="#what-it-costs">Cost</a> ·
-  <a href="#architecture">Architecture</a> ·
-  <a href="#faq">FAQ</a> ·
-  <a href="#team">Team</a>
+  <a href="#faq">FAQ</a>
 </p>
 
 <p align="center">
@@ -37,6 +46,8 @@ checks what they can actually do, and re-plans when the evidence changes.
 </p>
 
 ## Why Plux
+
+**In one real programming course, 37% of the skills students had "completed" didn't hold up on their next questions. With Plux's proof rule, that drops to 13.7%.**
 
 A student can finish every lecture of a course and still fail its first interview question. Most tools can't see that, because they count what was watched or completed. Plux keeps "finished it" and "can do it" apart, and only the second one moves the plan.
 
@@ -49,7 +60,7 @@ A student can finish every lecture of a course and still fail its first intervie
 | Re-plans after a failed quiz, a new goal or a busy week | | | | ✓ |
 | Chat can't talk its way past the rules | | | | ✓ |
 
-<sub>What each kind of tool typically does. Individual products vary.</sub>
+<sub>What each kind of tool typically does; individual products vary. The course figures come from public data replayed offline with a close match to the shipped rule. See the <a href="#benchmarks">benchmarks</a>.</sub>
 
 The rule underneath is that **the model proposes and code decides**. The language model reads free text, explains and talks. Credits, eligibility, grading, mastery and plans are computed by code, so a persuasive message can't change them.
 
@@ -131,7 +142,8 @@ The latest interface work, including the redesigned Board, is on the [`v2-final-
 
 </details>
 
-## Configuration
+<details>
+<summary><b>Choose a model or provider</b></summary>
 
 Settings are read from `prototype/.env`. These are the ones the brief asks for, with the models Plux was tuned on as defaults:
 
@@ -144,6 +156,8 @@ Settings are read from `prototype/.env`. These are the ones the brief asks for, 
 | `EMBEDDING_DIMENSIONS` | `768`, matching the vectors in `seed_data/` |
 
 Every model call goes through LiteLLM, so changing provider means changing settings, not code. For OpenAI directly, use `LLM_MODEL=openai/<model>` and `EMBEDDING_MODEL=openai/text-embedding-3-large`. For Azure, use `LLM_MODEL=azure/<deployment>` with `LLM_API_BASE`. The only outbound call is to that provider.
+
+</details>
 
 <details>
 <summary><b>Settings that control spend and speed</b></summary>
@@ -162,6 +176,62 @@ These settings control spend and speed:
 [`prototype/.env.example`](prototype/.env.example) documents the rest, including speech, memory and context limits.
 
 </details>
+
+## How it works
+
+**The model proposes and code decides.** The language model reads, explains and talks. Code does the grading, the proof and the plan.
+
+```mermaid
+flowchart LR
+    A["You answer,<br/>chat or speak"] --> B{"What is it?"}
+    B -- "an answer" --> C["Code grades it"]
+    B -- "a message" --> D["Model replies,<br/>code checks each sentence"]
+    C --> E["Skill estimate<br/>1PL IRT + Bayesian proof rule"]
+    E --> F["Next question,<br/>or a review date from FSRS-7"]
+    E --> G["Planner<br/>OR-Tools CP-SAT"]
+    D -- "asks for a change" --> H["Proposal<br/>you approve"]
+    H --> G
+    G --> I{"Independent<br/>verifier"}
+    I -- "valid" --> J["New plan, with the reason"]
+    I -- "invalid" --> K["Never saved"]
+
+    classDef you fill:#1e3a5f,stroke:#7fb2e5,color:#ffffff
+    classDef model fill:#4a2c6b,stroke:#b794e0,color:#ffffff
+    classDef code fill:#1f5140,stroke:#7ed0ab,color:#ffffff
+    classDef bad fill:#6b2430,stroke:#ec94a2,color:#ffffff
+    class A,H,J you
+    class D model
+    class B,C,E,F,G,I code
+    class K bad
+```
+
+### How a skill gets proven
+
+Only server-graded answers move this. Chatting or finishing a lesson doesn't.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Practising: first question
+    Practising --> Confirm: score ready, 2 clean passes<br/>from 2 question families
+    Confirm --> Proven: fresh question, right first try, no hint
+    Proven --> Advanced: 2 hard questions unaided,<br/>1 of them timed
+    Proven --> AtRisk: review answered wrong
+    AtRisk --> Proven: fresh check right
+    AtRisk --> Practising: fresh check wrong
+    Confirm: Confirm pending
+    Advanced: Advanced proven
+    AtRisk: At risk
+```
+
+| Decision | Method | When it updates |
+| --- | --- | --- |
+| Which question next | 1PL item-response theory, starting from the student's ability on other skills | After every first try |
+| How hard a question is | Authored level, then calibrated from real answers | Nightly |
+| Whether a skill is proven | A Bayesian estimate of ability on the skill, using hints, retries and time, plus the confirm step above | After every answer |
+| When to review | FSRS-7, aiming for 90% recall | After every answer once proven |
+
+**Go deeper:** [the architecture guide](docs/ARCHITECTURE.md) has the full system map, how a plan changes, one conversation turn step by step, how the course graph is built, and what happens when something fails.
 
 ## Benchmarks
 
@@ -220,352 +290,6 @@ What keeps the bill down:
 
 Rebuild the cost table with `python evals/tool_rounds/cost_report.py`. It makes no model calls.
 
-## Architecture
-
-One Compose stack, one PostgreSQL store, and one guarded exit to a language model.
-
-```mermaid
-flowchart TB
-    subgraph CLIENT["CLIENT · Next.js, React, TypeScript"]
-        direction LR
-        ONB["Onboarding<br/>and adaptive check"]
-        TODAY["Today<br/>and Plan"]
-        PRACT["Arena<br/>and Board"]
-        TALK["Talk<br/>speech to text in the browser"]
-        YOU["Notebook<br/>and You"]
-        CONSOLE["Admin view<br/>courses, turns, questions"]
-    end
-
-    PROXY["Next.js API proxy :3000"]
-
-    subgraph API["API · FastAPI :8001"]
-        direction TB
-        subgraph CONV["Conversation"]
-            direction LR
-            GUARD["Safety guard"]
-            LANES["Lane router"]
-            CTX["Context builder<br/>and compaction"]
-            AGENT["Agent loop<br/>typed tools"]
-            VALID["Sentence validator<br/>and claim check"]
-            LEDGER["Write ledger"]
-        end
-        subgraph LEARN["Learning and planning"]
-            direction LR
-            DIAG["Adaptive<br/>diagnostic"]
-            GRADE["Server-side<br/>grading"]
-            LOOP["Core loop<br/>IRT, proof rule, FSRS-7"]
-            TRIG["Trigger<br/>switchboard"]
-            CPSAT["Semester solver<br/>OR-Tools CP-SAT"]
-            WEEK["Week planner<br/>and remediation"]
-            VERIFY["Independent<br/>plan verifier"]
-        end
-        subgraph KNOW["Knowledge and memory"]
-            direction LR
-            RETR["Hybrid retrieval<br/>full text + vectors, RRF"]
-            MEM["Long-term memory<br/>gate, recall, forget"]
-            CHANGE["Course-change pipeline<br/>preview, apply, revert"]
-        end
-        subgraph OPS["Operations"]
-            direction LR
-            PROPOSE["Proposals<br/>dry run, approve, undo"]
-            JOBS["Job queue<br/>and nightly calibration"]
-            SIM["Simulator<br/>and time machine"]
-            RESET["Seed and reset"]
-        end
-    end
-
-    subgraph DOOR["MODEL DOOR · the only way out"]
-        direction LR
-        REG["Call registry"] --> REDACT["PII<br/>redaction"] --> CACHE["Cache and<br/>daily cap"] --> SLOTS["Concurrency<br/>slots"] --> BREAK["Circuit breaker<br/>and retries"] --> LITE["LiteLLM"]
-    end
-
-    subgraph STORE["POSTGRESQL 16 + PGVECTOR"]
-        direction LR
-        KG[("Knowledge graph<br/>and question bank")]
-        VEC[("Vectors<br/>768 dimensions")]
-        EVID[("Answer log<br/>and skill states")]
-        PLANS[("Plan versions<br/>and change log")]
-        CHAT[("Threads, turns<br/>and memory")]
-        CALLS[("Model call log<br/>tokens, latency, cost")]
-    end
-
-    TTS["Voice service<br/>Supertonic on CPU"]
-    PROVIDER(["Configured model provider"])
-    TEMPLATE["Template fallback<br/>keeps the app working offline"]
-    ADMINER["Adminer :8080"]
-
-    CLIENT --> PROXY --> API
-    CONV <--> LEARN
-    CONV <--> KNOW
-    LEARN <--> KNOW
-    OPS --> LEARN
-    CONV --> DOOR
-    KNOW --> DOOR
-    API <--> STORE
-    API --> TTS
-    DOOR --> CALLS
-    LITE --> PROVIDER
-    BREAK -. "model down or no key" .-> TEMPLATE
-    ADMINER --> STORE
-
-    classDef client fill:#1e3a5f,stroke:#7fb2e5,color:#ffffff
-    classDef conv fill:#4a2c6b,stroke:#b794e0,color:#ffffff
-    classDef learn fill:#1f5140,stroke:#7ed0ab,color:#ffffff
-    classDef know fill:#5c4413,stroke:#e0b95c,color:#ffffff
-    classDef ops fill:#3d4451,stroke:#a3adbf,color:#ffffff
-    classDef door fill:#6b2430,stroke:#ec94a2,color:#ffffff
-    classDef store fill:#17494f,stroke:#74cbd4,color:#ffffff
-    class ONB,TODAY,PRACT,TALK,YOU,CONSOLE,PROXY client
-    class GUARD,LANES,CTX,AGENT,VALID,LEDGER conv
-    class DIAG,GRADE,LOOP,TRIG,CPSAT,WEEK,VERIFY learn
-    class RETR,MEM,CHANGE know
-    class PROPOSE,JOBS,SIM,RESET,ADMINER,TEMPLATE,TTS ops
-    class REG,REDACT,CACHE,SLOTS,BREAK,LITE,PROVIDER door
-    class KG,VEC,EVID,PLANS,CHAT,CALLS store
-```
-
-### How a skill gets proven
-
-Only server-graded answers move this. Chatting or finishing a lesson doesn't.
-
-```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> Practising: first question
-    Practising --> Confirm: score ready, 2 clean passes<br/>from 2 question families
-    Confirm --> Proven: fresh question, right first try, no hint
-    Proven --> Advanced: 2 hard questions unaided,<br/>1 of them timed
-    Proven --> AtRisk: review answered wrong
-    AtRisk --> Proven: fresh check right
-    AtRisk --> Practising: fresh check wrong
-    Confirm: Confirm pending
-    Advanced: Advanced proven
-    AtRisk: At risk
-```
-
-| Decision | Method | When it updates |
-| --- | --- | --- |
-| Which question next | 1PL item-response theory, starting from the student's ability on other skills | After every first try |
-| How hard a question is | Authored level, then calibrated from real answers | Nightly |
-| Whether a skill is proven | A Bayesian estimate of ability on the skill, using hints, retries and time, plus the confirm step above | After every answer |
-| When to review | FSRS-7, aiming for 90% recall | After every answer once proven |
-
-### How a plan changes
-
-T1 to T4 rebuild the week and keep the semester plan. T5 to T7 solve the semesters again. A plan that fails verification is never saved.
-
-```mermaid
-flowchart LR
-    subgraph IN["EVENTS"]
-        direction TB
-        E1["Diagnostic answer"]
-        E2["Practice, project<br/>or exam result"]
-        E3["Goal switch"]
-        E4["Course rejected<br/>or hours changed"]
-        E5["Admin edits<br/>a course fact"]
-    end
-
-    LOG[("Append-only<br/>evidence log")]
-    STATE["Skill state<br/>ability, proof, review date"]
-
-    subgraph WEEKLY["REBUILD THE WEEK"]
-        direction TB
-        T1["T1 Skill proven"]
-        T2["T2 Struggle"]
-        T3["T3 Completed, not proven"]
-        T4["T4 Interest and<br/>evidence disagree"]
-    end
-
-    subgraph SEMESTER["SOLVE THE SEMESTERS"]
-        direction TB
-        T5["T5 Student override"]
-        T6["T6 Goal switch"]
-        T7["T7 Admin edit"]
-    end
-
-    MACRO["Semester planner<br/>CP-SAT, named rule groups"]
-    MUS["Minimal conflict search<br/>and closest valid plan"]
-    MICRO["Week planner<br/>reviews, repairs, lessons"]
-    CHECK{"Independent<br/>verifier"}
-    SAVE[("New plan version<br/>with its diff")]
-    WHY["Explanation<br/>model wording, checked by code"]
-    STOP["Rejected<br/>never saved"]
-
-    E1 & E2 --> LOG --> STATE
-    STATE --> WEEKLY --> MICRO
-    E4 --> T5
-    E3 --> T6
-    E5 --> T7
-    SEMESTER --> MACRO
-    MACRO -- "impossible" --> MUS --> CHECK
-    MACRO --> MICRO --> CHECK
-    CHECK -- "valid" --> SAVE --> WHY
-    CHECK -- "invalid" --> STOP
-
-    classDef ev fill:#1e3a5f,stroke:#7fb2e5,color:#ffffff
-    classDef st fill:#17494f,stroke:#74cbd4,color:#ffffff
-    classDef tr fill:#5c4413,stroke:#e0b95c,color:#ffffff
-    classDef so fill:#1f5140,stroke:#7ed0ab,color:#ffffff
-    classDef bad fill:#6b2430,stroke:#ec94a2,color:#ffffff
-    class E1,E2,E3,E4,E5 ev
-    class LOG,STATE,SAVE,WHY st
-    class T1,T2,T3,T4,T5,T6,T7 tr
-    class MACRO,MUS,MICRO,CHECK so
-    class STOP bad
-```
-
-### Who decides what
-
-| The model | Code |
-| --- | --- |
-| Conversation, explanations, hints | Credits, prerequisites, offerings, eligibility, hours |
-| Turning free text into schema fields | Checking those fields, or asking a clarifying question |
-| Writing questions offline | Checking questions, grading answers |
-| Summaries and memory suggestions | Mastery, proof, planning, what memory may keep |
-
-More detail: [LLM or deterministic, feature by feature](docs/LLM_VS_DETERMINISTIC.md).
-
-<details>
-<summary><b>One conversation turn, step by step</b></summary>
-
-The model picks tools and words the reply. Code picks the lane, runs every tool, checks every sentence and decides what is saved.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor S as Student
-    participant W as Web
-    participant G as Guard and lanes
-    participant C as Context builder
-    participant A as Agent loop
-    participant D as Model door
-    participant T as Tools
-    participant V as Validator
-    participant L as Ledger
-    participant P as PostgreSQL
-
-    S->>W: Message, by text or voice
-    W->>G: POST /api/plux/turn
-    alt Abuse, distress or "are you human?"
-        G-->>S: Fixed reply, no model call
-    else Normal turn
-        G->>C: Lane chosen by code
-        C->>P: Plan, page, memory, recent turns
-        P-->>C: Student state
-        C->>A: Prompt cut to the token budget
-        loop At most 4 rounds, 20 s deadline
-            A->>D: Registered call type
-            D->>D: Redact, check cap, take a slot
-            D-->>A: Tool calls or reply
-            A->>T: Checked arguments
-            T->>P: Read data
-            T->>L: Stage any write
-            T-->>A: Result, treated as data
-        end
-        A->>V: Reply, sentence by sentence
-        V->>V: Check claims, citations and leaks
-        V-->>S: Streamed over SSE
-        L->>P: Commit staged writes
-    end
-    Note over A,L: If the model fails, staged writes are dropped and code writes the reply
-```
-
-</details>
-
-<details>
-<summary><b>How the course graph and question bank are built</b></summary>
-
-This runs offline. Students never wait on it.
-
-```mermaid
-flowchart LR
-    subgraph SRC["SOURCES"]
-        direction TB
-        S1["Course catalogue<br/>and academic rules"]
-        S2["Notes, papers<br/>and tutorials"]
-        S3["Open resources"]
-    end
-
-    subgraph BUILD["GRAPH BUILD"]
-        direction TB
-        B1["Clean, OCR<br/>and chunk"]
-        B2["Build topic trees<br/>and tag skills"]
-        B3["Link prerequisites<br/>and goals"]
-        B4["Reject cycles and<br/>broken links"]
-        B1 --> B2 --> B3 --> B4
-    end
-
-    subgraph QGEN["QUESTION FACTORY"]
-        direction TB
-        Q1["Context pack"]
-        Q2["Generate"]
-        Q3["Code checks<br/>key, leak, numeric,<br/>licence, duplicate"]
-        Q4["Blind solver<br/>and checklist judge"]
-        Q5["Code counts votes"]
-        Q1 --> Q2 --> Q3 --> Q4 --> Q5
-        Q3 -. "one targeted repair" .-> Q2
-    end
-
-    GRAPH[("Course → Topic → Skill<br/>typed edges")]
-    EMB["Embed notes,<br/>parts and skills"]
-    BANK[("Question bank")]
-    SEED["Seed files<br/>JSON + vectors"]
-    PG[("PostgreSQL<br/>loaded at first start")]
-
-    S1 --> B2
-    S2 & S3 --> B1
-    B4 --> GRAPH
-    GRAPH --> EMB --> SEED
-    GRAPH --> Q1
-    GRAPH --> SEED
-    Q5 -- "verified" --> BANK --> SEED --> PG
-
-    classDef src fill:#1e3a5f,stroke:#7fb2e5,color:#ffffff
-    classDef build fill:#5c4413,stroke:#e0b95c,color:#ffffff
-    classDef q fill:#4a2c6b,stroke:#b794e0,color:#ffffff
-    classDef out fill:#17494f,stroke:#74cbd4,color:#ffffff
-    class S1,S2,S3 src
-    class B1,B2,B3,B4 build
-    class Q1,Q2,Q3,Q4,Q5 q
-    class GRAPH,EMB,BANK,SEED,PG out
-```
-
-The seed data holds 592 courses, 4,577 skills, 17,734 questions, 17,184 resources and 7,198 notes, joined by 88,496 edges across seven graphs.
-
-</details>
-
-<details>
-<summary><b>What happens when something fails</b></summary>
-
-| Failure | What happens |
-| --- | --- |
-| No model key | No call is sent. Replies use template wording, and plans and grading work as usual. |
-| Rate limit or timeout | Up to 2 retries inside the turn's 20 s deadline, then a reply written by code |
-| Provider down | After 5 failures in 60 s, calls stop for 30 s and one probe tests the provider |
-| Slow embedding | After 2.5 s, search falls back to word match |
-| Model invents a prerequisite | The claim check drops the sentence if the graph has no such link |
-| Turn fails halfway | Staged writes are dropped, so nothing is half-saved |
-
-</details>
-
-<details>
-<summary><b>Subsystems and where their code lives</b></summary>
-
-| Subsystem | What it does | Code |
-| --- | --- | --- |
-| Agent | Guard, lanes, typed tools, staged writes, sentence-level validation | [`prototype/api/plux`](prototype/api/plux) |
-| Model door | Call registry, redaction, cache, caps, concurrency slots, circuit breaker | [`prototype/api/modeldoor`](prototype/api/modeldoor) |
-| Learning engine | Question choice, proof, reviews and nightly calibration | [`experiments/core_loop_final`](experiments/core_loop_final) |
-| Planning engine | Triggers, CP-SAT semester planner, week planner, verifier | [`experiments/prototype_1_3`](experiments/prototype_1_3) |
-| Retrieval | Graph lookup, full-text and vector search fused by reciprocal rank | [`kb/src/kb`](kb/src/kb) |
-| Memory | Gated writes, hybrid recall, and a forget that covers every store | [`memory_store.py`](prototype/api/memory_store.py), [`forget.py`](prototype/api/forget.py) |
-| Course changes | Preview, apply, revert and replay catalogue edits, then re-plan affected students | [`course_changes.py`](prototype/api/course_changes.py) |
-| Cost and speed | Per-request timing and per-call cost, served at `/api/admin/cost` | [`perf.py`](prototype/api/perf.py) |
-| Question factory | Generation, code checks, blind solving and judging | [`app/qgen`](app/qgen) |
-| Evaluation | Scripted suites, synthetic students, simulator and time machine | [`evals`](evals), [`timemachine.py`](prototype/api/timemachine.py) |
-
-</details>
-
 ## Test and evaluate
 
 ```sh
@@ -602,7 +326,8 @@ pytest prototype/api/tests                  # API tests; needs the db service
   <img src="docs/img/charts/activity-light.svg" alt="Heatmap of 3,212 commits by day and hour from 7 November to 6 December 2026" width="100%">
 </picture>
 
-The dates come from the commit history.
+<details>
+<summary><b>Timeline, from the commit history</b></summary>
 
 | Date (2026) | What happened |
 | --- | --- |
@@ -615,6 +340,8 @@ The dates come from the commit history.
 | 5 Dec | The core learning loop becomes the live engine |
 | 6 Dec | Final engine (IRT, Bayesian proof rule, FSRS-7) and question bank v62. Tagged [`final-2026-12-06`](../../tree/final-2026-12-06) |
 | 29 Dec | This README, the benchmarks page and the cost report script. No product code changed |
+
+</details>
 
 ## What's next
 
@@ -672,20 +399,9 @@ No. Every profile in the repository is synthetic.
 
 ## Contributing
 
-Bug reports and ideas are welcome from anyone with access. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, checks and what makes a change easy to review.
+Bug reports and ideas are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, checks and what makes a change easy to review.
 
-## Team
-
-Six students built Plux in 30 days.
-
-| Name | Role | Worked on | |
-| --- | --- | --- | --- |
-| **Chaitanya Jha** | Product lead | Product, design and the interface | [LinkedIn](https://www.linkedin.com/in/jha-chaitanya/) |
-| **Vinay Khedkar** | Tech lead | Architecture and the conversational tutor | [LinkedIn](https://www.linkedin.com/in/vinay-khedkar/) |
-| **Aditya Kuranjekar** | Technical PM | Evaluations and knowledge-base quality | [LinkedIn](https://www.linkedin.com/in/aditya-kuranjekar-ba572130b/) |
-| **Krish Goyal** | Engineer | Knowledge graph and retrieval | [LinkedIn](https://www.linkedin.com/in/krish-goyal-6a5362315/) |
-| **Sarvesh Malpani** | Engineer | Learning algorithms: planner, mastery and personalisation | [LinkedIn](https://www.linkedin.com/in/sarvesh-malpani/) |
-| **Nihar Ranjan Das** | Engineer | Sources and course catalogue, then runtime and platform | [LinkedIn](https://www.linkedin.com/in/nihar-ranjan-das-72b331341/) |
+**If the idea of proving skills, not just finishing courses, makes sense to you, star the repo.** It helps other students and builders find it.
 
 ## Acknowledgements
 
