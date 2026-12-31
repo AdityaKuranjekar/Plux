@@ -13,8 +13,8 @@ It plans your degree around your goal, checks what you can really do, and re-pla
   <tr>
     <td align="center"><a href="https://www.linkedin.com/in/jha-chaitanya/"><b>Chaitanya Jha</b></a><br>Product Lead<br><sub>Product and design</sub></td>
     <td align="center"><a href="https://www.linkedin.com/in/vinay-khedkar/"><b>Vinay Khedkar</b></a><br>Tech Lead<br><sub>Architecture and tutor</sub></td>
-    <td align="center"><a href="https://www.linkedin.com/in/aditya-kuranjekar-ba572130b/"><b>Aditya Kuranjekar</b></a><br>Tech-PM<br><sub>Evals and knowledge base</sub></td>
-    <td align="center"><a href="https://www.linkedin.com/in/krish-goyal-6a5362315/"><b>Krish Goyal</b></a><br>Tech-1<br><sub>Graph and retrieval</sub></td>
+    <td align="center"><a href="https://www.linkedin.com/in/aditya-kuranjekar-ba572130b/"><b>Aditya Kuranjekar</b></a><br>Tech-PM<br><sub>Evals, AI safety testing and team coordination</sub></td>
+    <td align="center"><a href="https://www.linkedin.com/in/krish-goyal-6a5362315/"><b>Krish Goyal</b></a><br>Tech-1<br><sub>Graph, retrieval and knowledge base</sub></td>
     <td align="center"><a href="https://www.linkedin.com/in/sarvesh-malpani/"><b>Sarvesh&nbsp;Malpani</b></a><br>Tech-2<br><sub>Learning algorithms</sub></td>
     <td align="center"><a href="https://www.linkedin.com/in/nihar-ranjan-das-72b331341/"><b>Nihar&nbsp;Ranjan&nbsp;Das</b></a><br>Tech-3<br><sub>Sources and platform</sub></td>
   </tr>
